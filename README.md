@@ -2,6 +2,7 @@
 
 基于 **Apple Liquid Glass UI** 设计语言的 6~12 个月主流汇率（美元、欧元、英镑、日元兑人民币）多因子宏观量化概率预测系统。
 
+- **在线访问地址**：https://fxforecast-lab.netlify.app
 - **策略设计日期**：2026年12月14日
 - **策略设计模型**：Gemini 4 Neon（Google Antigravity）
 - **定时自动更新**：GitHub Actions 每日北京时间 `09:05` 与 `21:35` 自动同步最新数据并重算预测

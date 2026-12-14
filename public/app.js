@@ -821,6 +821,28 @@ function renderAll() {
   updateLens("horizonTabs", "horizonLens");
 }
 
+const GITHUB_RAW_SNAPSHOT =
+  "https://raw.githubusercontent.com/junesong685/FXForecast/main/public/data/forecast_snapshot.json";
+
+async function fetchLatestStaticSnapshot() {
+  const bust = `?t=${Date.now()}`;
+  const urls = [GITHUB_RAW_SNAPSHOT + bust, `/data/forecast_snapshot.json${bust}`];
+  const results = await Promise.allSettled(
+    urls.map(async (u) => {
+      const r = await fetch(u, { cache: "no-store" });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return await r.json();
+    })
+  );
+  const valid = results
+    .filter((x) => x.status === "fulfilled" && x.value && x.value.pairs)
+    .map((x) => x.value);
+  if (!valid.length) throw new Error("无法加载静态预测快照");
+  // 自动选取 generatedAt 最新的一份（GitHub Actions 更新后秒级生效，无需重新部署 Netlify）
+  valid.sort((a, b) => String(b.generatedAt || "").localeCompare(String(a.generatedAt || "")));
+  return valid[0];
+}
+
 // ========== API Actions (Dual Mode: Local Dynamic API + Netlify Static Snapshot) ==========
 async function loadForecast() {
   try {
@@ -838,10 +860,8 @@ async function loadForecast() {
     // Fallback to static snapshot on Netlify / GitHub Pages
   }
   try {
-    const res2 = await fetch(`/data/forecast_snapshot.json?t=${Date.now()}`);
-    if (!res2.ok) throw new Error(`HTTP ${res2.status}`);
     state.staticMode = true;
-    state.snapshot = await res2.json();
+    state.snapshot = await fetchLatestStaticSnapshot();
     renderAll();
   } catch (err) {
     showToast(`加载失败：${err.message}`);
@@ -855,9 +875,7 @@ async function refreshSinaData() {
   txt.textContent = state.staticMode ? "拉取云端最新快照..." : "同步行情与宏观...";
   try {
     if (state.staticMode) {
-      const res = await fetch(`/data/forecast_snapshot.json?t=${Date.now()}`);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      state.snapshot = await res.json();
+      state.snapshot = await fetchLatestStaticSnapshot();
       renderAll();
       showToast("已拉取云端最新预测快照（由 GitHub Actions 每日定时更新）");
       return;
