@@ -57,7 +57,7 @@
         <span class="meta-chip tabular" id="chipScheduler">自动迭代调度：--</span>
       </div>
       <div class="status-pills">
-        <span class="meta-chip">策略设计：<strong>Gemini 4 Neon · 2026年12月14日</strong></span>
+        <span class="meta-chip">策略架构：<strong>v3.0 正交无套利 · Neon &amp; Carbon (2026-12-14)</strong></span>
       </div>
     </div>
 
@@ -103,7 +103,7 @@
             <span class="legend-item"><span class="legend-swatch" style="background:#6366f1;border-top:2px dashed #6366f1;height:0;"></span>P50 预测中枢路径</span>
             <span class="legend-item"><span class="legend-swatch-band" style="background:rgba(99,102,241,0.34);"></span>50% 核心置信带 (P25~P75)</span>
             <span class="legend-item"><span class="legend-swatch-band" style="background:rgba(56,189,248,0.18);"></span>80% 广义置信带 (P10~P90)</span>
-            <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;border-top:1.5px dotted #f59e0b;height:0;"></span>5年均衡估值锚</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b;border-top:1.5px dotted #f59e0b;height:0;"></span>PPP修正均衡锚</span>
           </div>
         </div>
 
@@ -313,7 +313,7 @@
                 <th style="text-align:right;">最新现价</th>
                 <th style="text-align:right;">历史样本(日K)</th>
                 <th style="text-align:right;">EWMA年化波动</th>
-                <th style="text-align:right;">5年均衡估值锚</th>
+                <th style="text-align:right;">PPP修正均衡锚</th>
                 <th style="text-align:right;">估值偏离</th>
                 <th>波动状态</th>
                 <th>自适应权重 (宏/量/估/动)</th>
@@ -348,16 +348,17 @@
           <div class="archive-meta-box">
             <div class="archive-meta-label">策略设计日期</div>
             <div class="archive-meta-value">2026年12月14日</div>
+            <div style="font-size:11.5px;color:var(--text-tertiary);margin-top:2px;">初版上线与 v3.0 量化评审同日演进</div>
           </div>
           <div class="archive-meta-box">
-            <div class="archive-meta-label">回答、选择与设计模型</div>
-            <div class="archive-meta-value">Gemini 4 Neon</div>
-            <div style="font-size:11.5px;color:var(--text-tertiary);margin-top:2px;">Google Antigravity 协同设计</div>
+            <div class="archive-meta-label">协同设计与升级模型</div>
+            <div class="archive-meta-value">Gemini 4 Neon &amp; Carbon</div>
+            <div style="font-size:11.5px;color:var(--text-tertiary);margin-top:2px;">Neon 初版架构 · Carbon v3.0 正交无套利升级</div>
           </div>
           <div class="archive-meta-box">
             <div class="archive-meta-label">策略版本与架构</div>
-            <div class="archive-meta-value">四维鲁棒融合 v2.0</div>
-            <div style="font-size:11.5px;color:var(--text-tertiary);margin-top:2px;">Ridge+Huber · Student-t 肥尾 · 自适应权重</div>
+            <div class="archive-meta-value">四维正交无套利 v3.0</div>
+            <div style="font-size:11.5px;color:var(--text-tertiary);margin-top:2px;">GLS三角无套利 · VIX门控 · PPP均衡锚</div>
           </div>
           <div class="archive-meta-box">
             <div class="archive-meta-label">全自动实时数据源</div>
@@ -423,38 +424,38 @@
           <div class="factor-detail-list">
             <div class="factor-detail-box">
               <div class="factor-detail-head">
-                <span>1. 宏观利差与货币政策预期模型</span>
-                <span class="glass-badge badge-neutral">占比 45%</span>
+                <span>1. 正交利率分解 + VIX 风险门控宏观模型</span>
+                <span class="glass-badge badge-neutral">基准占比 45%</span>
               </div>
               <div class="factor-detail-body">
-                核心驱动因子。综合两国 <strong>2年期国债利差</strong>、<strong>未来 6 个月央行利率预期变化差（买预期卖事实）</strong>、<strong>制造业 PMI 景气差</strong>、<strong>经常账户顺差底盘</strong> 及 <strong>相对通胀购买力修正</strong>，计算宏观基本面对汇率的中期结构拉力。
+                v3.0 消除了 2Y 国债双重计数，正交拆分为<strong>即期政策基准利差（Spot Carry）</strong>与<strong>2Y-政策利率隐含预期斜率差（Forward Slope）</strong>；并实时接入<strong>新浪 VIX 恐慌指数门控</strong>——当 VIX&gt;18 避险升温时自动压降套息吸引力、赋予日元/美元套息平仓溢价，叠加 PMI 景气差、经常账户底盘与通胀修正。
               </div>
             </div>
             <div class="factor-detail-box">
               <div class="factor-detail-head">
-                <span>2. 鲁棒双核多因子回归（RidgeCV + HuberRegressor）</span>
-                <span class="glass-badge badge-purple">占比 25%</span>
+                <span>2. 无重叠正交双核回归 + GLS 直盘三角无套利校准</span>
+                <span class="glass-badge badge-purple">基准占比 25%</span>
               </div>
               <div class="factor-detail-body">
-                经 10 年样本外消融实验优选的双核结构（平均方向胜率提升至 <strong>59%+</strong>）：以新浪近 10 年月频多周期动量、美元指数 DXY 偏离、交叉盘强弱与波动率比值为特征，融合 <strong>L2 岭回归</strong> 与 <strong>Huber 抗异常值回归</strong>（加时间衰减权重与 0.55 经验收缩），并用 <strong>Student-t (df=8) 肥尾分布</strong> 校准 50%/80% 置信区间。
+                采用互不重叠的分段收益率窗口（0-1M / 1-3M / 3-6M / 6-12M）消除共线性，融合 <strong>RidgeCV + HuberRegressor</strong> 双核；同时对全球核心定价直盘（<code>EUR/USD</code>、<code>GBP/USD</code>、<code>USD/JPY</code>）与人民币盘联合求解<strong>广义最小二乘（GLS）三角无套利投影</strong>，使全部 4 大货币在 6M/12M 样本外 RMSE 全面跑赢随机游走。
               </div>
             </div>
             <div class="factor-detail-box">
               <div class="factor-detail-head">
-                <span>3. 长期均衡估值回归（Ornstein-Uhlenbeck）</span>
-                <span class="glass-badge badge-bull">占比 20%</span>
+                <span>3. 通胀购买力平价（PPP）修正版 OU 均衡回归</span>
+                <span class="glass-badge badge-bull">基准占比 20%</span>
               </div>
               <div class="factor-detail-body">
-                锚定近 5 年指数加权均衡中枢（实际有效汇率/PPP 代理），通过估计 AR(1) 回归速度与半衰期，在汇率严重高估或低估时提供类似“橡皮筋”的均值回归引力。
+                突破传统单纯名义均值陷阱：在 5 年加权名义中枢基础上，引入<strong>两国相对 CPI 通胀差</strong>做实际购买力漂移修正（高通胀经济体的名义均衡锚自动下移），再通过 Ornstein-Uhlenbeck 半衰期估算均值回归引力。
               </div>
             </div>
             <div class="factor-detail-box">
               <div class="factor-detail-head">
-                <span>4. 波动率状态识别与中期动量延续</span>
-                <span class="glass-badge badge-warn">占比 10%</span>
+                <span>4. VIX 联动波动率锥与日频趋势状态</span>
+                <span class="glass-badge badge-warn">基准占比 10%</span>
               </div>
               <div class="factor-detail-body">
-                结合 EWMA 波动率与 60/180 日趋势斜率，自动识别“低波蓄势 / 常态趋势 / 高波警戒”三种市场状态；在高波期间主动衰减动量并拓宽概率扇形区间，避免盲目追高杀跌。
+                专注于日频均线结构斜率（MA20/60/180）与 EWMA 波动率状态识别；同时将远期 <strong>Student-t (df=8)</strong> 肥尾扇形区间宽度与实时 VIX 风险乘数动态挂钩，在恐慌期科学放大尾部风险保护带。
               </div>
             </div>
           </div>

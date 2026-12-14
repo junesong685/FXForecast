@@ -176,16 +176,21 @@ function renderDetailPanel() {
       ? "var(--bear)"
       : "var(--accent)";
 
+  const majorHint = fh.impliedMajor
+    ? ` · 直盘 ${fh.impliedMajor.code} ${fh.impliedMajor.price}`
+    : "";
+  const vxMult = (state.snapshot.vixStress && state.snapshot.vixStress.volMult) || 1.0;
+
   document.getElementById("detailKpiStrip").innerHTML = `
     <div class="kpi-box tabular">
       <div class="kpi-label">新浪最新汇率</div>
       <div class="kpi-val">${fmtNum(p.spot, p.decimals)}</div>
-      <div class="kpi-sub">均衡锚 ${fmtNum(p.equilibriumPrice, p.decimals)} (${fmtPct(p.valuationDeviationPct)})</div>
+      <div class="kpi-sub">PPP锚 ${fmtNum(p.equilibriumPrice, p.decimals)} (${fmtPct(p.valuationDeviationPct)})</div>
     </div>
     <div class="kpi-box tabular">
       <div class="kpi-label">${h}个月预测中枢 (P50)</div>
       <div class="kpi-val" style="color:${chgColor};">${fmtNum(fh.expectedPrice, p.decimals)}</div>
-      <div class="kpi-sub">预期变动 ${fmtPct(fh.expectedChangePct)}</div>
+      <div class="kpi-sub">${fmtPct(fh.expectedChangePct)}${majorHint}</div>
     </div>
     <div class="kpi-box tabular">
       <div class="kpi-label">50% 核心概率区间</div>
@@ -195,7 +200,7 @@ function renderDetailPanel() {
     <div class="kpi-box tabular">
       <div class="kpi-label">80% 广义风险区间</div>
       <div class="kpi-val" style="font-size:15px;">${fmtNum(fh.band80[0], p.decimals)} ~ ${fmtNum(fh.band80[1], p.decimals)}</div>
-      <div class="kpi-sub">EWMA 年化波动 ${p.ewmaVolPct}%</div>
+      <div class="kpi-sub">波动 ${p.ewmaVolPct}% (VIX×${vxMult})</div>
     </div>
   `;
 
@@ -360,11 +365,11 @@ function renderFanChart() {
     }
   });
 
-  // Equilibrium line
+  // Equilibrium line (PPP-Adjusted)
   const eqY = yScale(p.equilibriumPrice);
   const eqLineSvg = `
     <line x1="${pad.left}" y1="${eqY}" x2="${W - pad.right}" y2="${eqY}" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="3,4" opacity="0.85"/>
-    <text x="${W - pad.right - 4}" y="${eqY - 5}" text-anchor="end" fill="#f59e0b" font-size="10.5" font-weight="600">5年均衡锚 ${p.equilibriumPrice.toFixed(dec)}</text>
+    <text x="${W - pad.right - 4}" y="${eqY - 5}" text-anchor="end" fill="#f59e0b" font-size="10.5" font-weight="600">PPP均衡锚 ${p.equilibriumPrice.toFixed(dec)}</text>
   `;
 
   // Split line (Today)
@@ -667,6 +672,9 @@ function renderDataHub() {
       `);
     }
     factors.forEach((f) => {
+      const fcstLine = f.forecast6m
+        ? `<div style="font-size:11.5px;color:var(--accent);font-weight:600;" class="tabular">无套利6M预测：${f.forecast6m.price} (${fmtPct(f.forecast6m.changePct)})</div>`
+        : `<div style="font-size:11px;color:var(--text-tertiary);">${f.source}</div>`;
       cards.push(`
         <div class="glass-card hub-factor-card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -678,7 +686,7 @@ function renderDataHub() {
             <span style="color:${f.changePct >= 0 ? "var(--bull)" : "var(--bear)"};">日 ${fmtPct(f.changePct)}</span>
             <span>${f.asOf}</span>
           </div>
-          <div style="font-size:11px;color:var(--text-tertiary);">${f.source}</div>
+          ${fcstLine}
         </div>
       `);
     });
@@ -794,7 +802,8 @@ function renderStatusChips() {
     `美元指数 DXY：<strong>${s.dxy.value}</strong> (${s.dxy.date})`;
   const vixEl = document.getElementById("chipVix");
   if (vixEl && s.vix) {
-    vixEl.innerHTML = `VIX 恐慌：<strong>${Number(s.vix.value).toFixed(2)}</strong> (${s.vix.level})`;
+    const gateTxt = s.vixStress ? ` · 套息门控 ${s.vixStress.carryGate}` : "";
+    vixEl.innerHTML = `VIX 恐慌：<strong>${Number(s.vix.value).toFixed(2)}</strong> (${s.vix.level}${gateTxt})`;
   }
   document.getElementById("chipSyncTime").textContent =
     `同步：${s.macroSyncedAt || s.dataSyncedAt || s.generatedAt}`;

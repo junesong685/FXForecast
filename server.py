@@ -190,7 +190,7 @@ class ForecastHandler(BaseHTTPRequestHandler):
                 if os.path.exists(fe.FORECAST_CACHE_FILE):
                     with open(fe.FORECAST_CACHE_FILE, "r", encoding="utf-8") as f:
                         snap = json.load(f)
-                    if snap.get("dataHub") and snap.get("pairs", {}).get("usdcny", {}).get("backtests"):
+                    if snap.get("vixStress") and snap.get("dataHub") and snap.get("pairs", {}).get("usdcny", {}).get("backtests"):
                         snap["scheduler"] = scheduler.status_dict()
                         self._send_json({"ok": True, "data": snap})
                         return
