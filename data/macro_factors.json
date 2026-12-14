@@ -1,0 +1,711 @@
+{
+  "updatedAt": "2026-12-14 11:22:25",
+  "userCustomized": false,
+  "liveFieldsCount": 14,
+  "liveFieldsSummary": [
+    "美2Y=4.74%(2026-12-11)",
+    "中2Y=1.11%(2026-12-11)",
+    "欧2Y=2.97%(2026-12-10)",
+    "ECB利率=2.5%(2026-12-14)",
+    "日2Y=1.8%(2026-12-11)",
+    "BoE利率=4.0%(2026-12-10)",
+    "英CPI=3.6%(2026-11-18)",
+    "Fed利率=4.25%(2026-12-10)",
+    "美PMI=55.4(2026-12-01)",
+    "美核心CPI=2.9%(2026-12-10)",
+    "中LPR=3.0%(2026-11-20)",
+    "中PMI=49.4(2026-11)",
+    "中CPI=0.6%(2026-11)",
+    "VIX恐慌=23.24(2026-12-12)"
+  ],
+  "vix": {
+    "name": "CBOE VIX 恐慌指数",
+    "symbol": "znb_VIX",
+    "value": 23.24,
+    "change": -2.98,
+    "changePct": -11.37,
+    "asOf": "2026-12-12",
+    "level": "避险升温",
+    "levelCode": "warn",
+    "source": "新浪财经 (znb_VIX)",
+    "mode": "auto_live"
+  },
+  "economies": {
+    "US": {
+      "name": "美国",
+      "policyRate": 4.25,
+      "bond2y": 4.74,
+      "policyShift6m": 25.4,
+      "pmi": 55.4,
+      "cpi": 2.9,
+      "caBalance": -3.2,
+      "provenance": {
+        "bond2y": {
+          "mode": "auto_live",
+          "source": "东方财富·美2Y国债",
+          "asOf": "2026-12-11"
+        },
+        "policyRate": {
+          "mode": "auto_live",
+          "source": "东方财富·美联储决议",
+          "asOf": "2026-12-10"
+        },
+        "policyShift6m": {
+          "mode": "auto_live",
+          "source": "2Y国债-政策利率市场隐含推导",
+          "asOf": "2026-12-11"
+        },
+        "pmi": {
+          "mode": "auto_live",
+          "source": "东方财富·美国ISM PMI",
+          "asOf": "2026-12-01"
+        },
+        "cpi": {
+          "mode": "auto_live",
+          "source": "东方财富·美国核心CPI",
+          "asOf": "2026-12-10"
+        },
+        "caBalance": {
+          "mode": "verified_baseline",
+          "source": "IMF 季度经常账户",
+          "asOf": "2026-Q3"
+        }
+      }
+    },
+    "EU": {
+      "name": "欧元区",
+      "policyRate": 2.5,
+      "bond2y": 2.97,
+      "policyShift6m": 24.1,
+      "pmi": 48.6,
+      "cpi": 3.5,
+      "caBalance": 2.1,
+      "provenance": {
+        "bond2y": {
+          "mode": "auto_live",
+          "source": "欧央行官方SDMX·2Y",
+          "asOf": "2026-12-10"
+        },
+        "policyRate": {
+          "mode": "auto_live",
+          "source": "欧央行官方SDMX·DFR",
+          "asOf": "2026-12-14"
+        },
+        "policyShift6m": {
+          "mode": "auto_live",
+          "source": "2Y国债-政策利率市场隐含推导",
+          "asOf": "2026-12-10"
+        },
+        "pmi": {
+          "mode": "verified_baseline",
+          "source": "欧元区制造业 PMI 核验",
+          "asOf": "2026-11"
+        },
+        "cpi": {
+          "mode": "verified_baseline",
+          "source": "欧盟统计局 HICP 核验",
+          "asOf": "2026-11"
+        },
+        "caBalance": {
+          "mode": "verified_baseline",
+          "source": "IMF 季度经常账户",
+          "asOf": "2026-Q3"
+        }
+      }
+    },
+    "UK": {
+      "name": "英国",
+      "policyRate": 4.0,
+      "bond2y": 4.28,
+      "policyShift6m": 11.7,
+      "pmi": 49.5,
+      "cpi": 3.6,
+      "caBalance": -2.9,
+      "provenance": {
+        "bond2y": {
+          "mode": "verified_baseline",
+          "source": "英国2Y国债收益率基准",
+          "asOf": "2026-12-14"
+        },
+        "policyRate": {
+          "mode": "auto_live",
+          "source": "英国央行官方API",
+          "asOf": "2026-12-10"
+        },
+        "policyShift6m": {
+          "mode": "verified_baseline",
+          "source": "2Y国债-政策利率市场隐含推导",
+          "asOf": "2026-12-14"
+        },
+        "pmi": {
+          "mode": "verified_baseline",
+          "source": "英国制造业 PMI 核验",
+          "asOf": "2026-11"
+        },
+        "cpi": {
+          "mode": "auto_live",
+          "source": "东方财富·英国CPI",
+          "asOf": "2026-11-18"
+        },
+        "caBalance": {
+          "mode": "verified_baseline",
+          "source": "IMF 季度经常账户",
+          "asOf": "2026-Q3"
+        }
+      }
+    },
+    "JP": {
+      "name": "日本",
+      "policyRate": 1.25,
+      "bond2y": 1.8,
+      "policyShift6m": 29.3,
+      "pmi": 50.2,
+      "cpi": 2.6,
+      "caBalance": 3.9,
+      "provenance": {
+        "bond2y": {
+          "mode": "auto_live",
+          "source": "日本财务省官方·2Y JGB",
+          "asOf": "2026-12-11"
+        },
+        "policyRate": {
+          "mode": "verified_baseline",
+          "source": "日本央行 BoJ 决议",
+          "asOf": "2026-10-30"
+        },
+        "policyShift6m": {
+          "mode": "auto_live",
+          "source": "2Y国债-政策利率市场隐含推导",
+          "asOf": "2026-12-11"
+        },
+        "pmi": {
+          "mode": "verified_baseline",
+          "source": "日本短观/PMI 核验",
+          "asOf": "2026-12"
+        },
+        "cpi": {
+          "mode": "verified_baseline",
+          "source": "日本总务省核心 CPI",
+          "asOf": "2026-11"
+        },
+        "caBalance": {
+          "mode": "verified_baseline",
+          "source": "IMF 季度经常账户",
+          "asOf": "2026-Q3"
+        }
+      }
+    },
+    "CN": {
+      "name": "中国",
+      "policyRate": 3.0,
+      "bond2y": 1.11,
+      "policyShift6m": -10.0,
+      "pmi": 49.4,
+      "cpi": 0.6,
+      "caBalance": 2.5,
+      "provenance": {
+        "bond2y": {
+          "mode": "auto_live",
+          "source": "东方财富·中2Y国债",
+          "asOf": "2026-12-11"
+        },
+        "policyRate": {
+          "mode": "auto_live",
+          "source": "东方财富·央行LPR",
+          "asOf": "2026-11-20"
+        },
+        "policyShift6m": {
+          "mode": "verified_baseline",
+          "source": "中国货币政策稳健偏松",
+          "asOf": "2026-12-14"
+        },
+        "pmi": {
+          "mode": "auto_live",
+          "source": "东方财富·统计局PMI",
+          "asOf": "2026-11"
+        },
+        "cpi": {
+          "mode": "auto_live",
+          "source": "东方财富·统计局CPI",
+          "asOf": "2026-11"
+        },
+        "caBalance": {
+          "mode": "verified_baseline",
+          "source": "外汇局经常账户顺差",
+          "asOf": "2026-Q3"
+        }
+      }
+    }
+  },
+  "centralBankCalendar": {
+    "asOfDate": "2026-12-14",
+    "activeEventWindow": [
+      "欧洲央行 ECB (2026-12-17)",
+      "英国央行 BoE (2026-12-17)",
+      "日本央行 BoJ (2026-12-18)"
+    ],
+    "meetings": [
+      {
+        "econ": "US",
+        "currency": "USD",
+        "bank": "美联储 FOMC",
+        "rateName": "联邦基金目标利率上限",
+        "currentRate": 4.25,
+        "previousRate": 4,
+        "lastMeetingDate": "2026-12-10",
+        "nextMeetingDate": "2027-01-27",
+        "daysToNext": 44,
+        "hasDotPlotOrReport": false,
+        "status": "44 天后议息",
+        "statusCode": "scheduled",
+        "releaseRule": "美东时间 14:00 公布决议（次日北京时间凌晨 02:00/03:00）",
+        "lastActionNote": "2026-12-09 加息 25bp 至 4.00%-4.25%，点阵图暗示 2027 年仍有加息空间",
+        "officialUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "dataMode": "auto_live",
+        "dataSource": "东方财富·美联储决议"
+      },
+      {
+        "econ": "EU",
+        "currency": "EUR",
+        "bank": "欧洲央行 ECB",
+        "rateName": "存款便利利率 (DFR)",
+        "currentRate": 2.5,
+        "previousRate": null,
+        "lastMeetingDate": "2026-12-14",
+        "nextMeetingDate": "2026-12-17",
+        "daysToNext": 3,
+        "hasDotPlotOrReport": true,
+        "status": "3 天后议息（高敏感窗口）",
+        "statusCode": "imminent",
+        "releaseRule": "法兰克福时间 14:15 公布决议（北京时间 20:15/21:15）",
+        "lastActionNote": "官方存款便利利率 2.50%，欧元区 2Y 国债已定价上行，12月17日会议偏鹰",
+        "officialUrl": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+        "dataMode": "auto_live",
+        "dataSource": "欧央行官方SDMX·DFR"
+      },
+      {
+        "econ": "UK",
+        "currency": "GBP",
+        "bank": "英国央行 BoE",
+        "rateName": "英国央行基准利率 (Bank Rate)",
+        "currentRate": 4.0,
+        "previousRate": null,
+        "lastMeetingDate": "2026-12-10",
+        "nextMeetingDate": "2026-12-17",
+        "daysToNext": 3,
+        "hasDotPlotOrReport": false,
+        "status": "3 天后议息（高敏感窗口）",
+        "statusCode": "imminent",
+        "releaseRule": "伦敦时间周四 12:00 公布决议（北京时间 19:00/20:00）",
+        "lastActionNote": "2026-11-05 加息 25bp 至 4.00%，英国 CPI 3.6% 粘性偏高，12月17日会议受高度关注",
+        "officialUrl": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+        "dataMode": "auto_live",
+        "dataSource": "英国央行官方API"
+      },
+      {
+        "econ": "JP",
+        "currency": "JPY",
+        "bank": "日本央行 BoJ",
+        "rateName": "无担保隔夜拆借目标利率",
+        "currentRate": 1.25,
+        "previousRate": null,
+        "lastMeetingDate": "2026-10-30",
+        "nextMeetingDate": "2026-12-18",
+        "daysToNext": 4,
+        "hasDotPlotOrReport": false,
+        "status": "4 天后议息（高敏感窗口）",
+        "statusCode": "imminent",
+        "releaseRule": "东京时间午间公布决议（北京时间约 10:30-11:30）",
+        "lastActionNote": "政策利率 1.25%，日本财务省 2Y 国债已升至 1.80%，市场强烈定价 12月18日继续加息",
+        "officialUrl": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+        "dataMode": "verified_baseline",
+        "dataSource": "日本央行 BoJ 决议"
+      },
+      {
+        "econ": "CN",
+        "currency": "CNY",
+        "bank": "中国人民银行 PBOC",
+        "rateName": "1年期 / 5年期 LPR",
+        "currentRate": 3.0,
+        "previousRate": null,
+        "lastMeetingDate": "2026-11-20",
+        "nextMeetingDate": "2026-12-21",
+        "daysToNext": 7,
+        "hasDotPlotOrReport": false,
+        "status": "7 天后议息",
+        "statusCode": "scheduled",
+        "releaseRule": "每月 20 日北京时间 09:00 公布（遇节假日顺延至下一工作日）",
+        "lastActionNote": "1年期 LPR 维持 3.00%、5年期 3.50%，中国 2Y 国债 1.11%，政策保持稳健适度宽松",
+        "officialUrl": "http://www.pbc.gov.cn/",
+        "dataMode": "auto_live",
+        "dataSource": "东方财富·央行LPR"
+      }
+    ]
+  },
+  "releaseRecords": [
+    {
+      "publishDate": "2027-01-28",
+      "econ": "US",
+      "category": "rate",
+      "indicator": "美国:联邦基金利率目标:上限",
+      "period": "2027年01月",
+      "previous": "4.25%",
+      "expected": "待公布",
+      "actual": "待公布",
+      "changeOrRevision": "--",
+      "source": "东方财富·美联储决议",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2027-01-13",
+      "econ": "US",
+      "category": "cpi",
+      "indicator": "美国:核心CPI:季调:当月同比",
+      "period": "2026年12月",
+      "previous": "2.9%",
+      "expected": "待公布",
+      "actual": "待公布",
+      "changeOrRevision": "--",
+      "source": "东方财富·美国核心CPI",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2027-01-04",
+      "econ": "US",
+      "category": "pmi",
+      "indicator": "美国:供应管理协会(ISM):PMI:季调",
+      "period": "2026年12月",
+      "previous": "55.4",
+      "expected": "待公布",
+      "actual": "待公布",
+      "changeOrRevision": "--",
+      "source": "东方财富·美国ISM PMI",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-17",
+      "econ": "UK",
+      "category": "rate",
+      "indicator": "英国央行决议",
+      "period": "2026年12月",
+      "previous": "4%",
+      "expected": "待公布",
+      "actual": "待公布",
+      "changeOrRevision": "--",
+      "source": "东方财富·英央行决议",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-16",
+      "econ": "UK",
+      "category": "cpi",
+      "indicator": "英国:CPI:同比",
+      "period": "2026年11月",
+      "previous": "3.6%",
+      "expected": "待公布",
+      "actual": "待公布",
+      "changeOrRevision": "--",
+      "source": "东方财富·英国CPI同比",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-14",
+      "econ": "EU",
+      "category": "rate",
+      "indicator": "欧洲央行存款便利利率 (DFR)",
+      "period": "最新生效",
+      "previous": "2.25%",
+      "expected": "12/17 偏鹰预期",
+      "actual": "2.5%",
+      "changeOrRevision": "官方直连",
+      "source": "欧央行官方SDMX",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-11",
+      "econ": "US",
+      "category": "bond",
+      "indicator": "美国 2年期国债收益率",
+      "period": "日频",
+      "previous": "--",
+      "expected": "政策利率 4.25%",
+      "actual": "4.74%",
+      "changeOrRevision": "利差 +0.49%",
+      "source": "东方财富·中美国债",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-11",
+      "econ": "CN",
+      "category": "bond",
+      "indicator": "中国 2年期国债收益率",
+      "period": "日频",
+      "previous": "--",
+      "expected": "1Y LPR 3.0%",
+      "actual": "1.11%",
+      "changeOrRevision": "中美2Y差 +3.63%",
+      "source": "东方财富·中美国债",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-11",
+      "econ": "JP",
+      "category": "bond",
+      "indicator": "日本 2年期国债收益率 (JGB)",
+      "period": "日频",
+      "previous": "--",
+      "expected": "BoJ利率 1.25%",
+      "actual": "1.8%",
+      "changeOrRevision": "隐含6M +29.3bp",
+      "source": "日本财务省官方CSV",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-10",
+      "econ": "US",
+      "category": "rate",
+      "indicator": "美国:联邦基金利率目标:上限",
+      "period": "2026年12月",
+      "previous": "4%",
+      "expected": "--",
+      "actual": "4.25%",
+      "changeOrRevision": "+0.25%",
+      "source": "东方财富·美联储决议",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-10",
+      "econ": "US",
+      "category": "cpi",
+      "indicator": "美国:核心CPI:季调:当月同比",
+      "period": "2026年11月",
+      "previous": "--",
+      "expected": "--",
+      "actual": "2.9%",
+      "changeOrRevision": "--",
+      "source": "东方财富·美国核心CPI",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-10",
+      "econ": "EU",
+      "category": "bond",
+      "indicator": "欧元区 AAA 2年期国债收益率",
+      "period": "日频",
+      "previous": "--",
+      "expected": "DFR 2.5%",
+      "actual": "2.97%",
+      "changeOrRevision": "隐含6M +24.1bp",
+      "source": "欧央行官方SDMX",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-01",
+      "econ": "US",
+      "category": "pmi",
+      "indicator": "美国:供应管理协会(ISM):PMI:季调",
+      "period": "2026年11月",
+      "previous": "55.5",
+      "expected": "--",
+      "actual": "55.4",
+      "changeOrRevision": "-0.10",
+      "source": "东方财富·美国ISM PMI",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-11-20",
+      "econ": "CN",
+      "category": "rate",
+      "indicator": "中国 1年期 LPR 报价",
+      "period": "月度",
+      "previous": "3.00%",
+      "expected": "3.00%",
+      "actual": "3.0%",
+      "changeOrRevision": "0.00%",
+      "source": "东方财富·央行LPR",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-11-18",
+      "econ": "UK",
+      "category": "cpi",
+      "indicator": "英国:CPI:同比",
+      "period": "2026年10月",
+      "previous": "3.5%",
+      "expected": "--",
+      "actual": "3.6%",
+      "changeOrRevision": "+0.10%",
+      "source": "东方财富·英国CPI同比",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-11-10",
+      "econ": "US",
+      "category": "cpi",
+      "indicator": "美国:核心CPI:季调:当月同比",
+      "period": "2026年10月",
+      "previous": "2.6%",
+      "expected": "待公布",
+      "actual": "待公布",
+      "changeOrRevision": "--",
+      "source": "东方财富·美国核心CPI",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-11-05",
+      "econ": "UK",
+      "category": "rate",
+      "indicator": "英国央行决议",
+      "period": "2026年11月",
+      "previous": "3.75%",
+      "expected": "--",
+      "actual": "4%",
+      "changeOrRevision": "+0.25%",
+      "source": "东方财富·英央行决议",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-11-02",
+      "econ": "US",
+      "category": "pmi",
+      "indicator": "美国:供应管理协会(ISM):PMI:季调",
+      "period": "2026年10月",
+      "previous": "54.5",
+      "expected": "--",
+      "actual": "55.5",
+      "changeOrRevision": "+1.00",
+      "source": "东方财富·美国ISM PMI",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-11",
+      "econ": "CN",
+      "category": "pmi",
+      "indicator": "中国官方制造业 PMI",
+      "period": "月度",
+      "previous": "50.0 荣枯线",
+      "expected": "50.0",
+      "actual": "49.4",
+      "changeOrRevision": "-0.6",
+      "source": "东方财富·统计局PMI",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-11",
+      "econ": "CN",
+      "category": "cpi",
+      "indicator": "中国全国 CPI 同比",
+      "period": "月度",
+      "previous": "--",
+      "expected": "温和低通胀",
+      "actual": "0.6%",
+      "changeOrRevision": "官方公布",
+      "source": "东方财富·统计局CPI",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-10-29",
+      "econ": "US",
+      "category": "rate",
+      "indicator": "美国:联邦基金利率目标:上限",
+      "period": "2026年10月",
+      "previous": "4%",
+      "expected": "--",
+      "actual": "4%",
+      "changeOrRevision": "+0.00%",
+      "source": "东方财富·美联储决议",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-10-21",
+      "econ": "UK",
+      "category": "cpi",
+      "indicator": "英国:CPI:同比",
+      "period": "2026年09月",
+      "previous": "3.1%",
+      "expected": "--",
+      "actual": "3.5%",
+      "changeOrRevision": "+0.40%",
+      "source": "东方财富·英国CPI同比",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-10-14",
+      "econ": "US",
+      "category": "cpi",
+      "indicator": "美国:核心CPI:季调:当月同比",
+      "period": "2026年09月",
+      "previous": "2.4%",
+      "expected": "--",
+      "actual": "2.6%",
+      "changeOrRevision": "+0.20%",
+      "source": "东方财富·美国核心CPI",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-10-01",
+      "econ": "US",
+      "category": "pmi",
+      "indicator": "美国:供应管理协会(ISM):PMI:季调",
+      "period": "2026年09月",
+      "previous": "54.6",
+      "expected": "--",
+      "actual": "54.5",
+      "changeOrRevision": "-0.10",
+      "source": "东方财富·美国ISM PMI",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-09-17",
+      "econ": "US",
+      "category": "rate",
+      "indicator": "美国:联邦基金利率目标:上限",
+      "period": "2026年09月",
+      "previous": "3.75%",
+      "expected": "--",
+      "actual": "4%",
+      "changeOrRevision": "+0.25%",
+      "source": "东方财富·美联储决议",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-09-17",
+      "econ": "UK",
+      "category": "rate",
+      "indicator": "英国央行决议",
+      "period": "2026年09月",
+      "previous": "3.75%",
+      "expected": "--",
+      "actual": "3.75%",
+      "changeOrRevision": "+0.00%",
+      "source": "东方财富·英央行决议",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-09-16",
+      "econ": "UK",
+      "category": "cpi",
+      "indicator": "英国:CPI:同比",
+      "period": "2026年08月",
+      "previous": "2.9%",
+      "expected": "--",
+      "actual": "3.1%",
+      "changeOrRevision": "+0.20%",
+      "source": "东方财富·英国CPI同比",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-07-30",
+      "econ": "UK",
+      "category": "rate",
+      "indicator": "英国央行决议",
+      "period": "2026年07月",
+      "previous": "3.75%",
+      "expected": "--",
+      "actual": "3.75%",
+      "changeOrRevision": "+0.00%",
+      "source": "东方财富·英央行决议",
+      "mode": "auto_live"
+    }
+  ]
+}

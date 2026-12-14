@@ -1,0 +1,3766 @@
+{
+  "generatedAt": "2026-12-14 11:26:02",
+  "dataSyncedAt": "2026-12-14 11:22:14",
+  "macroSyncedAt": "2026-12-14 11:22:25",
+  "strategyMeta": {
+    "name": "FXForecast 四维宏观量化融合策略 v1.0",
+    "designedDate": "2026年12月14日",
+    "designedDateISO": "2026-12-14",
+    "designedByModel": "Gemini 4 Neon",
+    "platform": "Google Antigravity",
+    "primaryDataSource": "新浪财经外汇日K线 (vip.stock.finance.sina.com.cn)",
+    "horizons": [
+      3,
+      6,
+      9,
+      12
+    ],
+    "defaultHorizon": 6,
+    "weights": {
+      "macro": 0.45,
+      "ridge": 0.25,
+      "meanReversion": 0.2,
+      "regimeMomentum": 0.1
+    },
+    "updateSchedule": {
+      "macroFullUpdate": "每月一次（PMI / CPI / 非农等核心月度数据公布后）",
+      "marketSync": "每周一次（同步新浪最新外汇日K与美元指数 DXY）",
+      "eventTrigger": "事件触发（美联储 FOMC / 欧央行 / 英央行 / 日央行议息后 24 小时内）",
+      "modelRetrain": "每季度一次（滚动历史窗口重估岭回归正则化参数与均衡半衰期）"
+    }
+  },
+  "dxy": {
+    "value": 105.45,
+    "date": "2026-12-14"
+  },
+  "vix": {
+    "name": "CBOE VIX 恐慌指数",
+    "symbol": "znb_VIX",
+    "value": 23.24,
+    "change": -2.98,
+    "changePct": -11.37,
+    "asOf": "2026-12-12",
+    "level": "避险升温",
+    "levelCode": "warn",
+    "source": "新浪财经 (znb_VIX)",
+    "mode": "auto_live"
+  },
+  "macro": {
+    "updatedAt": "2026-12-14 11:22:25",
+    "userCustomized": false,
+    "liveFieldsCount": 14,
+    "liveFieldsSummary": [
+      "美2Y=4.74%(2026-12-11)",
+      "中2Y=1.11%(2026-12-11)",
+      "欧2Y=2.97%(2026-12-10)",
+      "ECB利率=2.5%(2026-12-14)",
+      "日2Y=1.8%(2026-12-11)",
+      "BoE利率=4.0%(2026-12-10)",
+      "英CPI=3.6%(2026-11-18)",
+      "Fed利率=4.25%(2026-12-10)",
+      "美PMI=55.4(2026-12-01)",
+      "美核心CPI=2.9%(2026-12-10)",
+      "中LPR=3.0%(2026-11-20)",
+      "中PMI=49.4(2026-11)",
+      "中CPI=0.6%(2026-11)",
+      "VIX恐慌=23.24(2026-12-12)"
+    ],
+    "vix": {
+      "name": "CBOE VIX 恐慌指数",
+      "symbol": "znb_VIX",
+      "value": 23.24,
+      "change": -2.98,
+      "changePct": -11.37,
+      "asOf": "2026-12-12",
+      "level": "避险升温",
+      "levelCode": "warn",
+      "source": "新浪财经 (znb_VIX)",
+      "mode": "auto_live"
+    },
+    "economies": {
+      "US": {
+        "name": "美国",
+        "policyRate": 4.25,
+        "bond2y": 4.74,
+        "policyShift6m": 25.4,
+        "pmi": 55.4,
+        "cpi": 2.9,
+        "caBalance": -3.2,
+        "provenance": {
+          "bond2y": {
+            "mode": "auto_live",
+            "source": "东方财富·美2Y国债",
+            "asOf": "2026-12-11"
+          },
+          "policyRate": {
+            "mode": "auto_live",
+            "source": "东方财富·美联储决议",
+            "asOf": "2026-12-10"
+          },
+          "policyShift6m": {
+            "mode": "auto_live",
+            "source": "2Y国债-政策利率市场隐含推导",
+            "asOf": "2026-12-11"
+          },
+          "pmi": {
+            "mode": "auto_live",
+            "source": "东方财富·美国ISM PMI",
+            "asOf": "2026-12-01"
+          },
+          "cpi": {
+            "mode": "auto_live",
+            "source": "东方财富·美国核心CPI",
+            "asOf": "2026-12-10"
+          },
+          "caBalance": {
+            "mode": "verified_baseline",
+            "source": "IMF 季度经常账户",
+            "asOf": "2026-Q3"
+          }
+        }
+      },
+      "EU": {
+        "name": "欧元区",
+        "policyRate": 2.5,
+        "bond2y": 2.97,
+        "policyShift6m": 24.1,
+        "pmi": 48.6,
+        "cpi": 3.5,
+        "caBalance": 2.1,
+        "provenance": {
+          "bond2y": {
+            "mode": "auto_live",
+            "source": "欧央行官方SDMX·2Y",
+            "asOf": "2026-12-10"
+          },
+          "policyRate": {
+            "mode": "auto_live",
+            "source": "欧央行官方SDMX·DFR",
+            "asOf": "2026-12-14"
+          },
+          "policyShift6m": {
+            "mode": "auto_live",
+            "source": "2Y国债-政策利率市场隐含推导",
+            "asOf": "2026-12-10"
+          },
+          "pmi": {
+            "mode": "verified_baseline",
+            "source": "欧元区制造业 PMI 核验",
+            "asOf": "2026-11"
+          },
+          "cpi": {
+            "mode": "verified_baseline",
+            "source": "欧盟统计局 HICP 核验",
+            "asOf": "2026-11"
+          },
+          "caBalance": {
+            "mode": "verified_baseline",
+            "source": "IMF 季度经常账户",
+            "asOf": "2026-Q3"
+          }
+        }
+      },
+      "UK": {
+        "name": "英国",
+        "policyRate": 4.0,
+        "bond2y": 4.28,
+        "policyShift6m": 11.7,
+        "pmi": 49.5,
+        "cpi": 3.6,
+        "caBalance": -2.9,
+        "provenance": {
+          "bond2y": {
+            "mode": "verified_baseline",
+            "source": "英国2Y国债收益率基准",
+            "asOf": "2026-12-14"
+          },
+          "policyRate": {
+            "mode": "auto_live",
+            "source": "英国央行官方API",
+            "asOf": "2026-12-10"
+          },
+          "policyShift6m": {
+            "mode": "verified_baseline",
+            "source": "2Y国债-政策利率市场隐含推导",
+            "asOf": "2026-12-14"
+          },
+          "pmi": {
+            "mode": "verified_baseline",
+            "source": "英国制造业 PMI 核验",
+            "asOf": "2026-11"
+          },
+          "cpi": {
+            "mode": "auto_live",
+            "source": "东方财富·英国CPI",
+            "asOf": "2026-11-18"
+          },
+          "caBalance": {
+            "mode": "verified_baseline",
+            "source": "IMF 季度经常账户",
+            "asOf": "2026-Q3"
+          }
+        }
+      },
+      "JP": {
+        "name": "日本",
+        "policyRate": 1.25,
+        "bond2y": 1.8,
+        "policyShift6m": 29.3,
+        "pmi": 50.2,
+        "cpi": 2.6,
+        "caBalance": 3.9,
+        "provenance": {
+          "bond2y": {
+            "mode": "auto_live",
+            "source": "日本财务省官方·2Y JGB",
+            "asOf": "2026-12-11"
+          },
+          "policyRate": {
+            "mode": "verified_baseline",
+            "source": "日本央行 BoJ 决议",
+            "asOf": "2026-10-30"
+          },
+          "policyShift6m": {
+            "mode": "auto_live",
+            "source": "2Y国债-政策利率市场隐含推导",
+            "asOf": "2026-12-11"
+          },
+          "pmi": {
+            "mode": "verified_baseline",
+            "source": "日本短观/PMI 核验",
+            "asOf": "2026-12"
+          },
+          "cpi": {
+            "mode": "verified_baseline",
+            "source": "日本总务省核心 CPI",
+            "asOf": "2026-11"
+          },
+          "caBalance": {
+            "mode": "verified_baseline",
+            "source": "IMF 季度经常账户",
+            "asOf": "2026-Q3"
+          }
+        }
+      },
+      "CN": {
+        "name": "中国",
+        "policyRate": 3.0,
+        "bond2y": 1.11,
+        "policyShift6m": -10.0,
+        "pmi": 49.4,
+        "cpi": 0.6,
+        "caBalance": 2.5,
+        "provenance": {
+          "bond2y": {
+            "mode": "auto_live",
+            "source": "东方财富·中2Y国债",
+            "asOf": "2026-12-11"
+          },
+          "policyRate": {
+            "mode": "auto_live",
+            "source": "东方财富·央行LPR",
+            "asOf": "2026-11-20"
+          },
+          "policyShift6m": {
+            "mode": "verified_baseline",
+            "source": "中国货币政策稳健偏松",
+            "asOf": "2026-12-14"
+          },
+          "pmi": {
+            "mode": "auto_live",
+            "source": "东方财富·统计局PMI",
+            "asOf": "2026-11"
+          },
+          "cpi": {
+            "mode": "auto_live",
+            "source": "东方财富·统计局CPI",
+            "asOf": "2026-11"
+          },
+          "caBalance": {
+            "mode": "verified_baseline",
+            "source": "外汇局经常账户顺差",
+            "asOf": "2026-Q3"
+          }
+        }
+      }
+    },
+    "centralBankCalendar": {
+      "asOfDate": "2026-12-14",
+      "activeEventWindow": [
+        "欧洲央行 ECB (2026-12-17)",
+        "英国央行 BoE (2026-12-17)",
+        "日本央行 BoJ (2026-12-18)"
+      ],
+      "meetings": [
+        {
+          "econ": "US",
+          "currency": "USD",
+          "bank": "美联储 FOMC",
+          "rateName": "联邦基金目标利率上限",
+          "currentRate": 4.25,
+          "previousRate": 4,
+          "lastMeetingDate": "2026-12-10",
+          "nextMeetingDate": "2027-01-27",
+          "daysToNext": 44,
+          "hasDotPlotOrReport": false,
+          "status": "44 天后议息",
+          "statusCode": "scheduled",
+          "releaseRule": "美东时间 14:00 公布决议（次日北京时间凌晨 02:00/03:00）",
+          "lastActionNote": "2026-12-09 加息 25bp 至 4.00%-4.25%，点阵图暗示 2027 年仍有加息空间",
+          "officialUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+          "dataMode": "auto_live",
+          "dataSource": "东方财富·美联储决议"
+        },
+        {
+          "econ": "EU",
+          "currency": "EUR",
+          "bank": "欧洲央行 ECB",
+          "rateName": "存款便利利率 (DFR)",
+          "currentRate": 2.5,
+          "previousRate": null,
+          "lastMeetingDate": "2026-12-14",
+          "nextMeetingDate": "2026-12-17",
+          "daysToNext": 3,
+          "hasDotPlotOrReport": true,
+          "status": "3 天后议息（高敏感窗口）",
+          "statusCode": "imminent",
+          "releaseRule": "法兰克福时间 14:15 公布决议（北京时间 20:15/21:15）",
+          "lastActionNote": "官方存款便利利率 2.50%，欧元区 2Y 国债已定价上行，12月17日会议偏鹰",
+          "officialUrl": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+          "dataMode": "auto_live",
+          "dataSource": "欧央行官方SDMX·DFR"
+        },
+        {
+          "econ": "UK",
+          "currency": "GBP",
+          "bank": "英国央行 BoE",
+          "rateName": "英国央行基准利率 (Bank Rate)",
+          "currentRate": 4.0,
+          "previousRate": null,
+          "lastMeetingDate": "2026-12-10",
+          "nextMeetingDate": "2026-12-17",
+          "daysToNext": 3,
+          "hasDotPlotOrReport": false,
+          "status": "3 天后议息（高敏感窗口）",
+          "statusCode": "imminent",
+          "releaseRule": "伦敦时间周四 12:00 公布决议（北京时间 19:00/20:00）",
+          "lastActionNote": "2026-11-05 加息 25bp 至 4.00%，英国 CPI 3.6% 粘性偏高，12月17日会议受高度关注",
+          "officialUrl": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+          "dataMode": "auto_live",
+          "dataSource": "英国央行官方API"
+        },
+        {
+          "econ": "JP",
+          "currency": "JPY",
+          "bank": "日本央行 BoJ",
+          "rateName": "无担保隔夜拆借目标利率",
+          "currentRate": 1.25,
+          "previousRate": null,
+          "lastMeetingDate": "2026-10-30",
+          "nextMeetingDate": "2026-12-18",
+          "daysToNext": 4,
+          "hasDotPlotOrReport": false,
+          "status": "4 天后议息（高敏感窗口）",
+          "statusCode": "imminent",
+          "releaseRule": "东京时间午间公布决议（北京时间约 10:30-11:30）",
+          "lastActionNote": "政策利率 1.25%，日本财务省 2Y 国债已升至 1.80%，市场强烈定价 12月18日继续加息",
+          "officialUrl": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+          "dataMode": "verified_baseline",
+          "dataSource": "日本央行 BoJ 决议"
+        },
+        {
+          "econ": "CN",
+          "currency": "CNY",
+          "bank": "中国人民银行 PBOC",
+          "rateName": "1年期 / 5年期 LPR",
+          "currentRate": 3.0,
+          "previousRate": null,
+          "lastMeetingDate": "2026-11-20",
+          "nextMeetingDate": "2026-12-21",
+          "daysToNext": 7,
+          "hasDotPlotOrReport": false,
+          "status": "7 天后议息",
+          "statusCode": "scheduled",
+          "releaseRule": "每月 20 日北京时间 09:00 公布（遇节假日顺延至下一工作日）",
+          "lastActionNote": "1年期 LPR 维持 3.00%、5年期 3.50%，中国 2Y 国债 1.11%，政策保持稳健适度宽松",
+          "officialUrl": "http://www.pbc.gov.cn/",
+          "dataMode": "auto_live",
+          "dataSource": "东方财富·央行LPR"
+        }
+      ]
+    },
+    "releaseRecords": [
+      {
+        "publishDate": "2027-01-28",
+        "econ": "US",
+        "category": "rate",
+        "indicator": "美国:联邦基金利率目标:上限",
+        "period": "2027年01月",
+        "previous": "4.25%",
+        "expected": "待公布",
+        "actual": "待公布",
+        "changeOrRevision": "--",
+        "source": "东方财富·美联储决议",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2027-01-13",
+        "econ": "US",
+        "category": "cpi",
+        "indicator": "美国:核心CPI:季调:当月同比",
+        "period": "2026年12月",
+        "previous": "2.9%",
+        "expected": "待公布",
+        "actual": "待公布",
+        "changeOrRevision": "--",
+        "source": "东方财富·美国核心CPI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2027-01-04",
+        "econ": "US",
+        "category": "pmi",
+        "indicator": "美国:供应管理协会(ISM):PMI:季调",
+        "period": "2026年12月",
+        "previous": "55.4",
+        "expected": "待公布",
+        "actual": "待公布",
+        "changeOrRevision": "--",
+        "source": "东方财富·美国ISM PMI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-17",
+        "econ": "UK",
+        "category": "rate",
+        "indicator": "英国央行决议",
+        "period": "2026年12月",
+        "previous": "4%",
+        "expected": "待公布",
+        "actual": "待公布",
+        "changeOrRevision": "--",
+        "source": "东方财富·英央行决议",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-16",
+        "econ": "UK",
+        "category": "cpi",
+        "indicator": "英国:CPI:同比",
+        "period": "2026年11月",
+        "previous": "3.6%",
+        "expected": "待公布",
+        "actual": "待公布",
+        "changeOrRevision": "--",
+        "source": "东方财富·英国CPI同比",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-14",
+        "econ": "EU",
+        "category": "rate",
+        "indicator": "欧洲央行存款便利利率 (DFR)",
+        "period": "最新生效",
+        "previous": "2.25%",
+        "expected": "12/17 偏鹰预期",
+        "actual": "2.5%",
+        "changeOrRevision": "官方直连",
+        "source": "欧央行官方SDMX",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-11",
+        "econ": "US",
+        "category": "bond",
+        "indicator": "美国 2年期国债收益率",
+        "period": "日频",
+        "previous": "--",
+        "expected": "政策利率 4.25%",
+        "actual": "4.74%",
+        "changeOrRevision": "利差 +0.49%",
+        "source": "东方财富·中美国债",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-11",
+        "econ": "CN",
+        "category": "bond",
+        "indicator": "中国 2年期国债收益率",
+        "period": "日频",
+        "previous": "--",
+        "expected": "1Y LPR 3.0%",
+        "actual": "1.11%",
+        "changeOrRevision": "中美2Y差 +3.63%",
+        "source": "东方财富·中美国债",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-11",
+        "econ": "JP",
+        "category": "bond",
+        "indicator": "日本 2年期国债收益率 (JGB)",
+        "period": "日频",
+        "previous": "--",
+        "expected": "BoJ利率 1.25%",
+        "actual": "1.8%",
+        "changeOrRevision": "隐含6M +29.3bp",
+        "source": "日本财务省官方CSV",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-10",
+        "econ": "US",
+        "category": "rate",
+        "indicator": "美国:联邦基金利率目标:上限",
+        "period": "2026年12月",
+        "previous": "4%",
+        "expected": "--",
+        "actual": "4.25%",
+        "changeOrRevision": "+0.25%",
+        "source": "东方财富·美联储决议",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-10",
+        "econ": "US",
+        "category": "cpi",
+        "indicator": "美国:核心CPI:季调:当月同比",
+        "period": "2026年11月",
+        "previous": "--",
+        "expected": "--",
+        "actual": "2.9%",
+        "changeOrRevision": "--",
+        "source": "东方财富·美国核心CPI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-10",
+        "econ": "EU",
+        "category": "bond",
+        "indicator": "欧元区 AAA 2年期国债收益率",
+        "period": "日频",
+        "previous": "--",
+        "expected": "DFR 2.5%",
+        "actual": "2.97%",
+        "changeOrRevision": "隐含6M +24.1bp",
+        "source": "欧央行官方SDMX",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-01",
+        "econ": "US",
+        "category": "pmi",
+        "indicator": "美国:供应管理协会(ISM):PMI:季调",
+        "period": "2026年11月",
+        "previous": "55.5",
+        "expected": "--",
+        "actual": "55.4",
+        "changeOrRevision": "-0.10",
+        "source": "东方财富·美国ISM PMI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-11-20",
+        "econ": "CN",
+        "category": "rate",
+        "indicator": "中国 1年期 LPR 报价",
+        "period": "月度",
+        "previous": "3.00%",
+        "expected": "3.00%",
+        "actual": "3.0%",
+        "changeOrRevision": "0.00%",
+        "source": "东方财富·央行LPR",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-11-18",
+        "econ": "UK",
+        "category": "cpi",
+        "indicator": "英国:CPI:同比",
+        "period": "2026年10月",
+        "previous": "3.5%",
+        "expected": "--",
+        "actual": "3.6%",
+        "changeOrRevision": "+0.10%",
+        "source": "东方财富·英国CPI同比",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-11-10",
+        "econ": "US",
+        "category": "cpi",
+        "indicator": "美国:核心CPI:季调:当月同比",
+        "period": "2026年10月",
+        "previous": "2.6%",
+        "expected": "待公布",
+        "actual": "待公布",
+        "changeOrRevision": "--",
+        "source": "东方财富·美国核心CPI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-11-05",
+        "econ": "UK",
+        "category": "rate",
+        "indicator": "英国央行决议",
+        "period": "2026年11月",
+        "previous": "3.75%",
+        "expected": "--",
+        "actual": "4%",
+        "changeOrRevision": "+0.25%",
+        "source": "东方财富·英央行决议",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-11-02",
+        "econ": "US",
+        "category": "pmi",
+        "indicator": "美国:供应管理协会(ISM):PMI:季调",
+        "period": "2026年10月",
+        "previous": "54.5",
+        "expected": "--",
+        "actual": "55.5",
+        "changeOrRevision": "+1.00",
+        "source": "东方财富·美国ISM PMI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-11",
+        "econ": "CN",
+        "category": "pmi",
+        "indicator": "中国官方制造业 PMI",
+        "period": "月度",
+        "previous": "50.0 荣枯线",
+        "expected": "50.0",
+        "actual": "49.4",
+        "changeOrRevision": "-0.6",
+        "source": "东方财富·统计局PMI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-11",
+        "econ": "CN",
+        "category": "cpi",
+        "indicator": "中国全国 CPI 同比",
+        "period": "月度",
+        "previous": "--",
+        "expected": "温和低通胀",
+        "actual": "0.6%",
+        "changeOrRevision": "官方公布",
+        "source": "东方财富·统计局CPI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-10-29",
+        "econ": "US",
+        "category": "rate",
+        "indicator": "美国:联邦基金利率目标:上限",
+        "period": "2026年10月",
+        "previous": "4%",
+        "expected": "--",
+        "actual": "4%",
+        "changeOrRevision": "+0.00%",
+        "source": "东方财富·美联储决议",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-10-21",
+        "econ": "UK",
+        "category": "cpi",
+        "indicator": "英国:CPI:同比",
+        "period": "2026年09月",
+        "previous": "3.1%",
+        "expected": "--",
+        "actual": "3.5%",
+        "changeOrRevision": "+0.40%",
+        "source": "东方财富·英国CPI同比",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-10-14",
+        "econ": "US",
+        "category": "cpi",
+        "indicator": "美国:核心CPI:季调:当月同比",
+        "period": "2026年09月",
+        "previous": "2.4%",
+        "expected": "--",
+        "actual": "2.6%",
+        "changeOrRevision": "+0.20%",
+        "source": "东方财富·美国核心CPI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-10-01",
+        "econ": "US",
+        "category": "pmi",
+        "indicator": "美国:供应管理协会(ISM):PMI:季调",
+        "period": "2026年09月",
+        "previous": "54.6",
+        "expected": "--",
+        "actual": "54.5",
+        "changeOrRevision": "-0.10",
+        "source": "东方财富·美国ISM PMI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-09-17",
+        "econ": "US",
+        "category": "rate",
+        "indicator": "美国:联邦基金利率目标:上限",
+        "period": "2026年09月",
+        "previous": "3.75%",
+        "expected": "--",
+        "actual": "4%",
+        "changeOrRevision": "+0.25%",
+        "source": "东方财富·美联储决议",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-09-17",
+        "econ": "UK",
+        "category": "rate",
+        "indicator": "英国央行决议",
+        "period": "2026年09月",
+        "previous": "3.75%",
+        "expected": "--",
+        "actual": "3.75%",
+        "changeOrRevision": "+0.00%",
+        "source": "东方财富·英央行决议",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-09-16",
+        "econ": "UK",
+        "category": "cpi",
+        "indicator": "英国:CPI:同比",
+        "period": "2026年08月",
+        "previous": "2.9%",
+        "expected": "--",
+        "actual": "3.1%",
+        "changeOrRevision": "+0.20%",
+        "source": "东方财富·英国CPI同比",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-07-30",
+        "econ": "UK",
+        "category": "rate",
+        "indicator": "英国央行决议",
+        "period": "2026年07月",
+        "previous": "3.75%",
+        "expected": "--",
+        "actual": "3.75%",
+        "changeOrRevision": "+0.00%",
+        "source": "东方财富·英央行决议",
+        "mode": "auto_live"
+      }
+    ]
+  },
+  "centralBankCalendar": {
+    "asOfDate": "2026-12-14",
+    "activeEventWindow": [
+      "欧洲央行 ECB (2026-12-17)",
+      "英国央行 BoE (2026-12-17)",
+      "日本央行 BoJ (2026-12-18)"
+    ],
+    "meetings": [
+      {
+        "econ": "US",
+        "currency": "USD",
+        "bank": "美联储 FOMC",
+        "rateName": "联邦基金目标利率上限",
+        "currentRate": 4.25,
+        "previousRate": 4,
+        "lastMeetingDate": "2026-12-10",
+        "nextMeetingDate": "2027-01-27",
+        "daysToNext": 44,
+        "hasDotPlotOrReport": false,
+        "status": "44 天后议息",
+        "statusCode": "scheduled",
+        "releaseRule": "美东时间 14:00 公布决议（次日北京时间凌晨 02:00/03:00）",
+        "lastActionNote": "2026-12-09 加息 25bp 至 4.00%-4.25%，点阵图暗示 2027 年仍有加息空间",
+        "officialUrl": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+        "dataMode": "auto_live",
+        "dataSource": "东方财富·美联储决议"
+      },
+      {
+        "econ": "EU",
+        "currency": "EUR",
+        "bank": "欧洲央行 ECB",
+        "rateName": "存款便利利率 (DFR)",
+        "currentRate": 2.5,
+        "previousRate": null,
+        "lastMeetingDate": "2026-12-14",
+        "nextMeetingDate": "2026-12-17",
+        "daysToNext": 3,
+        "hasDotPlotOrReport": true,
+        "status": "3 天后议息（高敏感窗口）",
+        "statusCode": "imminent",
+        "releaseRule": "法兰克福时间 14:15 公布决议（北京时间 20:15/21:15）",
+        "lastActionNote": "官方存款便利利率 2.50%，欧元区 2Y 国债已定价上行，12月17日会议偏鹰",
+        "officialUrl": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+        "dataMode": "auto_live",
+        "dataSource": "欧央行官方SDMX·DFR"
+      },
+      {
+        "econ": "UK",
+        "currency": "GBP",
+        "bank": "英国央行 BoE",
+        "rateName": "英国央行基准利率 (Bank Rate)",
+        "currentRate": 4.0,
+        "previousRate": null,
+        "lastMeetingDate": "2026-12-10",
+        "nextMeetingDate": "2026-12-17",
+        "daysToNext": 3,
+        "hasDotPlotOrReport": false,
+        "status": "3 天后议息（高敏感窗口）",
+        "statusCode": "imminent",
+        "releaseRule": "伦敦时间周四 12:00 公布决议（北京时间 19:00/20:00）",
+        "lastActionNote": "2026-11-05 加息 25bp 至 4.00%，英国 CPI 3.6% 粘性偏高，12月17日会议受高度关注",
+        "officialUrl": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+        "dataMode": "auto_live",
+        "dataSource": "英国央行官方API"
+      },
+      {
+        "econ": "JP",
+        "currency": "JPY",
+        "bank": "日本央行 BoJ",
+        "rateName": "无担保隔夜拆借目标利率",
+        "currentRate": 1.25,
+        "previousRate": null,
+        "lastMeetingDate": "2026-10-30",
+        "nextMeetingDate": "2026-12-18",
+        "daysToNext": 4,
+        "hasDotPlotOrReport": false,
+        "status": "4 天后议息（高敏感窗口）",
+        "statusCode": "imminent",
+        "releaseRule": "东京时间午间公布决议（北京时间约 10:30-11:30）",
+        "lastActionNote": "政策利率 1.25%，日本财务省 2Y 国债已升至 1.80%，市场强烈定价 12月18日继续加息",
+        "officialUrl": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+        "dataMode": "verified_baseline",
+        "dataSource": "日本央行 BoJ 决议"
+      },
+      {
+        "econ": "CN",
+        "currency": "CNY",
+        "bank": "中国人民银行 PBOC",
+        "rateName": "1年期 / 5年期 LPR",
+        "currentRate": 3.0,
+        "previousRate": null,
+        "lastMeetingDate": "2026-11-20",
+        "nextMeetingDate": "2026-12-21",
+        "daysToNext": 7,
+        "hasDotPlotOrReport": false,
+        "status": "7 天后议息",
+        "statusCode": "scheduled",
+        "releaseRule": "每月 20 日北京时间 09:00 公布（遇节假日顺延至下一工作日）",
+        "lastActionNote": "1年期 LPR 维持 3.00%、5年期 3.50%，中国 2Y 国债 1.11%，政策保持稳健适度宽松",
+        "officialUrl": "http://www.pbc.gov.cn/",
+        "dataMode": "auto_live",
+        "dataSource": "东方财富·央行LPR"
+      }
+    ]
+  },
+  "dataHub": {
+    "vix": {
+      "name": "CBOE VIX 恐慌指数",
+      "symbol": "znb_VIX",
+      "value": 23.24,
+      "change": -2.98,
+      "changePct": -11.37,
+      "asOf": "2026-12-12",
+      "level": "避险升温",
+      "levelCode": "warn",
+      "source": "新浪财经 (znb_VIX)",
+      "mode": "auto_live"
+    },
+    "marketFactors": [
+      {
+        "key": "dxy",
+        "name": "美元指数 (DXY)",
+        "symbol": "DINIW",
+        "value": 105.45,
+        "changePct": -0.04,
+        "asOf": "2026-12-14",
+        "source": "新浪财经 (DINIW)",
+        "mode": "auto_live"
+      },
+      {
+        "key": "eurusd",
+        "name": "欧元 / 美元 (直盘)",
+        "symbol": "fx_seurusd",
+        "value": 1.0782,
+        "changePct": 0.2,
+        "asOf": "2026-12-11",
+        "source": "新浪财经 (fx_seurusd)",
+        "mode": "auto_live"
+      },
+      {
+        "key": "gbpusd",
+        "name": "英镑 / 美元 (直盘)",
+        "symbol": "fx_sgbpusd",
+        "value": 1.2921,
+        "changePct": 0.12,
+        "asOf": "2026-12-11",
+        "source": "新浪财经 (fx_sgbpusd)",
+        "mode": "auto_live"
+      },
+      {
+        "key": "usdjpy",
+        "name": "美元 / 日元 (直盘)",
+        "symbol": "fx_susdjpy",
+        "value": 161.38,
+        "changePct": -0.14,
+        "asOf": "2026-12-11",
+        "source": "新浪财经 (fx_susdjpy)",
+        "mode": "auto_live"
+      }
+    ],
+    "releaseRecords": [
+      {
+        "publishDate": "2027-01-28",
+        "econ": "US",
+        "category": "rate",
+        "indicator": "美国:联邦基金利率目标:上限",
+        "period": "2027年01月",
+        "previous": "4.25%",
+        "expected": "待公布",
+        "actual": "待公布",
+        "changeOrRevision": "--",
+        "source": "东方财富·美联储决议",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2027-01-13",
+        "econ": "US",
+        "category": "cpi",
+        "indicator": "美国:核心CPI:季调:当月同比",
+        "period": "2026年12月",
+        "previous": "2.9%",
+        "expected": "待公布",
+        "actual": "待公布",
+        "changeOrRevision": "--",
+        "source": "东方财富·美国核心CPI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2027-01-04",
+        "econ": "US",
+        "category": "pmi",
+        "indicator": "美国:供应管理协会(ISM):PMI:季调",
+        "period": "2026年12月",
+        "previous": "55.4",
+        "expected": "待公布",
+        "actual": "待公布",
+        "changeOrRevision": "--",
+        "source": "东方财富·美国ISM PMI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-17",
+        "econ": "UK",
+        "category": "rate",
+        "indicator": "英国央行决议",
+        "period": "2026年12月",
+        "previous": "4%",
+        "expected": "待公布",
+        "actual": "待公布",
+        "changeOrRevision": "--",
+        "source": "东方财富·英央行决议",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-16",
+        "econ": "UK",
+        "category": "cpi",
+        "indicator": "英国:CPI:同比",
+        "period": "2026年11月",
+        "previous": "3.6%",
+        "expected": "待公布",
+        "actual": "待公布",
+        "changeOrRevision": "--",
+        "source": "东方财富·英国CPI同比",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-14",
+        "econ": "EU",
+        "category": "rate",
+        "indicator": "欧洲央行存款便利利率 (DFR)",
+        "period": "最新生效",
+        "previous": "2.25%",
+        "expected": "12/17 偏鹰预期",
+        "actual": "2.5%",
+        "changeOrRevision": "官方直连",
+        "source": "欧央行官方SDMX",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-11",
+        "econ": "US",
+        "category": "bond",
+        "indicator": "美国 2年期国债收益率",
+        "period": "日频",
+        "previous": "--",
+        "expected": "政策利率 4.25%",
+        "actual": "4.74%",
+        "changeOrRevision": "利差 +0.49%",
+        "source": "东方财富·中美国债",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-11",
+        "econ": "CN",
+        "category": "bond",
+        "indicator": "中国 2年期国债收益率",
+        "period": "日频",
+        "previous": "--",
+        "expected": "1Y LPR 3.0%",
+        "actual": "1.11%",
+        "changeOrRevision": "中美2Y差 +3.63%",
+        "source": "东方财富·中美国债",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-11",
+        "econ": "JP",
+        "category": "bond",
+        "indicator": "日本 2年期国债收益率 (JGB)",
+        "period": "日频",
+        "previous": "--",
+        "expected": "BoJ利率 1.25%",
+        "actual": "1.8%",
+        "changeOrRevision": "隐含6M +29.3bp",
+        "source": "日本财务省官方CSV",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-10",
+        "econ": "US",
+        "category": "rate",
+        "indicator": "美国:联邦基金利率目标:上限",
+        "period": "2026年12月",
+        "previous": "4%",
+        "expected": "--",
+        "actual": "4.25%",
+        "changeOrRevision": "+0.25%",
+        "source": "东方财富·美联储决议",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-10",
+        "econ": "US",
+        "category": "cpi",
+        "indicator": "美国:核心CPI:季调:当月同比",
+        "period": "2026年11月",
+        "previous": "--",
+        "expected": "--",
+        "actual": "2.9%",
+        "changeOrRevision": "--",
+        "source": "东方财富·美国核心CPI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-10",
+        "econ": "EU",
+        "category": "bond",
+        "indicator": "欧元区 AAA 2年期国债收益率",
+        "period": "日频",
+        "previous": "--",
+        "expected": "DFR 2.5%",
+        "actual": "2.97%",
+        "changeOrRevision": "隐含6M +24.1bp",
+        "source": "欧央行官方SDMX",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-01",
+        "econ": "US",
+        "category": "pmi",
+        "indicator": "美国:供应管理协会(ISM):PMI:季调",
+        "period": "2026年11月",
+        "previous": "55.5",
+        "expected": "--",
+        "actual": "55.4",
+        "changeOrRevision": "-0.10",
+        "source": "东方财富·美国ISM PMI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-11-20",
+        "econ": "CN",
+        "category": "rate",
+        "indicator": "中国 1年期 LPR 报价",
+        "period": "月度",
+        "previous": "3.00%",
+        "expected": "3.00%",
+        "actual": "3.0%",
+        "changeOrRevision": "0.00%",
+        "source": "东方财富·央行LPR",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-11-18",
+        "econ": "UK",
+        "category": "cpi",
+        "indicator": "英国:CPI:同比",
+        "period": "2026年10月",
+        "previous": "3.5%",
+        "expected": "--",
+        "actual": "3.6%",
+        "changeOrRevision": "+0.10%",
+        "source": "东方财富·英国CPI同比",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-11-10",
+        "econ": "US",
+        "category": "cpi",
+        "indicator": "美国:核心CPI:季调:当月同比",
+        "period": "2026年10月",
+        "previous": "2.6%",
+        "expected": "待公布",
+        "actual": "待公布",
+        "changeOrRevision": "--",
+        "source": "东方财富·美国核心CPI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-11-05",
+        "econ": "UK",
+        "category": "rate",
+        "indicator": "英国央行决议",
+        "period": "2026年11月",
+        "previous": "3.75%",
+        "expected": "--",
+        "actual": "4%",
+        "changeOrRevision": "+0.25%",
+        "source": "东方财富·英央行决议",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-11-02",
+        "econ": "US",
+        "category": "pmi",
+        "indicator": "美国:供应管理协会(ISM):PMI:季调",
+        "period": "2026年10月",
+        "previous": "54.5",
+        "expected": "--",
+        "actual": "55.5",
+        "changeOrRevision": "+1.00",
+        "source": "东方财富·美国ISM PMI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-11",
+        "econ": "CN",
+        "category": "pmi",
+        "indicator": "中国官方制造业 PMI",
+        "period": "月度",
+        "previous": "50.0 荣枯线",
+        "expected": "50.0",
+        "actual": "49.4",
+        "changeOrRevision": "-0.6",
+        "source": "东方财富·统计局PMI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-11",
+        "econ": "CN",
+        "category": "cpi",
+        "indicator": "中国全国 CPI 同比",
+        "period": "月度",
+        "previous": "--",
+        "expected": "温和低通胀",
+        "actual": "0.6%",
+        "changeOrRevision": "官方公布",
+        "source": "东方财富·统计局CPI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-10-29",
+        "econ": "US",
+        "category": "rate",
+        "indicator": "美国:联邦基金利率目标:上限",
+        "period": "2026年10月",
+        "previous": "4%",
+        "expected": "--",
+        "actual": "4%",
+        "changeOrRevision": "+0.00%",
+        "source": "东方财富·美联储决议",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-10-21",
+        "econ": "UK",
+        "category": "cpi",
+        "indicator": "英国:CPI:同比",
+        "period": "2026年09月",
+        "previous": "3.1%",
+        "expected": "--",
+        "actual": "3.5%",
+        "changeOrRevision": "+0.40%",
+        "source": "东方财富·英国CPI同比",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-10-14",
+        "econ": "US",
+        "category": "cpi",
+        "indicator": "美国:核心CPI:季调:当月同比",
+        "period": "2026年09月",
+        "previous": "2.4%",
+        "expected": "--",
+        "actual": "2.6%",
+        "changeOrRevision": "+0.20%",
+        "source": "东方财富·美国核心CPI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-10-01",
+        "econ": "US",
+        "category": "pmi",
+        "indicator": "美国:供应管理协会(ISM):PMI:季调",
+        "period": "2026年09月",
+        "previous": "54.6",
+        "expected": "--",
+        "actual": "54.5",
+        "changeOrRevision": "-0.10",
+        "source": "东方财富·美国ISM PMI",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-09-17",
+        "econ": "US",
+        "category": "rate",
+        "indicator": "美国:联邦基金利率目标:上限",
+        "period": "2026年09月",
+        "previous": "3.75%",
+        "expected": "--",
+        "actual": "4%",
+        "changeOrRevision": "+0.25%",
+        "source": "东方财富·美联储决议",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-09-17",
+        "econ": "UK",
+        "category": "rate",
+        "indicator": "英国央行决议",
+        "period": "2026年09月",
+        "previous": "3.75%",
+        "expected": "--",
+        "actual": "3.75%",
+        "changeOrRevision": "+0.00%",
+        "source": "东方财富·英央行决议",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-09-16",
+        "econ": "UK",
+        "category": "cpi",
+        "indicator": "英国:CPI:同比",
+        "period": "2026年08月",
+        "previous": "2.9%",
+        "expected": "--",
+        "actual": "3.1%",
+        "changeOrRevision": "+0.20%",
+        "source": "东方财富·英国CPI同比",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-07-30",
+        "econ": "UK",
+        "category": "rate",
+        "indicator": "英国央行决议",
+        "period": "2026年07月",
+        "previous": "3.75%",
+        "expected": "--",
+        "actual": "3.75%",
+        "changeOrRevision": "+0.00%",
+        "source": "东方财富·英央行决议",
+        "mode": "auto_live"
+      }
+    ]
+  },
+  "iterationLogs": [
+    {
+      "timestamp": "2026-12-14 11:26:02",
+      "trigger": "event_window",
+      "liveMacroFields": 14,
+      "activeEventWindow": [
+        "欧洲央行 ECB (2026-12-17)",
+        "英国央行 BoE (2026-12-17)",
+        "日本央行 BoJ (2026-12-18)"
+      ],
+      "summary6m": {
+        "usdcny": "6.7525 (+1.04%)",
+        "eurcny": "7.2199 (+0.23%)",
+        "gbpcny": "8.6273 (-0.10%)",
+        "jpycny": "4.1867 (+1.12%)"
+      },
+      "adaptiveMacroWeights": {
+        "usdcny": 51,
+        "eurcny": 40,
+        "gbpcny": 43,
+        "jpycny": 45
+      }
+    },
+    {
+      "timestamp": "2026-12-14 11:21:48",
+      "trigger": "datahub_v2_upgrade",
+      "liveMacroFields": 14,
+      "activeEventWindow": [
+        "欧洲央行 ECB (2026-12-17)",
+        "英国央行 BoE (2026-12-17)",
+        "日本央行 BoJ (2026-12-18)"
+      ],
+      "summary6m": {
+        "usdcny": "6.7525 (+1.04%)",
+        "eurcny": "7.2199 (+0.23%)",
+        "gbpcny": "8.6273 (-0.10%)",
+        "jpycny": "4.1867 (+1.12%)"
+      },
+      "adaptiveMacroWeights": {
+        "usdcny": 51,
+        "eurcny": 40,
+        "gbpcny": 43,
+        "jpycny": 45
+      }
+    },
+    {
+      "timestamp": "2026-12-14 11:00:37",
+      "trigger": "event_window",
+      "liveMacroFields": 13,
+      "activeEventWindow": [
+        "欧洲央行 ECB (2026-12-17)",
+        "英国央行 BoE (2026-12-17)",
+        "日本央行 BoJ (2026-12-18)"
+      ],
+      "summary6m": {
+        "usdcny": "6.7525 (+1.04%)",
+        "eurcny": "7.2199 (+0.23%)",
+        "gbpcny": "8.6273 (-0.10%)",
+        "jpycny": "4.1867 (+1.12%)"
+      },
+      "adaptiveMacroWeights": {
+        "usdcny": 51,
+        "eurcny": 40,
+        "gbpcny": 43,
+        "jpycny": 45
+      }
+    },
+    {
+      "timestamp": "2026-12-14 10:59:32",
+      "trigger": "v2_robust_upgrade",
+      "liveMacroFields": 13,
+      "activeEventWindow": [
+        "欧洲央行 ECB (2026-12-17)",
+        "英国央行 BoE (2026-12-17)",
+        "日本央行 BoJ (2026-12-18)"
+      ],
+      "summary6m": {
+        "usdcny": "6.7525 (+1.04%)",
+        "eurcny": "7.2199 (+0.23%)",
+        "gbpcny": "8.6273 (-0.10%)",
+        "jpycny": "4.1867 (+1.12%)"
+      },
+      "adaptiveMacroWeights": {
+        "usdcny": 51,
+        "eurcny": 40,
+        "gbpcny": 43,
+        "jpycny": 45
+      }
+    },
+    {
+      "timestamp": "2026-12-14 10:39:36",
+      "trigger": "event_window",
+      "liveMacroFields": 9,
+      "activeEventWindow": [
+        "欧洲央行 ECB (2026-12-17)",
+        "英国央行 BoE (2026-12-17)",
+        "日本央行 BoJ (2026-12-18)"
+      ],
+      "summary6m": {
+        "usdcny": "6.7097 (+0.40%)",
+        "eurcny": "7.2217 (+0.26%)",
+        "gbpcny": "8.6435 (+0.09%)",
+        "jpycny": "4.1783 (+0.91%)"
+      },
+      "adaptiveMacroWeights": {
+        "usdcny": 51,
+        "eurcny": 40,
+        "gbpcny": 43,
+        "jpycny": 40
+      }
+    },
+    {
+      "timestamp": "2026-12-14 10:34:25",
+      "trigger": "initial_live_calibration",
+      "liveMacroFields": 9,
+      "activeEventWindow": [
+        "欧洲央行 ECB (2026-12-17)",
+        "英国央行 BoE (2026-12-17)",
+        "日本央行 BoJ (2026-12-18)"
+      ],
+      "summary6m": {
+        "usdcny": "6.7097 (+0.40%)",
+        "eurcny": "7.2217 (+0.26%)",
+        "gbpcny": "8.6435 (+0.09%)",
+        "jpycny": "4.1783 (+0.91%)"
+      },
+      "adaptiveMacroWeights": {
+        "usdcny": 51,
+        "eurcny": 40,
+        "gbpcny": 43,
+        "jpycny": 40
+      }
+    }
+  ],
+  "pairs": {
+    "usdcny": {
+      "id": "usdcny",
+      "code": "USD/CNY",
+      "name": "美元 / 人民币",
+      "shortName": "美元",
+      "flag": "🇺🇸",
+      "quoteFlag": "🇨🇳",
+      "unitLabel": "1 美元兑人民币",
+      "decimals": 4,
+      "sinaSymbol": "fx_susdcny",
+      "sinaPage": "https://finance.sina.com.cn/money/forex/hq/USDCNY.shtml",
+      "driverSummary": "核心锚定中美 2Y 国债利差、美联储降息路径、中国出口顺差结汇与央行汇率稳健预期。",
+      "spot": 6.6829,
+      "lastDate": "2026-12-11",
+      "dayChangePct": 0.06,
+      "barsCount": 2600,
+      "regime": "常态趋势期",
+      "regimeCode": "normal",
+      "ewmaVolPct": 2.5,
+      "equilibriumPrice": 6.9184,
+      "valuationDeviationPct": -3.4,
+      "adaptiveWeights": {
+        "macro": 51,
+        "ridge": 19,
+        "meanReversion": 20,
+        "regimeMomentum": 10
+      },
+      "weightAdjustmentReason": "该货币对受政策/逆周期调节较强（纯价格误差 -8.8%），自动收缩岭回归 (-6%) 并增厚宏观利差权重至 51%",
+      "horizons": {
+        "3": {
+          "months": 3,
+          "expectedPrice": 6.715,
+          "expectedChangePct": 0.48,
+          "band50": [
+            6.6443,
+            6.7866
+          ],
+          "band80": [
+            6.5758,
+            6.8572
+          ],
+          "probUpPct": 62.1,
+          "probDownPct": 37.9,
+          "probRegimes": {
+            "up": 32.2,
+            "sideways": 53.0,
+            "down": 14.8
+          },
+          "stance": "偏强看升",
+          "stanceCode": "bullish",
+          "sigmaHorizonPct": 1.5,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 51,
+              "rawPct": 0.76,
+              "weightedPct": 0.39,
+              "detail": {
+                "利率水平差 (2Y利差)": 0.35,
+                "央行政策预期差 (6M)": 0.32,
+                "经济增长景气差 (PMI)": 0.81,
+                "国际收支与贸易底盘": -0.46,
+                "相对通胀购买力修正": -0.26
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 19,
+              "rawPct": 0.25,
+              "weightedPct": 0.05,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 82
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 20,
+              "rawPct": 0.53,
+              "weightedPct": 0.11,
+              "detail": {
+                "5年均衡中枢": 6.9184,
+                "当前估值偏离": "-3.40%",
+                "估算回归半衰期": "12.5 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -0.62,
+              "weightedPct": -0.06,
+              "detail": {
+                "当前波动状态": "常态趋势期",
+                "EWMA 年化波动率": "2.50%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 3.63,
+            "policyShiftDiffBp": 35.4,
+            "pmiDiff": 6.0,
+            "caDiff": -5.7,
+            "cpiDiff": 2.3
+          }
+        },
+        "6": {
+          "months": 6,
+          "expectedPrice": 6.7525,
+          "expectedChangePct": 1.04,
+          "band50": [
+            6.6754,
+            6.8305
+          ],
+          "band80": [
+            6.6008,
+            6.9076
+          ],
+          "probUpPct": 72.9,
+          "probDownPct": 27.1,
+          "probRegimes": {
+            "up": 46.1,
+            "sideways": 43.6,
+            "down": 10.3
+          },
+          "stance": "偏强看升",
+          "stanceCode": "bullish",
+          "sigmaHorizonPct": 1.63,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 51,
+              "rawPct": 1.53,
+              "weightedPct": 0.78,
+              "detail": {
+                "利率水平差 (2Y利差)": 0.69,
+                "央行政策预期差 (6M)": 0.64,
+                "经济增长景气差 (PMI)": 1.62,
+                "国际收支与贸易底盘": -0.91,
+                "相对通胀购买力修正": -0.52
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 19,
+              "rawPct": 0.59,
+              "weightedPct": 0.11,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 79
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 20,
+              "rawPct": 0.99,
+              "weightedPct": 0.2,
+              "detail": {
+                "5年均衡中枢": 6.9184,
+                "当前估值偏离": "-3.40%",
+                "估算回归半衰期": "12.5 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -0.48,
+              "weightedPct": -0.05,
+              "detail": {
+                "当前波动状态": "常态趋势期",
+                "EWMA 年化波动率": "2.50%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 3.63,
+            "policyShiftDiffBp": 35.4,
+            "pmiDiff": 6.0,
+            "caDiff": -5.7,
+            "cpiDiff": 2.3
+          }
+        },
+        "9": {
+          "months": 9,
+          "expectedPrice": 6.794,
+          "expectedChangePct": 1.66,
+          "band50": [
+            6.6991,
+            6.8903
+          ],
+          "band80": [
+            6.6076,
+            6.9857
+          ],
+          "probUpPct": 78.4,
+          "probDownPct": 21.6,
+          "probRegimes": {
+            "up": 58.6,
+            "sideways": 31.8,
+            "down": 9.5
+          },
+          "stance": "偏强看升",
+          "stanceCode": "bullish",
+          "sigmaHorizonPct": 1.99,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 51,
+              "rawPct": 2.31,
+              "weightedPct": 1.17,
+              "detail": {
+                "利率水平差 (2Y利差)": 1.04,
+                "央行政策预期差 (6M)": 0.96,
+                "经济增长景气差 (PMI)": 2.44,
+                "国际收支与贸易底盘": -1.37,
+                "相对通胀购买力修正": -0.78
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 19,
+              "rawPct": 1.32,
+              "weightedPct": 0.25,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 76
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 20,
+              "rawPct": 1.37,
+              "weightedPct": 0.27,
+              "detail": {
+                "5年均衡中枢": 6.9184,
+                "当前估值偏离": "-3.40%",
+                "估算回归半衰期": "12.5 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -0.38,
+              "weightedPct": -0.04,
+              "detail": {
+                "当前波动状态": "常态趋势期",
+                "EWMA 年化波动率": "2.50%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 3.63,
+            "policyShiftDiffBp": 35.4,
+            "pmiDiff": 6.0,
+            "caDiff": -5.7,
+            "cpiDiff": 2.3
+          }
+        },
+        "12": {
+          "months": 12,
+          "expectedPrice": 6.8394,
+          "expectedChangePct": 2.34,
+          "band50": [
+            6.7291,
+            6.9514
+          ],
+          "band80": [
+            6.6231,
+            7.0627
+          ],
+          "probUpPct": 82.8,
+          "probDownPct": 17.2,
+          "probRegimes": {
+            "up": 67.9,
+            "sideways": 23.8,
+            "down": 8.3
+          },
+          "stance": "偏强看升",
+          "stanceCode": "bullish",
+          "sigmaHorizonPct": 2.3,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 51,
+              "rawPct": 3.09,
+              "weightedPct": 1.57,
+              "detail": {
+                "利率水平差 (2Y利差)": 1.38,
+                "央行政策预期差 (6M)": 1.27,
+                "经济增长景气差 (PMI)": 3.25,
+                "国际收支与贸易底盘": -1.82,
+                "相对通胀购买力修正": -1.03
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 19,
+              "rawPct": 2.42,
+              "weightedPct": 0.45,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 73
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 20,
+              "rawPct": 1.7,
+              "weightedPct": 0.34,
+              "detail": {
+                "5年均衡中枢": 6.9184,
+                "当前估值偏离": "-3.40%",
+                "估算回归半衰期": "12.5 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -0.3,
+              "weightedPct": -0.03,
+              "detail": {
+                "当前波动状态": "常态趋势期",
+                "EWMA 年化波动率": "2.50%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 3.63,
+            "policyShiftDiffBp": 35.4,
+            "pmiDiff": 6.0,
+            "caDiff": -5.7,
+            "cpiDiff": 2.3
+          }
+        }
+      },
+      "historyMonthly": [
+        {
+          "label": "2025-07",
+          "price": 7.1998
+        },
+        {
+          "label": "2025-08",
+          "price": 7.1304
+        },
+        {
+          "label": "2025-09",
+          "price": 7.121
+        },
+        {
+          "label": "2025-10",
+          "price": 7.12
+        },
+        {
+          "label": "2025-11",
+          "price": 7.074
+        },
+        {
+          "label": "2025-12",
+          "price": 6.9879
+        },
+        {
+          "label": "2026-01",
+          "price": 6.9566
+        },
+        {
+          "label": "2026-02",
+          "price": 6.863
+        },
+        {
+          "label": "2026-03",
+          "price": 6.8881
+        },
+        {
+          "label": "2026-04",
+          "price": 6.831
+        },
+        {
+          "label": "2026-05",
+          "price": 6.7663
+        },
+        {
+          "label": "2026-06",
+          "price": 6.788
+        },
+        {
+          "label": "2026-07",
+          "price": 6.7589
+        },
+        {
+          "label": "2026-08",
+          "price": 6.7197
+        },
+        {
+          "label": "2026-09",
+          "price": 6.705
+        },
+        {
+          "label": "2026-10",
+          "price": 6.6558
+        },
+        {
+          "label": "2026-11",
+          "price": 6.6528
+        },
+        {
+          "label": "2026-12",
+          "price": 6.6829
+        }
+      ],
+      "forecastFan": [
+        {
+          "monthOffset": 1,
+          "label": "2027-01",
+          "p50": 6.6936,
+          "p25": 6.67,
+          "p75": 6.7175,
+          "p10": 6.6472,
+          "p90": 6.741
+        },
+        {
+          "monthOffset": 2,
+          "label": "2027-02",
+          "p50": 6.7043,
+          "p25": 6.6572,
+          "p75": 6.752,
+          "p10": 6.6115,
+          "p90": 6.7991
+        },
+        {
+          "monthOffset": 3,
+          "label": "2027-03",
+          "p50": 6.715,
+          "p25": 6.6443,
+          "p75": 6.7866,
+          "p10": 6.5758,
+          "p90": 6.8572
+        },
+        {
+          "monthOffset": 4,
+          "label": "2027-04",
+          "p50": 6.7275,
+          "p25": 6.6547,
+          "p75": 6.8012,
+          "p10": 6.5841,
+          "p90": 6.874
+        },
+        {
+          "monthOffset": 5,
+          "label": "2027-05",
+          "p50": 6.74,
+          "p25": 6.665,
+          "p75": 6.8159,
+          "p10": 6.5925,
+          "p90": 6.8908
+        },
+        {
+          "monthOffset": 6,
+          "label": "2027-06",
+          "p50": 6.7525,
+          "p25": 6.6754,
+          "p75": 6.8305,
+          "p10": 6.6008,
+          "p90": 6.9076
+        },
+        {
+          "monthOffset": 7,
+          "label": "2027-07",
+          "p50": 6.7663,
+          "p25": 6.6833,
+          "p75": 6.8504,
+          "p10": 6.6031,
+          "p90": 6.9336
+        },
+        {
+          "monthOffset": 8,
+          "label": "2027-08",
+          "p50": 6.7802,
+          "p25": 6.6912,
+          "p75": 6.8704,
+          "p10": 6.6053,
+          "p90": 6.9597
+        },
+        {
+          "monthOffset": 9,
+          "label": "2027-09",
+          "p50": 6.794,
+          "p25": 6.6991,
+          "p75": 6.8903,
+          "p10": 6.6076,
+          "p90": 6.9857
+        },
+        {
+          "monthOffset": 10,
+          "label": "2027-10",
+          "p50": 6.8091,
+          "p25": 6.7091,
+          "p75": 6.9107,
+          "p10": 6.6128,
+          "p90": 7.0114
+        },
+        {
+          "monthOffset": 11,
+          "label": "2027-11",
+          "p50": 6.8243,
+          "p25": 6.7191,
+          "p75": 6.931,
+          "p10": 6.6179,
+          "p90": 7.037
+        },
+        {
+          "monthOffset": 12,
+          "label": "2027-12",
+          "p50": 6.8394,
+          "p25": 6.7291,
+          "p75": 6.9514,
+          "p10": 6.6231,
+          "p90": 7.0627
+        }
+      ],
+      "backtest6m": {
+        "horizonMonths": 6,
+        "evalPoints": 48,
+        "directionalAccuracyPct": 50.0,
+        "modelRmsePct": 3.06,
+        "randomWalkRmsePct": 2.81,
+        "rmseImprovementPct": -8.8,
+        "band80CoveragePct": 79.2
+      },
+      "backtests": {
+        "3": {
+          "horizonMonths": 3,
+          "evalPoints": 48,
+          "directionalAccuracyPct": 43.8,
+          "modelRmsePct": 2.35,
+          "randomWalkRmsePct": 2.2,
+          "rmseImprovementPct": -6.8,
+          "band80CoveragePct": 91.7
+        },
+        "6": {
+          "horizonMonths": 6,
+          "evalPoints": 48,
+          "directionalAccuracyPct": 50.0,
+          "modelRmsePct": 3.06,
+          "randomWalkRmsePct": 2.81,
+          "rmseImprovementPct": -8.8,
+          "band80CoveragePct": 79.2
+        },
+        "9": {
+          "horizonMonths": 9,
+          "evalPoints": 48,
+          "directionalAccuracyPct": 50.0,
+          "modelRmsePct": 3.51,
+          "randomWalkRmsePct": 3.16,
+          "rmseImprovementPct": -11.1,
+          "band80CoveragePct": 81.2
+        },
+        "12": {
+          "horizonMonths": 12,
+          "evalPoints": 44,
+          "directionalAccuracyPct": 38.6,
+          "modelRmsePct": 4.78,
+          "randomWalkRmsePct": 4.12,
+          "rmseImprovementPct": -15.9,
+          "band80CoveragePct": 77.3
+        }
+      }
+    },
+    "eurcny": {
+      "id": "eurcny",
+      "code": "EUR/CNY",
+      "name": "欧元 / 人民币",
+      "shortName": "欧元",
+      "flag": "🇪🇺",
+      "quoteFlag": "🇨🇳",
+      "unitLabel": "1 欧元兑人民币",
+      "decimals": 4,
+      "sinaSymbol": "fx_seurcny",
+      "sinaPage": "https://finance.sina.com.cn/money/forex/hq/EURCNY.shtml",
+      "driverSummary": "受欧央行利率节奏、欧元区制造业 PMI 复苏斜率、能源贸易条件与美元指数跷跷板效应共同驱动。",
+      "spot": 7.2032,
+      "lastDate": "2026-12-11",
+      "dayChangePct": 0.24,
+      "barsCount": 2600,
+      "regime": "常态趋势期",
+      "regimeCode": "normal",
+      "ewmaVolPct": 6.7,
+      "equilibriumPrice": 7.6799,
+      "valuationDeviationPct": -6.21,
+      "adaptiveWeights": {
+        "macro": 40,
+        "ridge": 28,
+        "meanReversion": 22,
+        "regimeMomentum": 10
+      },
+      "weightAdjustmentReason": "样本外定量胜率 68.8% 且误差跑赢随机游走 +9.8%，自动上调岭回归与均值回归权重 (+5%)",
+      "horizons": {
+        "3": {
+          "months": 3,
+          "expectedPrice": 7.1904,
+          "expectedChangePct": -0.18,
+          "band50": [
+            7.0532,
+            7.3301
+          ],
+          "band80": [
+            6.9217,
+            7.4694
+          ],
+          "probUpPct": 47.5,
+          "probDownPct": 52.5,
+          "probRegimes": {
+            "up": 31.3,
+            "sideways": 32.8,
+            "down": 35.9
+          },
+          "stance": "双向震荡",
+          "stanceCode": "neutral",
+          "sigmaHorizonPct": 2.73,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 40,
+              "rawPct": 0.05,
+              "weightedPct": 0.02,
+              "detail": {
+                "利率水平差 (2Y利差)": 0.23,
+                "央行政策预期差 (6M)": 0.31,
+                "经济增长景气差 (PMI)": -0.13,
+                "国际收支与贸易底盘": -0.03,
+                "相对通胀购买力修正": -0.33
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 28,
+              "rawPct": -0.04,
+              "weightedPct": -0.01,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 82
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 22,
+              "rawPct": 0.8,
+              "weightedPct": 0.18,
+              "detail": {
+                "5年均衡中枢": 7.6799,
+                "当前估值偏离": "-6.21%",
+                "估算回归半衰期": "15.6 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -3.55,
+              "weightedPct": -0.36,
+              "detail": {
+                "当前波动状态": "常态趋势期",
+                "EWMA 年化波动率": "6.70%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 1.86,
+            "policyShiftDiffBp": 34.1,
+            "pmiDiff": -0.8,
+            "caDiff": -0.4,
+            "cpiDiff": 2.9
+          }
+        },
+        "6": {
+          "months": 6,
+          "expectedPrice": 7.2199,
+          "expectedChangePct": 0.23,
+          "band50": [
+            7.0259,
+            7.4192
+          ],
+          "band80": [
+            6.8414,
+            7.6193
+          ],
+          "probUpPct": 52.3,
+          "probDownPct": 47.7,
+          "probRegimes": {
+            "up": 40.4,
+            "sideways": 23.6,
+            "down": 36.0
+          },
+          "stance": "双向震荡",
+          "stanceCode": "neutral",
+          "sigmaHorizonPct": 3.85,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 40,
+              "rawPct": 0.09,
+              "weightedPct": 0.04,
+              "detail": {
+                "利率水平差 (2Y利差)": 0.45,
+                "央行政策预期差 (6M)": 0.61,
+                "经济增长景气差 (PMI)": -0.26,
+                "国际收支与贸易底盘": -0.06,
+                "相对通胀购买力修正": -0.65
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 28,
+              "rawPct": 0.54,
+              "weightedPct": 0.15,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 79
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 22,
+              "rawPct": 1.51,
+              "weightedPct": 0.33,
+              "detail": {
+                "5年均衡中枢": 7.6799,
+                "当前估值偏离": "-6.21%",
+                "估算回归半衰期": "15.6 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -2.81,
+              "weightedPct": -0.28,
+              "detail": {
+                "当前波动状态": "常态趋势期",
+                "EWMA 年化波动率": "6.70%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 1.86,
+            "policyShiftDiffBp": 34.1,
+            "pmiDiff": -0.8,
+            "caDiff": -0.4,
+            "cpiDiff": 2.9
+          }
+        },
+        "9": {
+          "months": 9,
+          "expectedPrice": 7.268,
+          "expectedChangePct": 0.9,
+          "band50": [
+            7.0296,
+            7.5145
+          ],
+          "band80": [
+            6.8042,
+            7.7635
+          ],
+          "probUpPct": 57.3,
+          "probDownPct": 42.7,
+          "probRegimes": {
+            "up": 47.5,
+            "sideways": 19.0,
+            "down": 33.4
+          },
+          "stance": "双向震荡",
+          "stanceCode": "neutral",
+          "sigmaHorizonPct": 4.72,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 40,
+              "rawPct": 0.14,
+              "weightedPct": 0.06,
+              "detail": {
+                "利率水平差 (2Y利差)": 0.68,
+                "央行政策预期差 (6M)": 0.92,
+                "经济增长景气差 (PMI)": -0.39,
+                "国际收支与贸易底盘": -0.1,
+                "相对通胀购买力修正": -0.98
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 28,
+              "rawPct": 2.17,
+              "weightedPct": 0.6,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 76
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 22,
+              "rawPct": 2.13,
+              "weightedPct": 0.46,
+              "detail": {
+                "5年均衡中枢": 7.6799,
+                "当前估值偏离": "-6.21%",
+                "估算回归半衰期": "15.6 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -2.21,
+              "weightedPct": -0.22,
+              "detail": {
+                "当前波动状态": "常态趋势期",
+                "EWMA 年化波动率": "6.70%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 1.86,
+            "policyShiftDiffBp": 34.1,
+            "pmiDiff": -0.8,
+            "caDiff": -0.4,
+            "cpiDiff": 2.9
+          }
+        },
+        "12": {
+          "months": 12,
+          "expectedPrice": 7.306,
+          "expectedChangePct": 1.43,
+          "band50": [
+            7.03,
+            7.5929
+          ],
+          "band80": [
+            6.7703,
+            7.8841
+          ],
+          "probUpPct": 59.9,
+          "probDownPct": 40.1,
+          "probRegimes": {
+            "up": 51.5,
+            "sideways": 16.3,
+            "down": 32.2
+          },
+          "stance": "偏强看升",
+          "stanceCode": "bullish",
+          "sigmaHorizonPct": 5.45,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 40,
+              "rawPct": 0.18,
+              "weightedPct": 0.07,
+              "detail": {
+                "利率水平差 (2Y利差)": 0.91,
+                "央行政策预期差 (6M)": 1.23,
+                "经济增长景气差 (PMI)": -0.52,
+                "国际收支与贸易底盘": -0.13,
+                "相对通胀购买力修正": -1.3
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 28,
+              "rawPct": 3.41,
+              "weightedPct": 0.94,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 73
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 22,
+              "rawPct": 2.68,
+              "weightedPct": 0.58,
+              "detail": {
+                "5年均衡中枢": 7.6799,
+                "当前估值偏离": "-6.21%",
+                "估算回归半衰期": "15.6 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -1.75,
+              "weightedPct": -0.18,
+              "detail": {
+                "当前波动状态": "常态趋势期",
+                "EWMA 年化波动率": "6.70%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 1.86,
+            "policyShiftDiffBp": 34.1,
+            "pmiDiff": -0.8,
+            "caDiff": -0.4,
+            "cpiDiff": 2.9
+          }
+        }
+      },
+      "historyMonthly": [
+        {
+          "label": "2025-07",
+          "price": 8.219
+        },
+        {
+          "label": "2025-08",
+          "price": 8.3312
+        },
+        {
+          "label": "2025-09",
+          "price": 8.3527
+        },
+        {
+          "label": "2025-10",
+          "price": 8.2086
+        },
+        {
+          "label": "2025-11",
+          "price": 8.2035
+        },
+        {
+          "label": "2025-12",
+          "price": 8.2134
+        },
+        {
+          "label": "2026-01",
+          "price": 8.2355
+        },
+        {
+          "label": "2026-02",
+          "price": 8.1012
+        },
+        {
+          "label": "2026-03",
+          "price": 7.9686
+        },
+        {
+          "label": "2026-04",
+          "price": 8.0084
+        },
+        {
+          "label": "2026-05",
+          "price": 7.8887
+        },
+        {
+          "label": "2026-06",
+          "price": 7.7493
+        },
+        {
+          "label": "2026-07",
+          "price": 7.7818
+        },
+        {
+          "label": "2026-08",
+          "price": 7.8056
+        },
+        {
+          "label": "2026-09",
+          "price": 7.5949
+        },
+        {
+          "label": "2026-10",
+          "price": 7.4243
+        },
+        {
+          "label": "2026-11",
+          "price": 7.2376
+        },
+        {
+          "label": "2026-12",
+          "price": 7.2032
+        }
+      ],
+      "forecastFan": [
+        {
+          "monthOffset": 1,
+          "label": "2027-01",
+          "p50": 7.1989,
+          "p25": 7.1532,
+          "p75": 7.2455,
+          "p10": 7.1094,
+          "p90": 7.2919
+        },
+        {
+          "monthOffset": 2,
+          "label": "2027-02",
+          "p50": 7.1947,
+          "p25": 7.1032,
+          "p75": 7.2878,
+          "p10": 7.0155,
+          "p90": 7.3807
+        },
+        {
+          "monthOffset": 3,
+          "label": "2027-03",
+          "p50": 7.1904,
+          "p25": 7.0532,
+          "p75": 7.3301,
+          "p10": 6.9217,
+          "p90": 7.4694
+        },
+        {
+          "monthOffset": 4,
+          "label": "2027-04",
+          "p50": 7.2002,
+          "p25": 7.0441,
+          "p75": 7.3598,
+          "p10": 6.8949,
+          "p90": 7.5194
+        },
+        {
+          "monthOffset": 5,
+          "label": "2027-05",
+          "p50": 7.2101,
+          "p25": 7.035,
+          "p75": 7.3895,
+          "p10": 6.8682,
+          "p90": 7.5693
+        },
+        {
+          "monthOffset": 6,
+          "label": "2027-06",
+          "p50": 7.2199,
+          "p25": 7.0259,
+          "p75": 7.4192,
+          "p10": 6.8414,
+          "p90": 7.6193
+        },
+        {
+          "monthOffset": 7,
+          "label": "2027-07",
+          "p50": 7.2359,
+          "p25": 7.0271,
+          "p75": 7.451,
+          "p10": 6.829,
+          "p90": 7.6674
+        },
+        {
+          "monthOffset": 8,
+          "label": "2027-08",
+          "p50": 7.252,
+          "p25": 7.0284,
+          "p75": 7.4827,
+          "p10": 6.8166,
+          "p90": 7.7154
+        },
+        {
+          "monthOffset": 9,
+          "label": "2027-09",
+          "p50": 7.268,
+          "p25": 7.0296,
+          "p75": 7.5145,
+          "p10": 6.8042,
+          "p90": 7.7635
+        },
+        {
+          "monthOffset": 10,
+          "label": "2027-10",
+          "p50": 7.2807,
+          "p25": 7.0297,
+          "p75": 7.5406,
+          "p10": 6.7929,
+          "p90": 7.8037
+        },
+        {
+          "monthOffset": 11,
+          "label": "2027-11",
+          "p50": 7.2933,
+          "p25": 7.0299,
+          "p75": 7.5668,
+          "p10": 6.7816,
+          "p90": 7.8439
+        },
+        {
+          "monthOffset": 12,
+          "label": "2027-12",
+          "p50": 7.306,
+          "p25": 7.03,
+          "p75": 7.5929,
+          "p10": 6.7703,
+          "p90": 7.8841
+        }
+      ],
+      "backtest6m": {
+        "horizonMonths": 6,
+        "evalPoints": 48,
+        "directionalAccuracyPct": 68.8,
+        "modelRmsePct": 4.38,
+        "randomWalkRmsePct": 4.85,
+        "rmseImprovementPct": 9.8,
+        "band80CoveragePct": 70.8
+      },
+      "backtests": {
+        "3": {
+          "horizonMonths": 3,
+          "evalPoints": 48,
+          "directionalAccuracyPct": 68.8,
+          "modelRmsePct": 3.13,
+          "randomWalkRmsePct": 3.25,
+          "rmseImprovementPct": 3.5,
+          "band80CoveragePct": 85.4
+        },
+        "6": {
+          "horizonMonths": 6,
+          "evalPoints": 48,
+          "directionalAccuracyPct": 68.8,
+          "modelRmsePct": 4.38,
+          "randomWalkRmsePct": 4.85,
+          "rmseImprovementPct": 9.8,
+          "band80CoveragePct": 70.8
+        },
+        "9": {
+          "horizonMonths": 9,
+          "evalPoints": 48,
+          "directionalAccuracyPct": 75.0,
+          "modelRmsePct": 5.29,
+          "randomWalkRmsePct": 6.02,
+          "rmseImprovementPct": 12.2,
+          "band80CoveragePct": 70.8
+        },
+        "12": {
+          "horizonMonths": 12,
+          "evalPoints": 44,
+          "directionalAccuracyPct": 70.5,
+          "modelRmsePct": 6.01,
+          "randomWalkRmsePct": 6.85,
+          "rmseImprovementPct": 12.2,
+          "band80CoveragePct": 63.6
+        }
+      }
+    },
+    "gbpcny": {
+      "id": "gbpcny",
+      "code": "GBP/CNY",
+      "name": "英镑 / 人民币",
+      "shortName": "英镑",
+      "flag": "🇬🇧",
+      "quoteFlag": "🇨🇳",
+      "unitLabel": "1 英镑兑人民币",
+      "decimals": 4,
+      "sinaSymbol": "fx_sgbpcny",
+      "sinaPage": "https://finance.sina.com.cn/money/forex/hq/GBPCNY.shtml",
+      "driverSummary": "高利率与服务业通胀粘性提供利差支撑，同时受英国财政赤字敏感度及全球风险偏好波动影响。",
+      "spot": 8.6356,
+      "lastDate": "2026-12-11",
+      "dayChangePct": 0.11,
+      "barsCount": 2600,
+      "regime": "常态趋势期",
+      "regimeCode": "normal",
+      "ewmaVolPct": 6.39,
+      "equilibriumPrice": 8.9769,
+      "valuationDeviationPct": -3.8,
+      "adaptiveWeights": {
+        "macro": 43,
+        "ridge": 26,
+        "meanReversion": 21,
+        "regimeMomentum": 10
+      },
+      "weightAdjustmentReason": "样本外定量表现稳健（胜率 68.8%、RMSE +4.4%），轻微向定量因子倾斜 (+2%)",
+      "horizons": {
+        "3": {
+          "months": 3,
+          "expectedPrice": 8.6191,
+          "expectedChangePct": -0.19,
+          "band50": [
+            8.4488,
+            8.7928
+          ],
+          "band80": [
+            8.2856,
+            8.966
+          ],
+          "probUpPct": 47.4,
+          "probDownPct": 52.6,
+          "probRegimes": {
+            "up": 31.8,
+            "sideways": 31.7,
+            "down": 36.5
+          },
+          "stance": "双向震荡",
+          "stanceCode": "neutral",
+          "sigmaHorizonPct": 2.82,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 43,
+              "rawPct": -0.23,
+              "weightedPct": -0.1,
+              "detail": {
+                "利率水平差 (2Y利差)": 0.32,
+                "央行政策预期差 (6M)": 0.2,
+                "经济增长景气差 (PMI)": 0.02,
+                "国际收支与贸易底盘": -0.43,
+                "相对通胀购买力修正": -0.34
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 26,
+              "rawPct": -0.13,
+              "weightedPct": -0.03,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 63
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 21,
+              "rawPct": 0.72,
+              "weightedPct": 0.15,
+              "detail": {
+                "5年均衡中枢": 8.9769,
+                "当前估值偏离": "-3.80%",
+                "估算回归半衰期": "10.1 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -2.06,
+              "weightedPct": -0.21,
+              "detail": {
+                "当前波动状态": "常态趋势期",
+                "EWMA 年化波动率": "6.39%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 3.17,
+            "policyShiftDiffBp": 21.7,
+            "pmiDiff": 0.1,
+            "caDiff": -5.4,
+            "cpiDiff": 3.0
+          }
+        },
+        "6": {
+          "months": 6,
+          "expectedPrice": 8.6273,
+          "expectedChangePct": -0.1,
+          "band50": [
+            8.3872,
+            8.8742
+          ],
+          "band80": [
+            8.1591,
+            9.1224
+          ],
+          "probUpPct": 49.1,
+          "probDownPct": 50.9,
+          "probRegimes": {
+            "up": 37.7,
+            "sideways": 22.8,
+            "down": 39.5
+          },
+          "stance": "双向震荡",
+          "stanceCode": "neutral",
+          "sigmaHorizonPct": 3.99,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 43,
+              "rawPct": -0.47,
+              "weightedPct": -0.2,
+              "detail": {
+                "利率水平差 (2Y利差)": 0.65,
+                "央行政策预期差 (6M)": 0.39,
+                "经济增长景气差 (PMI)": 0.03,
+                "国际收支与贸易底盘": -0.86,
+                "相对通胀购买力修正": -0.68
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 26,
+              "rawPct": -0.02,
+              "weightedPct": -0.01,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 60
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 21,
+              "rawPct": 1.32,
+              "weightedPct": 0.28,
+              "detail": {
+                "5年均衡中枢": 8.9769,
+                "当前估值偏离": "-3.80%",
+                "估算回归半衰期": "10.1 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -1.62,
+              "weightedPct": -0.16,
+              "detail": {
+                "当前波动状态": "常态趋势期",
+                "EWMA 年化波动率": "6.39%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 3.17,
+            "policyShiftDiffBp": 21.7,
+            "pmiDiff": 0.1,
+            "caDiff": -5.4,
+            "cpiDiff": 3.0
+          }
+        },
+        "9": {
+          "months": 9,
+          "expectedPrice": 8.6435,
+          "expectedChangePct": 0.09,
+          "band50": [
+            8.3499,
+            8.9474
+          ],
+          "band80": [
+            8.0725,
+            9.2548
+          ],
+          "probUpPct": 50.7,
+          "probDownPct": 49.3,
+          "probRegimes": {
+            "up": 41.3,
+            "sideways": 18.8,
+            "down": 39.9
+          },
+          "stance": "双向震荡",
+          "stanceCode": "neutral",
+          "sigmaHorizonPct": 4.89,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 43,
+              "rawPct": -0.7,
+              "weightedPct": -0.3,
+              "detail": {
+                "利率水平差 (2Y利差)": 0.97,
+                "央行政策预期差 (6M)": 0.59,
+                "经济增长景气差 (PMI)": 0.05,
+                "国际收支与贸易底盘": -1.3,
+                "相对通胀购买力修正": -1.01
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 26,
+              "rawPct": 0.57,
+              "weightedPct": 0.15,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 57
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 21,
+              "rawPct": 1.8,
+              "weightedPct": 0.38,
+              "detail": {
+                "5年均衡中枢": 8.9769,
+                "当前估值偏离": "-3.80%",
+                "估算回归半衰期": "10.1 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -1.28,
+              "weightedPct": -0.13,
+              "detail": {
+                "当前波动状态": "常态趋势期",
+                "EWMA 年化波动率": "6.39%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 3.17,
+            "policyShiftDiffBp": 21.7,
+            "pmiDiff": 0.1,
+            "caDiff": -5.4,
+            "cpiDiff": 3.0
+          }
+        },
+        "12": {
+          "months": 12,
+          "expectedPrice": 8.6673,
+          "expectedChangePct": 0.37,
+          "band50": [
+            8.3282,
+            9.0202
+          ],
+          "band80": [
+            8.0096,
+            9.3789
+          ],
+          "probUpPct": 52.5,
+          "probDownPct": 47.5,
+          "probRegimes": {
+            "up": 44.3,
+            "sideways": 16.3,
+            "down": 39.4
+          },
+          "stance": "双向震荡",
+          "stanceCode": "neutral",
+          "sigmaHorizonPct": 5.65,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 43,
+              "rawPct": -0.93,
+              "weightedPct": -0.4,
+              "detail": {
+                "利率水平差 (2Y利差)": 1.29,
+                "央行政策预期差 (6M)": 0.78,
+                "经济增长景气差 (PMI)": 0.07,
+                "国际收支与贸易底盘": -1.73,
+                "相对通胀购买力修正": -1.35
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 26,
+              "rawPct": 1.6,
+              "weightedPct": 0.41,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 54
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 21,
+              "rawPct": 2.2,
+              "weightedPct": 0.46,
+              "detail": {
+                "5年均衡中枢": 8.9769,
+                "当前估值偏离": "-3.80%",
+                "估算回归半衰期": "10.1 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -1.01,
+              "weightedPct": -0.1,
+              "detail": {
+                "当前波动状态": "常态趋势期",
+                "EWMA 年化波动率": "6.39%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 3.17,
+            "policyShiftDiffBp": 21.7,
+            "pmiDiff": 0.1,
+            "caDiff": -5.4,
+            "cpiDiff": 3.0
+          }
+        }
+      },
+      "historyMonthly": [
+        {
+          "label": "2025-07",
+          "price": 9.5111
+        },
+        {
+          "label": "2025-08",
+          "price": 9.6311
+        },
+        {
+          "label": "2025-09",
+          "price": 9.5767
+        },
+        {
+          "label": "2025-10",
+          "price": 9.3668
+        },
+        {
+          "label": "2025-11",
+          "price": 9.3677
+        },
+        {
+          "label": "2025-12",
+          "price": 9.426
+        },
+        {
+          "label": "2026-01",
+          "price": 9.5184
+        },
+        {
+          "label": "2026-02",
+          "price": 9.2498
+        },
+        {
+          "label": "2026-03",
+          "price": 9.1283
+        },
+        {
+          "label": "2026-04",
+          "price": 9.292
+        },
+        {
+          "label": "2026-05",
+          "price": 9.1091
+        },
+        {
+          "label": "2026-06",
+          "price": 9.0017
+        },
+        {
+          "label": "2026-07",
+          "price": 9.1033
+        },
+        {
+          "label": "2026-08",
+          "price": 9.1058
+        },
+        {
+          "label": "2026-09",
+          "price": 8.8976
+        },
+        {
+          "label": "2026-10",
+          "price": 8.9127
+        },
+        {
+          "label": "2026-11",
+          "price": 8.6775
+        },
+        {
+          "label": "2026-12",
+          "price": 8.6356
+        }
+      ],
+      "forecastFan": [
+        {
+          "monthOffset": 1,
+          "label": "2027-01",
+          "p50": 8.6301,
+          "p25": 8.5733,
+          "p75": 8.688,
+          "p10": 8.5189,
+          "p90": 8.7457
+        },
+        {
+          "monthOffset": 2,
+          "label": "2027-02",
+          "p50": 8.6246,
+          "p25": 8.5111,
+          "p75": 8.7404,
+          "p10": 8.4023,
+          "p90": 8.8559
+        },
+        {
+          "monthOffset": 3,
+          "label": "2027-03",
+          "p50": 8.6191,
+          "p25": 8.4488,
+          "p75": 8.7928,
+          "p10": 8.2856,
+          "p90": 8.966
+        },
+        {
+          "monthOffset": 4,
+          "label": "2027-04",
+          "p50": 8.6218,
+          "p25": 8.4283,
+          "p75": 8.8199,
+          "p10": 8.2434,
+          "p90": 9.0181
+        },
+        {
+          "monthOffset": 5,
+          "label": "2027-05",
+          "p50": 8.6246,
+          "p25": 8.4077,
+          "p75": 8.8471,
+          "p10": 8.2013,
+          "p90": 9.0703
+        },
+        {
+          "monthOffset": 6,
+          "label": "2027-06",
+          "p50": 8.6273,
+          "p25": 8.3872,
+          "p75": 8.8742,
+          "p10": 8.1591,
+          "p90": 9.1224
+        },
+        {
+          "monthOffset": 7,
+          "label": "2027-07",
+          "p50": 8.6327,
+          "p25": 8.3748,
+          "p75": 8.8986,
+          "p10": 8.1302,
+          "p90": 9.1665
+        },
+        {
+          "monthOffset": 8,
+          "label": "2027-08",
+          "p50": 8.6381,
+          "p25": 8.3623,
+          "p75": 8.923,
+          "p10": 8.1014,
+          "p90": 9.2107
+        },
+        {
+          "monthOffset": 9,
+          "label": "2027-09",
+          "p50": 8.6435,
+          "p25": 8.3499,
+          "p75": 8.9474,
+          "p10": 8.0725,
+          "p90": 9.2548
+        },
+        {
+          "monthOffset": 10,
+          "label": "2027-10",
+          "p50": 8.6514,
+          "p25": 8.3427,
+          "p75": 8.9717,
+          "p10": 8.0515,
+          "p90": 9.2962
+        },
+        {
+          "monthOffset": 11,
+          "label": "2027-11",
+          "p50": 8.6594,
+          "p25": 8.3354,
+          "p75": 8.9959,
+          "p10": 8.0306,
+          "p90": 9.3375
+        },
+        {
+          "monthOffset": 12,
+          "label": "2027-12",
+          "p50": 8.6673,
+          "p25": 8.3282,
+          "p75": 9.0202,
+          "p10": 8.0096,
+          "p90": 9.3789
+        }
+      ],
+      "backtest6m": {
+        "horizonMonths": 6,
+        "evalPoints": 32,
+        "directionalAccuracyPct": 68.8,
+        "modelRmsePct": 3.41,
+        "randomWalkRmsePct": 3.57,
+        "rmseImprovementPct": 4.4,
+        "band80CoveragePct": 87.5
+      },
+      "backtests": {
+        "3": {
+          "horizonMonths": 3,
+          "evalPoints": 35,
+          "directionalAccuracyPct": 62.9,
+          "modelRmsePct": 2.6,
+          "randomWalkRmsePct": 2.59,
+          "rmseImprovementPct": -0.2,
+          "band80CoveragePct": 88.6
+        },
+        "6": {
+          "horizonMonths": 6,
+          "evalPoints": 32,
+          "directionalAccuracyPct": 68.8,
+          "modelRmsePct": 3.41,
+          "randomWalkRmsePct": 3.57,
+          "rmseImprovementPct": 4.4,
+          "band80CoveragePct": 87.5
+        },
+        "9": {
+          "horizonMonths": 9,
+          "evalPoints": 29,
+          "directionalAccuracyPct": 51.7,
+          "modelRmsePct": 4.09,
+          "randomWalkRmsePct": 4.1,
+          "rmseImprovementPct": 0.2,
+          "band80CoveragePct": 96.6
+        },
+        "12": {
+          "horizonMonths": 12,
+          "evalPoints": 25,
+          "directionalAccuracyPct": 52.0,
+          "modelRmsePct": 5.03,
+          "randomWalkRmsePct": 4.92,
+          "rmseImprovementPct": -2.3,
+          "band80CoveragePct": 92.0
+        }
+      }
+    },
+    "jpycny": {
+      "id": "jpycny",
+      "code": "100 JPY/CNY",
+      "name": "日元 / 人民币",
+      "shortName": "日元",
+      "flag": "🇯🇵",
+      "quoteFlag": "🇨🇳",
+      "unitLabel": "100 日元兑人民币",
+      "decimals": 4,
+      "sinaSymbol": "fx_sjpycny",
+      "sinaPage": "https://finance.sina.com.cn/money/forex/hq/JPYCNY.shtml",
+      "driverSummary": "极度敏感于日本央行加息正常化步伐、套息交易（Carry Trade）平仓节奏与深度低估后的估值修复。",
+      "spot": 4.1405,
+      "lastDate": "2026-12-11",
+      "dayChangePct": 0.18,
+      "barsCount": 2600,
+      "regime": "低波蓄势期",
+      "regimeCode": "low_vol",
+      "ewmaVolPct": 4.82,
+      "equilibriumPrice": 4.88,
+      "valuationDeviationPct": -15.15,
+      "adaptiveWeights": {
+        "macro": 45,
+        "ridge": 25,
+        "meanReversion": 20,
+        "regimeMomentum": 10
+      },
+      "weightAdjustmentReason": "样本外回测处于均衡区间（胜率 48.5%），维持标准基准权重 (45%/25%/20%/10%)",
+      "horizons": {
+        "3": {
+          "months": 3,
+          "expectedPrice": 4.1707,
+          "expectedChangePct": 0.73,
+          "band50": [
+            4.0869,
+            4.2561
+          ],
+          "band80": [
+            4.0067,
+            4.3414
+          ],
+          "probUpPct": 59.7,
+          "probDownPct": 40.3,
+          "probRegimes": {
+            "up": 43.6,
+            "sideways": 30.3,
+            "down": 26.1
+          },
+          "stance": "偏强看升",
+          "stanceCode": "bullish",
+          "sigmaHorizonPct": 2.87,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 45,
+              "rawPct": 0.47,
+              "weightedPct": 0.21,
+              "detail": {
+                "利率水平差 (2Y利差)": 0.09,
+                "央行政策预期差 (6M)": 0.35,
+                "经济增长景气差 (PMI)": 0.13,
+                "国际收支与贸易底盘": 0.11,
+                "相对通胀购买力修正": -0.22
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 25,
+              "rawPct": 0.87,
+              "weightedPct": 0.22,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 64
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 20,
+              "rawPct": 2.26,
+              "weightedPct": 0.45,
+              "detail": {
+                "5年均衡中枢": 4.88,
+                "当前估值偏离": "-15.15%",
+                "估算回归半衰期": "14.3 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -1.44,
+              "weightedPct": -0.15,
+              "detail": {
+                "当前波动状态": "低波蓄势期",
+                "EWMA 年化波动率": "4.82%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 0.69,
+            "policyShiftDiffBp": 39.3,
+            "pmiDiff": 0.8,
+            "caDiff": 1.4,
+            "cpiDiff": 2.0
+          }
+        },
+        "6": {
+          "months": 6,
+          "expectedPrice": 4.1867,
+          "expectedChangePct": 1.12,
+          "band50": [
+            4.0683,
+            4.3086
+          ],
+          "band80": [
+            3.9558,
+            4.4311
+          ],
+          "probUpPct": 60.4,
+          "probDownPct": 39.6,
+          "probRegimes": {
+            "up": 49.1,
+            "sideways": 21.6,
+            "down": 29.3
+          },
+          "stance": "偏强看升",
+          "stanceCode": "bullish",
+          "sigmaHorizonPct": 4.06,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 45,
+              "rawPct": 0.93,
+              "weightedPct": 0.42,
+              "detail": {
+                "利率水平差 (2Y利差)": 0.19,
+                "央行政策预期差 (6M)": 0.71,
+                "经济增长景气差 (PMI)": 0.26,
+                "国际收支与贸易底盘": 0.22,
+                "相对通胀购买力修正": -0.45
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 25,
+              "rawPct": -0.1,
+              "weightedPct": -0.03,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 61
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 20,
+              "rawPct": 4.25,
+              "weightedPct": 0.84,
+              "detail": {
+                "5年均衡中枢": 4.88,
+                "当前估值偏离": "-15.15%",
+                "估算回归半衰期": "14.3 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -1.14,
+              "weightedPct": -0.11,
+              "detail": {
+                "当前波动状态": "低波蓄势期",
+                "EWMA 年化波动率": "4.82%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 0.69,
+            "policyShiftDiffBp": 39.3,
+            "pmiDiff": 0.8,
+            "caDiff": 1.4,
+            "cpiDiff": 2.0
+          }
+        },
+        "9": {
+          "months": 9,
+          "expectedPrice": 4.1933,
+          "expectedChangePct": 1.28,
+          "band50": [
+            4.0486,
+            4.3433
+          ],
+          "band80": [
+            3.9119,
+            4.495
+          ],
+          "probUpPct": 59.7,
+          "probDownPct": 40.3,
+          "probRegimes": {
+            "up": 50.5,
+            "sideways": 17.8,
+            "down": 31.7
+          },
+          "stance": "偏强看升",
+          "stanceCode": "bullish",
+          "sigmaHorizonPct": 4.97,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 45,
+              "rawPct": 1.4,
+              "weightedPct": 0.63,
+              "detail": {
+                "利率水平差 (2Y利差)": 0.28,
+                "央行政策预期差 (6M)": 1.06,
+                "经济增长景气差 (PMI)": 0.39,
+                "国际收支与贸易底盘": 0.34,
+                "相对通胀购买力修正": -0.68
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 25,
+              "rawPct": -1.72,
+              "weightedPct": -0.43,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 58
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 20,
+              "rawPct": 6.0,
+              "weightedPct": 1.17,
+              "detail": {
+                "5年均衡中枢": 4.88,
+                "当前估值偏离": "-15.15%",
+                "估算回归半衰期": "14.3 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -0.9,
+              "weightedPct": -0.09,
+              "detail": {
+                "当前波动状态": "低波蓄势期",
+                "EWMA 年化波动率": "4.82%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 0.69,
+            "policyShiftDiffBp": 39.3,
+            "pmiDiff": 0.8,
+            "caDiff": 1.4,
+            "cpiDiff": 2.0
+          }
+        },
+        "12": {
+          "months": 12,
+          "expectedPrice": 4.2101,
+          "expectedChangePct": 1.68,
+          "band50": [
+            4.0427,
+            4.3844
+          ],
+          "band80": [
+            3.8856,
+            4.5618
+          ],
+          "probUpPct": 61.0,
+          "probDownPct": 39.0,
+          "probRegimes": {
+            "up": 53.1,
+            "sideways": 15.3,
+            "down": 31.6
+          },
+          "stance": "偏强看升",
+          "stanceCode": "bullish",
+          "sigmaHorizonPct": 5.74,
+          "attribution": [
+            {
+              "key": "macro",
+              "name": "宏观利差与政策预期",
+              "weightPct": 45,
+              "rawPct": 1.87,
+              "weightedPct": 0.84,
+              "detail": {
+                "利率水平差 (2Y利差)": 0.37,
+                "央行政策预期差 (6M)": 1.41,
+                "经济增长景气差 (PMI)": 0.52,
+                "国际收支与贸易底盘": 0.45,
+                "相对通胀购买力修正": -0.9
+              }
+            },
+            {
+              "key": "ridge",
+              "name": "多因子岭回归 (跨市场量化)",
+              "weightPct": 25,
+              "rawPct": -2.18,
+              "weightedPct": -0.55,
+              "detail": {
+                "正则化系数 Alpha": 31.62,
+                "有效月度样本": 55
+              }
+            },
+            {
+              "key": "meanReversion",
+              "name": "长期均衡估值回归 (OU模型)",
+              "weightPct": 20,
+              "rawPct": 7.53,
+              "weightedPct": 1.46,
+              "detail": {
+                "5年均衡中枢": 4.88,
+                "当前估值偏离": "-15.15%",
+                "估算回归半衰期": "14.3 个月"
+              }
+            },
+            {
+              "key": "regimeMomentum",
+              "name": "波动率状态与动量延续",
+              "weightPct": 10,
+              "rawPct": -0.71,
+              "weightedPct": -0.07,
+              "detail": {
+                "当前波动状态": "低波蓄势期",
+                "EWMA 年化波动率": "4.82%",
+                "美元指数 3M 变动": "+5.02%"
+              }
+            }
+          ],
+          "macroSnapshot": {
+            "rateDiff": 0.69,
+            "policyShiftDiffBp": 39.3,
+            "pmiDiff": 0.8,
+            "caDiff": 1.4,
+            "cpiDiff": 2.0
+          }
+        }
+      },
+      "historyMonthly": [
+        {
+          "label": "2025-07",
+          "price": 4.7769
+        },
+        {
+          "label": "2025-08",
+          "price": 4.8505
+        },
+        {
+          "label": "2025-09",
+          "price": 4.8141
+        },
+        {
+          "label": "2025-10",
+          "price": 4.622
+        },
+        {
+          "label": "2025-11",
+          "price": 4.5312
+        },
+        {
+          "label": "2025-12",
+          "price": 4.4649
+        },
+        {
+          "label": "2026-01",
+          "price": 4.4924
+        },
+        {
+          "label": "2026-02",
+          "price": 4.3951
+        },
+        {
+          "label": "2026-03",
+          "price": 4.3476
+        },
+        {
+          "label": "2026-04",
+          "price": 4.3611
+        },
+        {
+          "label": "2026-05",
+          "price": 4.2486
+        },
+        {
+          "label": "2026-06",
+          "price": 4.1749
+        },
+        {
+          "label": "2026-07",
+          "price": 4.2849
+        },
+        {
+          "label": "2026-08",
+          "price": 4.207
+        },
+        {
+          "label": "2026-09",
+          "price": 4.2599
+        },
+        {
+          "label": "2026-10",
+          "price": 4.2242
+        },
+        {
+          "label": "2026-11",
+          "price": 4.1686
+        },
+        {
+          "label": "2026-12",
+          "price": 4.1405
+        }
+      ],
+      "forecastFan": [
+        {
+          "monthOffset": 1,
+          "label": "2027-01",
+          "p50": 4.1506,
+          "p25": 4.1227,
+          "p75": 4.1791,
+          "p10": 4.0959,
+          "p90": 4.2075
+        },
+        {
+          "monthOffset": 2,
+          "label": "2027-02",
+          "p50": 4.1606,
+          "p25": 4.1048,
+          "p75": 4.2176,
+          "p10": 4.0513,
+          "p90": 4.2744
+        },
+        {
+          "monthOffset": 3,
+          "label": "2027-03",
+          "p50": 4.1707,
+          "p25": 4.0869,
+          "p75": 4.2561,
+          "p10": 4.0067,
+          "p90": 4.3414
+        },
+        {
+          "monthOffset": 4,
+          "label": "2027-04",
+          "p50": 4.176,
+          "p25": 4.0807,
+          "p75": 4.2736,
+          "p10": 3.9897,
+          "p90": 4.3713
+        },
+        {
+          "monthOffset": 5,
+          "label": "2027-05",
+          "p50": 4.1814,
+          "p25": 4.0745,
+          "p75": 4.2911,
+          "p10": 3.9728,
+          "p90": 4.4012
+        },
+        {
+          "monthOffset": 6,
+          "label": "2027-06",
+          "p50": 4.1867,
+          "p25": 4.0683,
+          "p75": 4.3086,
+          "p10": 3.9558,
+          "p90": 4.4311
+        },
+        {
+          "monthOffset": 7,
+          "label": "2027-07",
+          "p50": 4.1889,
+          "p25": 4.0617,
+          "p75": 4.3202,
+          "p10": 3.9412,
+          "p90": 4.4524
+        },
+        {
+          "monthOffset": 8,
+          "label": "2027-08",
+          "p50": 4.1911,
+          "p25": 4.0552,
+          "p75": 4.3317,
+          "p10": 3.9265,
+          "p90": 4.4737
+        },
+        {
+          "monthOffset": 9,
+          "label": "2027-09",
+          "p50": 4.1933,
+          "p25": 4.0486,
+          "p75": 4.3433,
+          "p10": 3.9119,
+          "p90": 4.495
+        },
+        {
+          "monthOffset": 10,
+          "label": "2027-10",
+          "p50": 4.1989,
+          "p25": 4.0466,
+          "p75": 4.357,
+          "p10": 3.9031,
+          "p90": 4.5173
+        },
+        {
+          "monthOffset": 11,
+          "label": "2027-11",
+          "p50": 4.2045,
+          "p25": 4.0447,
+          "p75": 4.3707,
+          "p10": 3.8944,
+          "p90": 4.5395
+        },
+        {
+          "monthOffset": 12,
+          "label": "2027-12",
+          "p50": 4.2101,
+          "p25": 4.0427,
+          "p75": 4.3844,
+          "p10": 3.8856,
+          "p90": 4.5618
+        }
+      ],
+      "backtest6m": {
+        "horizonMonths": 6,
+        "evalPoints": 33,
+        "directionalAccuracyPct": 48.5,
+        "modelRmsePct": 5.72,
+        "randomWalkRmsePct": 5.7,
+        "rmseImprovementPct": -0.4,
+        "band80CoveragePct": 87.9
+      },
+      "backtests": {
+        "3": {
+          "horizonMonths": 3,
+          "evalPoints": 36,
+          "directionalAccuracyPct": 61.1,
+          "modelRmsePct": 3.9,
+          "randomWalkRmsePct": 4.12,
+          "rmseImprovementPct": 5.2,
+          "band80CoveragePct": 86.1
+        },
+        "6": {
+          "horizonMonths": 6,
+          "evalPoints": 33,
+          "directionalAccuracyPct": 48.5,
+          "modelRmsePct": 5.72,
+          "randomWalkRmsePct": 5.7,
+          "rmseImprovementPct": -0.4,
+          "band80CoveragePct": 87.9
+        },
+        "9": {
+          "horizonMonths": 9,
+          "evalPoints": 30,
+          "directionalAccuracyPct": 46.7,
+          "modelRmsePct": 7.1,
+          "randomWalkRmsePct": 7.02,
+          "rmseImprovementPct": -1.1,
+          "band80CoveragePct": 86.7
+        },
+        "12": {
+          "horizonMonths": 12,
+          "evalPoints": 26,
+          "directionalAccuracyPct": 61.5,
+          "modelRmsePct": 8.69,
+          "randomWalkRmsePct": 9.05,
+          "rmseImprovementPct": 4.1,
+          "band80CoveragePct": 88.5
+        }
+      }
+    }
+  }
+}
