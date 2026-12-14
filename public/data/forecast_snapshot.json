@@ -105,7 +105,7 @@
     }
   },
   "dxy": {
-    "value": 105.45,
+    "value": 105.46,
     "date": "2026-12-14"
   },
   "vix": {
@@ -121,7 +121,7 @@
     "mode": "auto_live"
   },
   "macro": {
-    "updatedAt": "2026-12-14 11:22:25",
+    "updatedAt": "2026-12-14 12:50:45",
     "userCustomized": false,
     "liveFieldsCount": 14,
     "liveFieldsSummary": [
@@ -954,8 +954,8 @@
         "key": "dxy",
         "name": "美元指数 (DXY)",
         "symbol": "DINIW",
-        "value": 105.45,
-        "changePct": -0.04,
+        "value": 105.46,
+        "changePct": -0.03,
         "asOf": "2026-12-14",
         "source": "新浪财经 (DINIW)",
         "mode": "auto_live"
@@ -2050,7 +2050,7 @@
         },
         {
           "label": "2026-12",
-          "price": 6.6829
+          "price": 6.683
         }
       ],
       "forecastFan": [
