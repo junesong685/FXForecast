@@ -64,6 +64,9 @@ function switchPage(page) {
   document.getElementById("page-datahub").classList.toggle("active", page === "datahub");
   document.getElementById("page-methodology").classList.toggle("active", page === "methodology");
 
+  if (state.snapshot) {
+    renderHeroStage();
+  }
   if (page === "dashboard") {
     requestAnimationFrame(() => {
       updateLens("horizonTabs", "horizonLens");
@@ -796,23 +799,130 @@ function renderHubReleasesTable() {
     .join("");
 }
 
+function renderHeroStage() {
+  const s = state.snapshot;
+  if (!s) return;
+  const h = state.selectedHorizon;
+  const vx = s.vixStress || { vix: 20, carryGate: 1.0, volMult: 1.0 };
+  const cal = s.centralBankCalendar || {};
+  const activeWins = cal.activeEventWindow || [];
+
+  // 1. VIX Risk-Gate Arc Gauge (arc total length = 144.5)
+  const arcEl = document.getElementById("hudVixArc");
+  if (arcEl) {
+    const gateClamped = Math.max(0.35, Math.min(1.0, Number(vx.carryGate)));
+    const offset = 144.5 * (1 - gateClamped);
+    arcEl.setAttribute("stroke-dashoffset", offset.toFixed(1));
+  }
+  const gateValEl = document.getElementById("hudCarryGateVal");
+  if (gateValEl) gateValEl.textContent = Number(vx.carryGate).toFixed(2);
+  const vixSubEl = document.getElementById("hudVixSub");
+  if (vixSubEl) {
+    vixSubEl.textContent = `VIX ${Number(vx.vix).toFixed(2)} · 波动锥 ×${Number(vx.volMult).toFixed(3)}`;
+  }
+
+  // 2. Global USD Major No-Arbitrage Anchors (synced to selected horizon h!)
+  const majorsTitle = document.querySelector(".hud-majors-title");
+  if (majorsTitle) {
+    majorsTitle.textContent = `全球定价直盘 · ${h}M 无套利锚`;
+  }
+  const majorsListEl = document.getElementById("hudMajorsList");
+  const majors = s.impliedMajors || {};
+  if (majorsListEl) {
+    majorsListEl.innerHTML = ["eurusd", "gbpusd", "usdjpy"]
+      .map((mid) => {
+        const m = majors[mid];
+        if (!m) return "";
+        const mh = (m.horizons && m.horizons[h]) || m.horizons["6"];
+        const cColor = mh.changePct >= 0 ? "#34d399" : "#f87171";
+        return `
+          <div class="hud-major-row">
+            <span class="hud-major-code">${m.code}</span>
+            <span>
+              <span style="color:rgba(148,163,184,0.85);">${m.spot}</span>
+              <span class="hud-major-arrow">→</span>
+              <strong style="color:#ffffff;">${mh.price}</strong>
+              <span style="color:${cColor};font-weight:650;margin-left:4px;">(${fmtPct(mh.changePct)})</span>
+            </span>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  // 3. Dynamic Editorial Headline & Executive Synthesis
+  const headlineEl = document.getElementById("heroHeadline");
+  const briefEl = document.getElementById("heroBrief");
+  if (!headlineEl || !briefEl) return;
+
+  if (state.currentPage === "datahub") {
+    headlineEl.textContent = "五大央行议息追踪 · 14 项官方实时宏观与跨市场底层账本";
+    briefEl.textContent =
+      `实时汇总新浪外汇日K、CBOE VIX 恐慌指数 (${Number(vx.vix).toFixed(2)})、美元指数 DXY (${s.dxy.value}) 以及美联储、欧央行、英央行、日本财务省与东方财富官方宏观发布序列，每项指标均标注原始观测日与直连状态。`;
+    return;
+  }
+
+  if (state.currentPage === "methodology") {
+    headlineEl.textContent = "拒绝黑盒预测 · 四维正交分解与 GLS 三角无套利白皮书";
+    briefEl.textContent =
+      "完整披露 FXForecast v3.0 的周期选择实证依据、正交利率分解、VIX 套息风险门控、PPP 通胀修正均衡锚与国际直盘无套利联合投影算法，所有结论均接受零重叠泄露滚动样本外检验。";
+    return;
+  }
+
+  // Dashboard dynamic macro synthesis
+  const econs = (s.macro && s.macro.economies) || {};
+  const usCnSpread = econs.US && econs.CN ? (econs.US.bond2y - econs.CN.bond2y).toFixed(2) : "3.63";
+  const uChg = s.pairs.usdcny.horizons[h].expectedChangePct;
+  const jChg = s.pairs.jpycny.horizons[h].expectedChangePct;
+
+  const cbPrefix = activeWins.length >= 2 ? "超级央行周高敏感窗口 · " : activeWins.length === 1 ? "央行议息窗口期 · " : "全球宏观利差周期 · ";
+  const fxTheme =
+    jChg >= 0.6 && uChg >= 0.2
+      ? "高息美元韧性与日元低估修复共振"
+      : uChg >= 0.4
+      ? "美元利差支撑偏强与非美分化演进"
+      : "主要汇率双向均衡震荡与估值回归";
+
+  headlineEl.textContent = `${cbPrefix}${fxTheme}`;
+  briefEl.textContent =
+    `当前中美 2Y 利差 +${usCnSpread}%，实时 VIX ${Number(vx.vix).toFixed(2)} 触发 ${vx.carryGate} 套息风险门控与 ×${vx.volMult} 波动锥保护；` +
+    (activeWins.length ? `近期重点关注 ${activeWins.join("、")} 决议外溢。` : "各大央行处于常态监测窗口。") +
+    `经三大国际直盘 GLS 无套利校准，未来 ${h} 个月 USD/CNY 中枢预期 ${fmtPct(uChg)}、100 JPY/CNY 预期 ${fmtPct(jChg)}。`;
+}
+
 function renderStatusChips() {
   const s = state.snapshot;
   document.getElementById("chipDxy").innerHTML =
-    `美元指数 DXY：<strong>${s.dxy.value}</strong> (${s.dxy.date})`;
+    `DXY <strong>${s.dxy.value}</strong> (${s.dxy.date})`;
   const vixEl = document.getElementById("chipVix");
   if (vixEl && s.vix) {
-    const gateTxt = s.vixStress ? ` · 套息门控 ${s.vixStress.carryGate}` : "";
-    vixEl.innerHTML = `VIX 恐慌：<strong>${Number(s.vix.value).toFixed(2)}</strong> (${s.vix.level}${gateTxt})`;
+    const gateTxt = s.vixStress ? ` · 门控 ${s.vixStress.carryGate}` : "";
+    vixEl.innerHTML = `VIX <strong>${Number(s.vix.value).toFixed(2)}</strong> (${s.vix.level}${gateTxt})`;
+  }
+  const cbAlertEl = document.getElementById("chipCbAlert");
+  if (cbAlertEl) {
+    const wins = (s.centralBankCalendar && s.centralBankCalendar.activeEventWindow) || [];
+    const compactWins = wins.map((w) =>
+      w
+        .replace("欧洲央行 ", "")
+        .replace("英国央行 ", "")
+        .replace("日本央行 ", "")
+        .replace("美联储 ", "")
+        .replace("中国人民银行 ", "")
+        .replace(/202\d-/, "")
+    );
+    cbAlertEl.innerHTML = compactWins.length
+      ? `议息窗口：<strong>${compactWins.join(" · ")}</strong>`
+      : `五大央行日历：<strong>常态监测</strong>`;
   }
   document.getElementById("chipSyncTime").textContent =
     `同步：${s.macroSyncedAt || s.dataSyncedAt || s.generatedAt}`;
   const schedEl = document.getElementById("chipScheduler");
   if (schedEl) {
     if (state.staticMode) {
-      schedEl.innerHTML = `自动迭代：<strong>GitHub Actions 每日 09:05 & 21:35</strong>`;
+      schedEl.innerHTML = `自动迭代：<strong>GitHub Actions 09:05 & 21:35</strong>`;
     } else if (s.scheduler) {
-      schedEl.innerHTML = `下次自动迭代：<strong>${s.scheduler.nextScheduledRun}</strong>`;
+      schedEl.innerHTML = `下次迭代：<strong>${s.scheduler.nextScheduledRun}</strong>`;
     }
   }
 }
@@ -820,6 +930,7 @@ function renderStatusChips() {
 function renderAll() {
   if (!state.snapshot) return;
   renderStatusChips();
+  renderHeroStage();
   renderPairCards();
   renderDetailPanel();
   renderFanChart();

@@ -7,59 +7,165 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <!-- Ambient Luminous Mesh Canvas for Liquid Glass Refraction -->
+  <!-- Ambient Luminous Mesh Canvas for Liquid Glass Modules Below -->
   <div class="ambient-canvas" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
 
-  <div class="app-shell">
-    <!-- Floating Liquid Glass Navigation Bar -->
-    <header class="topbar glass-card">
-      <div class="brand">
-        <div class="brand-icon">FX</div>
-        <div>
-          <div class="brand-title">FXForecast 汇率预测实验室</div>
-          <div class="brand-sub">美元 · 欧元 · 英镑 · 日元 · 6~12个月多因子概率预测</div>
+  <!-- =========================================================
+       ARCHITECTURAL CROWN: OBSIDIAN MASTHEAD & DYNAMIC HERO STAGE
+       Contrasts dark anodized precision HUD against Apple Liquid Glass cards below
+       ========================================================= -->
+  <!-- 1. Live Macro Telemetry Ticker Ribbon -->
+  <div class="telemetry-bar">
+      <div class="telemetry-bar-inner">
+        <div class="telemetry-group">
+          <span class="telemetry-live-tag">
+            <span class="dot-live"></span>
+            LIVE QUANT TELEMETRY
+          </span>
+          <span class="telemetry-sep">/</span>
+          <span class="telemetry-item tabular" id="chipDxy">DXY --</span>
+          <span class="telemetry-sep">/</span>
+          <span class="telemetry-item tabular" id="chipVix">VIX --</span>
+          <span class="telemetry-sep">/</span>
+          <span class="telemetry-item" id="chipCbAlert">央行日历监测中...</span>
+        </div>
+        <div class="telemetry-group telemetry-right">
+          <span class="telemetry-item tabular" id="chipSyncTime">同步：--</span>
+          <span class="telemetry-sep">/</span>
+          <span class="telemetry-item tabular" id="chipScheduler">自动迭代：--</span>
         </div>
       </div>
+    </div>
 
-      <!-- Traveling Lens Navigation Tabs -->
-      <nav class="glass-tabs" id="mainNavTabs" aria-label="主导航">
-        <div class="glass-lens" id="mainNavLens"></div>
-        <button class="glass-tab active" data-page="dashboard">预测仪表盘</button>
-        <button class="glass-tab" data-page="datahub">关键数据汇总</button>
-        <button class="glass-tab" data-page="methodology">方法论与白皮书</button>
-      </nav>
+    <!-- 2. Sticky Architectural Masthead -->
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="brand">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="15.5" stroke="url(#emblemGrad)" stroke-width="1.2" stroke-dasharray="3 2.5" class="emblem-orbit" />
+              <circle cx="18" cy="18" r="10.5" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+              <path d="M18 6.5L21.2 14.8L29.5 18L21.2 21.2L18 29.5L14.8 21.2L6.5 18L14.8 14.8L18 6.5Z" fill="url(#emblemCore)" />
+              <circle cx="18" cy="18" r="2.2" fill="#ffffff" />
+              <defs>
+                <linearGradient id="emblemGrad" x1="2" y1="2" x2="34" y2="34" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38bdf8" />
+                  <stop offset="0.5" stop-color="#818cf8" />
+                  <stop offset="1" stop-color="#34d399" />
+                </linearGradient>
+                <linearGradient id="emblemCore" x1="8" y1="8" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38bdf8" stop-opacity="0.95" />
+                  <stop offset="1" stop-color="#6366f1" stop-opacity="0.85" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title-row">
+              <span class="brand-title">FXForecast</span>
+              <span class="brand-ver">v3.0</span>
+            </div>
+            <div class="brand-sub">QUANTITATIVE MACRO &amp; NO-ARBITRAGE LAB</div>
+          </div>
+        </div>
 
-      <div class="topbar-actions">
-        <button class="glass-btn" id="btnRefreshSina" title="从新浪财经拉取最新日K线 + 东方财富拉取最新国债收益率与央行决议，并自适应重算">
-          <span id="refreshIcon">↻</span>
-          <span id="refreshText">全量同步行情+宏观</span>
-        </button>
-        <button class="glass-btn" id="btnToggleTheme" aria-label="切换浅色或深色玻璃主题">
-          <span id="themeIcon">☾</span>
-        </button>
+        <!-- Dark-Anodized Precision Segmented Navigation -->
+        <nav class="glass-tabs masthead-tabs" id="mainNavTabs" aria-label="主导航">
+          <div class="glass-lens masthead-lens" id="mainNavLens"></div>
+          <button class="glass-tab active" data-page="dashboard">预测仪表盘</button>
+          <button class="glass-tab" data-page="datahub">关键数据汇总</button>
+          <button class="glass-tab" data-page="methodology">方法论与白皮书</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="masthead-btn" id="btnRefreshSina" title="从新浪财经拉取最新日K线 + 官方宏观利率决议，并运行无套利重算">
+            <span id="refreshIcon" class="refresh-glyph">↻</span>
+            <span id="refreshText">全量同步行情+宏观</span>
+          </button>
+          <button class="masthead-btn masthead-icon-btn" id="btnToggleTheme" aria-label="切换下方工作区浅色或深色液态玻璃主题" title="切换工作区日间/暗夜玻璃主题">
+            <span id="themeIcon">☾</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <!-- Live Status Strip -->
-    <div class="status-strip">
-      <div class="status-pills">
-        <span class="meta-chip">
-          <span class="dot-live"></span>
-          行情源：<strong>新浪财经日K</strong> + <strong>东方财富官方宏观</strong>
-        </span>
-        <span class="meta-chip tabular" id="chipDxy">美元指数 DXY：加载中...</span>
-        <span class="meta-chip tabular" id="chipVix">VIX 恐慌指数：加载中...</span>
-        <span class="meta-chip tabular" id="chipSyncTime">同步时间：--</span>
-        <span class="meta-chip tabular" id="chipScheduler">自动迭代调度：--</span>
+    <!-- 3. Dynamic Observatory Hero Stage -->
+    <section class="horizon-hero" aria-label="全球宏观汇率动态总览舞台">
+      <!-- Generative Probability Wavefield SVG Backdrop -->
+      <svg class="hero-wave-bg" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="waveCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0" />
+            <stop offset="35%" stop-color="#38bdf8" stop-opacity="0.42" />
+            <stop offset="70%" stop-color="#818cf8" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="waveViolet" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6366f1" stop-opacity="0" />
+            <stop offset="45%" stop-color="#a78bfa" stop-opacity="0.28" />
+            <stop offset="80%" stop-color="#34d399" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="waveArea" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#0b1329" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <path class="wave-fill" d="M0,165 C280,105 520,210 820,138 C1080,75 1260,155 1440,118 L1440,260 L0,260 Z" fill="url(#waveArea)" />
+        <path class="wave-line wave-line-1" d="M0,165 C280,105 520,210 820,138 C1080,75 1260,155 1440,118" fill="none" stroke="url(#waveCyan)" stroke-width="1.6" />
+        <path class="wave-line wave-line-2" d="M0,192 C320,225 600,112 910,168 C1150,212 1300,132 1440,152" fill="none" stroke="url(#waveViolet)" stroke-width="1.3" stroke-dasharray="5 4" />
+      </svg>
+
+      <div class="horizon-hero-inner">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-pill">ORTHOGONAL · GLS NO-ARBITRAGE</span>
+            <span class="hero-eyebrow-meta">Gemini 4 Neon &amp; Carbon · 2026-12-14</span>
+          </div>
+          <h1 class="hero-headline" id="heroHeadline">全球利差分化与跨市场无套利概率研判</h1>
+          <p class="hero-brief" id="heroBrief">
+            正在连接新浪财经外汇日K线、VIX 恐慌指数与全球五大央行官方利率数据，构建 3~12 个月正交无套利概率扇形...
+          </p>
+        </div>
+
+        <!-- Precision Dark-Titanium HUD Instrument Pod -->
+        <div class="hero-hud" id="heroHudPod">
+          <div class="hud-gauge-cell">
+            <div class="hud-gauge-wrap">
+              <svg viewBox="0 0 120 74" class="hud-gauge-svg" aria-label="VIX套息门控仪表">
+                <path d="M 14 62 A 46 46 0 0 1 106 62" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="7" stroke-linecap="round" />
+                <path id="hudVixArc" d="M 14 62 A 46 46 0 0 1 106 62" fill="none" stroke="url(#hudArcGrad)" stroke-width="7" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="36" />
+                <defs>
+                  <linearGradient id="hudArcGrad" x1="14" y1="62" x2="106" y2="62" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#34d399" />
+                    <stop offset="55%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#f59e0b" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="hud-gauge-center tabular">
+                <div class="hud-gauge-val" id="hudCarryGateVal">0.82</div>
+                <div class="hud-gauge-lbl">套息风险门控</div>
+              </div>
+            </div>
+            <div class="hud-gauge-sub tabular" id="hudVixSub">VIX 23.24 · 波动锥 ×1.072</div>
+          </div>
+
+          <div class="hud-majors-cell">
+            <div class="hud-majors-title">全球定价直盘 · 6M 无套利锚</div>
+            <div class="hud-majors-list tabular" id="hudMajorsList">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="status-pills">
-        <span class="meta-chip">策略架构：<strong>v3.0 正交无套利 · Neon &amp; Carbon (2026-12-14)</strong></span>
-      </div>
-    </div>
+    </section>
+
+  <div class="app-shell">
 
     <!-- =========================================================
          PAGE 1: FORECAST DASHBOARD
