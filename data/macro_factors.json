@@ -1,29 +1,28 @@
 {
-  "updatedAt": "2026-12-15 18:57:55",
+  "updatedAt": "2026-12-16 04:14:52",
   "userCustomized": false,
-  "liveFieldsCount": 13,
+  "liveFieldsCount": 12,
   "liveFieldsSummary": [
     "中2Y=1.08%(2026-12-15)",
-    "欧2Y=2.92%(2026-12-11)",
+    "欧2Y=2.94%(2026-12-14)",
     "ECB利率=2.5%(2026-12-15)",
     "日2Y=1.79%(2026-12-14)",
     "BoE利率=4.0%(2026-12-14)",
     "英CPI=3.6%(2026-11-18)",
     "Fed利率=4.25%(2026-12-10)",
-    "美PMI=55.4(2026-12-01)",
     "美核心CPI=2.9%(2026-12-10)",
     "中LPR=3.0%(2026-11-20)",
     "中PMI=49.4(2026-11)",
     "中CPI=0.6%(2026-11)",
-    "VIX恐慌=23.99(2026-12-15)"
+    "VIX恐慌=24.32(2026-12-16)"
   ],
   "vix": {
     "name": "CBOE VIX 恐慌指数",
     "symbol": "znb_VIX",
-    "value": 23.99,
-    "change": -0.61,
-    "changePct": -2.48,
-    "asOf": "2026-12-15",
+    "value": 24.32,
+    "change": -0.28,
+    "changePct": -1.14,
+    "asOf": "2026-12-16",
     "level": "避险升温",
     "levelCode": "warn",
     "source": "新浪财经 (znb_VIX)",
@@ -55,8 +54,8 @@
           "asOf": "2026-12-11"
         },
         "pmi": {
-          "mode": "auto_live",
-          "source": "东方财富·美国ISM PMI",
+          "mode": "verified_baseline",
+          "source": "美国 ISM 制造业 PMI",
           "asOf": "2026-12-01"
         },
         "cpi": {
@@ -74,8 +73,8 @@
     "EU": {
       "name": "欧元区",
       "policyRate": 2.5,
-      "bond2y": 2.92,
-      "policyShift6m": 20.8,
+      "bond2y": 2.94,
+      "policyShift6m": 22.1,
       "pmi": 48.6,
       "cpi": 3.5,
       "caBalance": 2.1,
@@ -83,7 +82,7 @@
         "bond2y": {
           "mode": "auto_live",
           "source": "欧央行官方SDMX·2Y",
-          "asOf": "2026-12-11"
+          "asOf": "2026-12-14"
         },
         "policyRate": {
           "mode": "auto_live",
@@ -93,7 +92,7 @@
         "policyShift6m": {
           "mode": "auto_live",
           "source": "2Y国债-政策利率市场隐含推导",
-          "asOf": "2026-12-11"
+          "asOf": "2026-12-14"
         },
         "pmi": {
           "mode": "verified_baseline",
@@ -237,11 +236,12 @@
     }
   },
   "centralBankCalendar": {
-    "asOfDate": "2026-12-15",
+    "asOfDate": "2026-12-16",
     "activeEventWindow": [
       "欧洲央行 ECB (2026-12-17)",
       "英国央行 BoE (2026-12-17)",
-      "日本央行 BoJ (2026-12-18)"
+      "日本央行 BoJ (2026-12-18)",
+      "中国人民银行 PBOC (2026-12-21)"
     ],
     "meetings": [
       {
@@ -253,9 +253,9 @@
         "previousRate": 4,
         "lastMeetingDate": "2026-12-10",
         "nextMeetingDate": "2027-01-27",
-        "daysToNext": 43,
+        "daysToNext": 42,
         "hasDotPlotOrReport": false,
-        "status": "43 天后议息",
+        "status": "42 天后议息",
         "statusCode": "scheduled",
         "releaseRule": "美东时间 14:00 公布决议（次日北京时间凌晨 02:00/03:00）",
         "lastActionNote": "2026-12-09 加息 25bp 至 4.00%-4.25%，点阵图暗示 2027 年仍有加息空间",
@@ -272,9 +272,9 @@
         "previousRate": null,
         "lastMeetingDate": "2026-12-15",
         "nextMeetingDate": "2026-12-17",
-        "daysToNext": 2,
+        "daysToNext": 1,
         "hasDotPlotOrReport": true,
-        "status": "2 天后议息（高敏感窗口）",
+        "status": "1 天后议息（高敏感窗口）",
         "statusCode": "imminent",
         "releaseRule": "法兰克福时间 14:15 公布决议（北京时间 20:15/21:15）",
         "lastActionNote": "官方存款便利利率 2.50%，欧元区 2Y 国债已定价上行，12月17日会议偏鹰",
@@ -291,9 +291,9 @@
         "previousRate": null,
         "lastMeetingDate": "2026-12-14",
         "nextMeetingDate": "2026-12-17",
-        "daysToNext": 2,
+        "daysToNext": 1,
         "hasDotPlotOrReport": false,
-        "status": "2 天后议息（高敏感窗口）",
+        "status": "1 天后议息（高敏感窗口）",
         "statusCode": "imminent",
         "releaseRule": "伦敦时间周四 12:00 公布决议（北京时间 19:00/20:00）",
         "lastActionNote": "2026-11-05 加息 25bp 至 4.00%，英国 CPI 3.6% 粘性偏高，12月17日会议受高度关注",
@@ -310,9 +310,9 @@
         "previousRate": null,
         "lastMeetingDate": "2026-10-30",
         "nextMeetingDate": "2026-12-18",
-        "daysToNext": 3,
+        "daysToNext": 2,
         "hasDotPlotOrReport": false,
-        "status": "3 天后议息（高敏感窗口）",
+        "status": "2 天后议息（高敏感窗口）",
         "statusCode": "imminent",
         "releaseRule": "东京时间午间公布决议（北京时间约 10:30-11:30）",
         "lastActionNote": "政策利率 1.25%，日本财务省 2Y 国债已升至 1.80%，市场强烈定价 12月18日继续加息",
@@ -329,10 +329,10 @@
         "previousRate": null,
         "lastMeetingDate": "2026-11-20",
         "nextMeetingDate": "2026-12-21",
-        "daysToNext": 6,
+        "daysToNext": 5,
         "hasDotPlotOrReport": false,
-        "status": "6 天后议息",
-        "statusCode": "scheduled",
+        "status": "5 天后议息（高敏感窗口）",
+        "statusCode": "imminent",
         "releaseRule": "每月 20 日北京时间 09:00 公布（遇节假日顺延至下一工作日）",
         "lastActionNote": "1年期 LPR 维持 3.00%、5年期 3.50%，中国 2Y 国债 1.11%，政策保持稳健适度宽松",
         "officialUrl": "http://www.pbc.gov.cn/",
@@ -366,19 +366,6 @@
       "actual": "待公布",
       "changeOrRevision": "--",
       "source": "东方财富·美国核心CPI",
-      "mode": "auto_live"
-    },
-    {
-      "publishDate": "2027-01-04",
-      "econ": "US",
-      "category": "pmi",
-      "indicator": "美国:供应管理协会(ISM):PMI:季调",
-      "period": "2026年12月",
-      "previous": "55.4",
-      "expected": "待公布",
-      "actual": "待公布",
-      "changeOrRevision": "--",
-      "source": "东方财富·美国ISM PMI",
       "mode": "auto_live"
     },
     {
@@ -435,6 +422,19 @@
     },
     {
       "publishDate": "2026-12-14",
+      "econ": "EU",
+      "category": "bond",
+      "indicator": "欧元区 AAA 2年期国债收益率",
+      "period": "日频",
+      "previous": "--",
+      "expected": "DFR 2.5%",
+      "actual": "2.94%",
+      "changeOrRevision": "隐含6M +22.1bp",
+      "source": "欧央行官方SDMX",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-14",
       "econ": "JP",
       "category": "bond",
       "indicator": "日本 2年期国债收益率 (JGB)",
@@ -444,19 +444,6 @@
       "actual": "1.79%",
       "changeOrRevision": "隐含6M +28.6bp",
       "source": "日本财务省官方CSV",
-      "mode": "auto_live"
-    },
-    {
-      "publishDate": "2026-12-11",
-      "econ": "EU",
-      "category": "bond",
-      "indicator": "欧元区 AAA 2年期国债收益率",
-      "period": "日频",
-      "previous": "--",
-      "expected": "DFR 2.5%",
-      "actual": "2.92%",
-      "changeOrRevision": "隐含6M +20.8bp",
-      "source": "欧央行官方SDMX",
       "mode": "auto_live"
     },
     {
@@ -483,19 +470,6 @@
       "actual": "2.9%",
       "changeOrRevision": "--",
       "source": "东方财富·美国核心CPI",
-      "mode": "auto_live"
-    },
-    {
-      "publishDate": "2026-12-01",
-      "econ": "US",
-      "category": "pmi",
-      "indicator": "美国:供应管理协会(ISM):PMI:季调",
-      "period": "2026年11月",
-      "previous": "55.5",
-      "expected": "--",
-      "actual": "55.4",
-      "changeOrRevision": "-0.10",
-      "source": "东方财富·美国ISM PMI",
       "mode": "auto_live"
     },
     {
@@ -548,19 +522,6 @@
       "actual": "4%",
       "changeOrRevision": "+0.25%",
       "source": "东方财富·英央行决议",
-      "mode": "auto_live"
-    },
-    {
-      "publishDate": "2026-11-02",
-      "econ": "US",
-      "category": "pmi",
-      "indicator": "美国:供应管理协会(ISM):PMI:季调",
-      "period": "2026年10月",
-      "previous": "54.5",
-      "expected": "--",
-      "actual": "55.5",
-      "changeOrRevision": "+1.00",
-      "source": "东方财富·美国ISM PMI",
       "mode": "auto_live"
     },
     {
@@ -626,19 +587,6 @@
       "actual": "2.6%",
       "changeOrRevision": "+0.20%",
       "source": "东方财富·美国核心CPI",
-      "mode": "auto_live"
-    },
-    {
-      "publishDate": "2026-10-01",
-      "econ": "US",
-      "category": "pmi",
-      "indicator": "美国:供应管理协会(ISM):PMI:季调",
-      "period": "2026年09月",
-      "previous": "54.6",
-      "expected": "--",
-      "actual": "54.5",
-      "changeOrRevision": "-0.10",
-      "source": "东方财富·美国ISM PMI",
       "mode": "auto_live"
     },
     {
