@@ -1,5 +1,27 @@
 [
   {
+    "timestamp": "2026-12-15 18:58:03",
+    "trigger": "github_actions_scheduled",
+    "liveMacroFields": 13,
+    "activeEventWindow": [
+      "欧洲央行 ECB (2026-12-17)",
+      "英国央行 BoE (2026-12-17)",
+      "日本央行 BoJ (2026-12-18)"
+    ],
+    "summary6m": {
+      "usdcny": "6.7336 (+0.52%)",
+      "eurcny": "7.1976 (+0.09%)",
+      "gbpcny": "8.5702 (-0.39%)",
+      "jpycny": "4.1834 (+1.10%)"
+    },
+    "adaptiveMacroWeights": {
+      "usdcny": 43,
+      "eurcny": 40,
+      "gbpcny": 43,
+      "jpycny": 43
+    }
+  },
+  {
     "timestamp": "2026-12-14 14:17:11",
     "trigger": "v3_carbon_upgrade",
     "liveMacroFields": 14,
