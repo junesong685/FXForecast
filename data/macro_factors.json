@@ -1,29 +1,28 @@
 {
-  "updatedAt": "2026-12-16 14:45:50",
+  "updatedAt": "2026-12-16 20:16:46",
   "userCustomized": false,
-  "liveFieldsCount": 14,
+  "liveFieldsCount": 13,
   "liveFieldsSummary": [
-    "美2Y=4.67%(2026-12-15)",
-    "中2Y=1.08%(2026-12-15)",
-    "欧2Y=2.94%(2026-12-14)",
+    "中2Y=1.07%(2026-12-16)",
+    "欧2Y=2.92%(2026-12-15)",
     "ECB利率=2.5%(2026-12-16)",
     "日2Y=1.82%(2026-12-15)",
-    "BoE利率=4.0%(2026-12-14)",
-    "英CPI=3.6%(2026-11-18)",
+    "BoE利率=4.0%(2026-12-15)",
+    "英CPI=3.6%(2026-12-16)",
     "Fed利率=4.25%(2026-12-10)",
     "美PMI=55.4(2026-12-01)",
     "美核心CPI=2.9%(2026-12-10)",
     "中LPR=3.0%(2026-11-20)",
     "中PMI=49.4(2026-11)",
     "中CPI=0.6%(2026-11)",
-    "VIX恐慌=25.39(2026-12-16)"
+    "VIX恐慌=24.47(2026-12-16)"
   ],
   "vix": {
     "name": "CBOE VIX 恐慌指数",
     "symbol": "znb_VIX",
-    "value": 25.39,
-    "change": 0.79,
-    "changePct": 3.21,
+    "value": 24.47,
+    "change": -0.92,
+    "changePct": -3.62,
     "asOf": "2026-12-16",
     "level": "避险升温",
     "levelCode": "warn",
@@ -34,16 +33,16 @@
     "US": {
       "name": "美国",
       "policyRate": 4.25,
-      "bond2y": 4.67,
-      "policyShift6m": 20.8,
+      "bond2y": 4.74,
+      "policyShift6m": 25.4,
       "pmi": 55.4,
       "cpi": 2.9,
       "caBalance": -3.2,
       "provenance": {
         "bond2y": {
-          "mode": "auto_live",
-          "source": "东方财富·美2Y国债",
-          "asOf": "2026-12-15"
+          "mode": "verified_baseline",
+          "source": "东方财富中美国债",
+          "asOf": "2026-12-11"
         },
         "policyRate": {
           "mode": "auto_live",
@@ -51,9 +50,9 @@
           "asOf": "2026-12-10"
         },
         "policyShift6m": {
-          "mode": "auto_live",
+          "mode": "verified_baseline",
           "source": "2Y国债-政策利率市场隐含推导",
-          "asOf": "2026-12-15"
+          "asOf": "2026-12-11"
         },
         "pmi": {
           "mode": "auto_live",
@@ -75,8 +74,8 @@
     "EU": {
       "name": "欧元区",
       "policyRate": 2.5,
-      "bond2y": 2.94,
-      "policyShift6m": 22.1,
+      "bond2y": 2.92,
+      "policyShift6m": 20.8,
       "pmi": 48.6,
       "cpi": 3.5,
       "caBalance": 2.1,
@@ -84,7 +83,7 @@
         "bond2y": {
           "mode": "auto_live",
           "source": "欧央行官方SDMX·2Y",
-          "asOf": "2026-12-14"
+          "asOf": "2026-12-15"
         },
         "policyRate": {
           "mode": "auto_live",
@@ -94,7 +93,7 @@
         "policyShift6m": {
           "mode": "auto_live",
           "source": "2Y国债-政策利率市场隐含推导",
-          "asOf": "2026-12-14"
+          "asOf": "2026-12-15"
         },
         "pmi": {
           "mode": "verified_baseline",
@@ -130,7 +129,7 @@
         "policyRate": {
           "mode": "auto_live",
           "source": "英国央行官方API",
-          "asOf": "2026-12-14"
+          "asOf": "2026-12-15"
         },
         "policyShift6m": {
           "mode": "verified_baseline",
@@ -145,7 +144,7 @@
         "cpi": {
           "mode": "auto_live",
           "source": "东方财富·英国CPI",
-          "asOf": "2026-11-18"
+          "asOf": "2026-12-16"
         },
         "caBalance": {
           "mode": "verified_baseline",
@@ -198,7 +197,7 @@
     "CN": {
       "name": "中国",
       "policyRate": 3.0,
-      "bond2y": 1.08,
+      "bond2y": 1.07,
       "policyShift6m": -10.0,
       "pmi": 49.4,
       "cpi": 0.6,
@@ -207,7 +206,7 @@
         "bond2y": {
           "mode": "auto_live",
           "source": "东方财富·中2Y国债",
-          "asOf": "2026-12-15"
+          "asOf": "2026-12-16"
         },
         "policyRate": {
           "mode": "auto_live",
@@ -291,7 +290,7 @@
         "rateName": "英国央行基准利率 (Bank Rate)",
         "currentRate": 4.0,
         "previousRate": null,
-        "lastMeetingDate": "2026-12-14",
+        "lastMeetingDate": "2026-12-15",
         "nextMeetingDate": "2026-12-17",
         "daysToNext": 1,
         "hasDotPlotOrReport": false,
@@ -358,6 +357,19 @@
       "mode": "auto_live"
     },
     {
+      "publishDate": "2027-01-20",
+      "econ": "UK",
+      "category": "cpi",
+      "indicator": "英国:CPI:同比",
+      "period": "2026年12月",
+      "previous": "3.6%",
+      "expected": "待公布",
+      "actual": "待公布",
+      "changeOrRevision": "--",
+      "source": "东方财富·英国CPI同比",
+      "mode": "auto_live"
+    },
+    {
       "publishDate": "2027-01-13",
       "econ": "US",
       "category": "cpi",
@@ -403,10 +415,23 @@
       "indicator": "英国:CPI:同比",
       "period": "2026年11月",
       "previous": "3.6%",
-      "expected": "待公布",
-      "actual": "待公布",
-      "changeOrRevision": "--",
+      "expected": "--",
+      "actual": "3.6%",
+      "changeOrRevision": "+0.00%",
       "source": "东方财富·英国CPI同比",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-16",
+      "econ": "CN",
+      "category": "bond",
+      "indicator": "中国 2年期国债收益率",
+      "period": "日频",
+      "previous": "--",
+      "expected": "1Y LPR 3.0%",
+      "actual": "1.07%",
+      "changeOrRevision": "中美2Y差 +3.67%",
+      "source": "东方财富·中美国债",
       "mode": "auto_live"
     },
     {
@@ -424,28 +449,15 @@
     },
     {
       "publishDate": "2026-12-15",
-      "econ": "US",
+      "econ": "EU",
       "category": "bond",
-      "indicator": "美国 2年期国债收益率",
+      "indicator": "欧元区 AAA 2年期国债收益率",
       "period": "日频",
       "previous": "--",
-      "expected": "政策利率 4.25%",
-      "actual": "4.67%",
-      "changeOrRevision": "利差 +0.42%",
-      "source": "东方财富·中美国债",
-      "mode": "auto_live"
-    },
-    {
-      "publishDate": "2026-12-15",
-      "econ": "CN",
-      "category": "bond",
-      "indicator": "中国 2年期国债收益率",
-      "period": "日频",
-      "previous": "--",
-      "expected": "1Y LPR 3.0%",
-      "actual": "1.08%",
-      "changeOrRevision": "中美2Y差 +3.59%",
-      "source": "东方财富·中美国债",
+      "expected": "DFR 2.5%",
+      "actual": "2.92%",
+      "changeOrRevision": "隐含6M +20.8bp",
+      "source": "欧央行官方SDMX",
       "mode": "auto_live"
     },
     {
@@ -459,19 +471,6 @@
       "actual": "1.82%",
       "changeOrRevision": "隐含6M +30.6bp",
       "source": "日本财务省官方CSV",
-      "mode": "auto_live"
-    },
-    {
-      "publishDate": "2026-12-14",
-      "econ": "EU",
-      "category": "bond",
-      "indicator": "欧元区 AAA 2年期国债收益率",
-      "period": "日频",
-      "previous": "--",
-      "expected": "DFR 2.5%",
-      "actual": "2.94%",
-      "changeOrRevision": "隐含6M +22.1bp",
-      "source": "欧央行官方SDMX",
       "mode": "auto_live"
     },
     {
@@ -680,19 +679,6 @@
       "actual": "3.75%",
       "changeOrRevision": "+0.00%",
       "source": "东方财富·英央行决议",
-      "mode": "auto_live"
-    },
-    {
-      "publishDate": "2026-09-16",
-      "econ": "UK",
-      "category": "cpi",
-      "indicator": "英国:CPI:同比",
-      "period": "2026年08月",
-      "previous": "2.9%",
-      "expected": "--",
-      "actual": "3.1%",
-      "changeOrRevision": "+0.20%",
-      "source": "东方财富·英国CPI同比",
       "mode": "auto_live"
     },
     {
