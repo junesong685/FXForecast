@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-20 14:08:53",
-  "dataSyncedAt": "2026-12-20 14:08:23",
-  "macroSyncedAt": "2026-12-20 14:08:39",
+  "generatedAt": "2026-12-21 01:55:18",
+  "dataSyncedAt": "2026-12-21 01:55:04",
+  "macroSyncedAt": "2026-12-21 01:55:11",
   "strategyMeta": {
     "name": "FXForecast 四维正交无套利融合策略 v3.0",
     "version": "3.0",
@@ -121,7 +121,7 @@
     "mode": "auto_live"
   },
   "macro": {
-    "updatedAt": "2026-12-20 14:08:39",
+    "updatedAt": "2026-12-21 01:55:11",
     "userCustomized": false,
     "liveFieldsCount": 14,
     "liveFieldsSummary": [
@@ -360,9 +360,8 @@
       }
     },
     "centralBankCalendar": {
-      "asOfDate": "2026-12-20",
+      "asOfDate": "2026-12-21",
       "activeEventWindow": [
-        "日本央行 BoJ (2026-12-18)",
         "中国人民银行 PBOC (2026-12-21)"
       ],
       "meetings": [
@@ -375,9 +374,9 @@
           "previousRate": 4,
           "lastMeetingDate": "2026-12-10",
           "nextMeetingDate": "2027-01-27",
-          "daysToNext": 38,
+          "daysToNext": 37,
           "hasDotPlotOrReport": false,
-          "status": "38 天后议息",
+          "status": "37 天后议息",
           "statusCode": "scheduled",
           "releaseRule": "美东时间 14:00 公布决议（次日北京时间凌晨 02:00/03:00）",
           "lastActionNote": "2026-12-09 加息 25bp 至 4.00%-4.25%，点阵图暗示 2027 年仍有加息空间",
@@ -394,9 +393,9 @@
           "previousRate": null,
           "lastMeetingDate": "2026-12-20",
           "nextMeetingDate": "2027-02-04",
-          "daysToNext": 46,
+          "daysToNext": 45,
           "hasDotPlotOrReport": false,
-          "status": "46 天后议息",
+          "status": "45 天后议息",
           "statusCode": "scheduled",
           "releaseRule": "法兰克福时间 14:15 公布决议（北京时间 20:15/21:15）",
           "lastActionNote": "官方存款便利利率 2.50%，欧元区 2Y 国债已定价上行，12月17日会议偏鹰",
@@ -413,9 +412,9 @@
           "previousRate": null,
           "lastMeetingDate": "2026-12-17",
           "nextMeetingDate": "2027-02-04",
-          "daysToNext": 46,
+          "daysToNext": 45,
           "hasDotPlotOrReport": true,
-          "status": "46 天后议息",
+          "status": "45 天后议息",
           "statusCode": "scheduled",
           "releaseRule": "伦敦时间周四 12:00 公布决议（北京时间 19:00/20:00）",
           "lastActionNote": "2026-11-05 加息 25bp 至 4.00%，英国 CPI 3.6% 粘性偏高，12月17日会议受高度关注",
@@ -432,10 +431,10 @@
           "previousRate": null,
           "lastMeetingDate": "2026-10-30",
           "nextMeetingDate": "2027-01-22",
-          "daysToNext": 33,
+          "daysToNext": 32,
           "hasDotPlotOrReport": true,
-          "status": "刚公布决议（已触发重算）",
-          "statusCode": "just_released",
+          "status": "32 天后议息",
+          "statusCode": "scheduled",
           "releaseRule": "东京时间午间公布决议（北京时间约 10:30-11:30）",
           "lastActionNote": "政策利率 1.25%，日本财务省 2Y 国债已升至 1.80%，市场强烈定价 12月18日继续加息",
           "officialUrl": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
@@ -450,11 +449,11 @@
           "currentRate": 3.0,
           "previousRate": null,
           "lastMeetingDate": "2026-11-20",
-          "nextMeetingDate": "2026-12-21",
-          "daysToNext": 1,
+          "nextMeetingDate": "2027-01-20",
+          "daysToNext": 30,
           "hasDotPlotOrReport": false,
-          "status": "1 天后议息（高敏感窗口）",
-          "statusCode": "imminent",
+          "status": "刚公布决议（已触发重算）",
+          "statusCode": "just_released",
           "releaseRule": "每月 20 日北京时间 09:00 公布（遇节假日顺延至下一工作日）",
           "lastActionNote": "1年期 LPR 维持 3.00%、5年期 3.50%，中国 2Y 国债 1.11%，政策保持稳健适度宽松",
           "officialUrl": "http://www.pbc.gov.cn/",
@@ -831,9 +830,8 @@
     ]
   },
   "centralBankCalendar": {
-    "asOfDate": "2026-12-20",
+    "asOfDate": "2026-12-21",
     "activeEventWindow": [
-      "日本央行 BoJ (2026-12-18)",
       "中国人民银行 PBOC (2026-12-21)"
     ],
     "meetings": [
@@ -846,9 +844,9 @@
         "previousRate": 4,
         "lastMeetingDate": "2026-12-10",
         "nextMeetingDate": "2027-01-27",
-        "daysToNext": 38,
+        "daysToNext": 37,
         "hasDotPlotOrReport": false,
-        "status": "38 天后议息",
+        "status": "37 天后议息",
         "statusCode": "scheduled",
         "releaseRule": "美东时间 14:00 公布决议（次日北京时间凌晨 02:00/03:00）",
         "lastActionNote": "2026-12-09 加息 25bp 至 4.00%-4.25%，点阵图暗示 2027 年仍有加息空间",
@@ -865,9 +863,9 @@
         "previousRate": null,
         "lastMeetingDate": "2026-12-20",
         "nextMeetingDate": "2027-02-04",
-        "daysToNext": 46,
+        "daysToNext": 45,
         "hasDotPlotOrReport": false,
-        "status": "46 天后议息",
+        "status": "45 天后议息",
         "statusCode": "scheduled",
         "releaseRule": "法兰克福时间 14:15 公布决议（北京时间 20:15/21:15）",
         "lastActionNote": "官方存款便利利率 2.50%，欧元区 2Y 国债已定价上行，12月17日会议偏鹰",
@@ -884,9 +882,9 @@
         "previousRate": null,
         "lastMeetingDate": "2026-12-17",
         "nextMeetingDate": "2027-02-04",
-        "daysToNext": 46,
+        "daysToNext": 45,
         "hasDotPlotOrReport": true,
-        "status": "46 天后议息",
+        "status": "45 天后议息",
         "statusCode": "scheduled",
         "releaseRule": "伦敦时间周四 12:00 公布决议（北京时间 19:00/20:00）",
         "lastActionNote": "2026-11-05 加息 25bp 至 4.00%，英国 CPI 3.6% 粘性偏高，12月17日会议受高度关注",
@@ -903,10 +901,10 @@
         "previousRate": null,
         "lastMeetingDate": "2026-10-30",
         "nextMeetingDate": "2027-01-22",
-        "daysToNext": 33,
+        "daysToNext": 32,
         "hasDotPlotOrReport": true,
-        "status": "刚公布决议（已触发重算）",
-        "statusCode": "just_released",
+        "status": "32 天后议息",
+        "statusCode": "scheduled",
         "releaseRule": "东京时间午间公布决议（北京时间约 10:30-11:30）",
         "lastActionNote": "政策利率 1.25%，日本财务省 2Y 国债已升至 1.80%，市场强烈定价 12月18日继续加息",
         "officialUrl": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
@@ -921,11 +919,11 @@
         "currentRate": 3.0,
         "previousRate": null,
         "lastMeetingDate": "2026-11-20",
-        "nextMeetingDate": "2026-12-21",
-        "daysToNext": 1,
+        "nextMeetingDate": "2027-01-20",
+        "daysToNext": 30,
         "hasDotPlotOrReport": false,
-        "status": "1 天后议息（高敏感窗口）",
-        "statusCode": "imminent",
+        "status": "刚公布决议（已触发重算）",
+        "statusCode": "just_released",
         "releaseRule": "每月 20 日北京时间 09:00 公布（遇节假日顺延至下一工作日）",
         "lastActionNote": "1年期 LPR 维持 3.00%、5年期 3.50%，中国 2Y 国债 1.11%，政策保持稳健适度宽松",
         "officialUrl": "http://www.pbc.gov.cn/",
@@ -1438,6 +1436,26 @@
   },
   "iterationLogs": [
     {
+      "timestamp": "2026-12-21 01:55:18",
+      "trigger": "github_actions_scheduled",
+      "liveMacroFields": 14,
+      "activeEventWindow": [
+        "中国人民银行 PBOC (2026-12-21)"
+      ],
+      "summary6m": {
+        "usdcny": "6.7387 (+0.53%)",
+        "eurcny": "7.169 (+0.28%)",
+        "gbpcny": "8.5393 (-0.28%)",
+        "jpycny": "4.186 (+1.01%)"
+      },
+      "adaptiveMacroWeights": {
+        "usdcny": 43,
+        "eurcny": 40,
+        "gbpcny": 43,
+        "jpycny": 43
+      }
+    },
+    {
       "timestamp": "2026-12-20 14:08:53",
       "trigger": "github_actions_scheduled",
       "liveMacroFields": 14,
@@ -1632,29 +1650,6 @@
         "eurcny": "7.2167 (+0.08%)",
         "gbpcny": "8.5745 (-0.40%)",
         "jpycny": "4.1895 (+1.15%)"
-      },
-      "adaptiveMacroWeights": {
-        "usdcny": 43,
-        "eurcny": 40,
-        "gbpcny": 43,
-        "jpycny": 43
-      }
-    },
-    {
-      "timestamp": "2026-12-16 14:46:03",
-      "trigger": "github_actions_scheduled",
-      "liveMacroFields": 14,
-      "activeEventWindow": [
-        "欧洲央行 ECB (2026-12-17)",
-        "英国央行 BoE (2026-12-17)",
-        "日本央行 BoJ (2026-12-18)",
-        "中国人民银行 PBOC (2026-12-21)"
-      ],
-      "summary6m": {
-        "usdcny": "6.7429 (+0.49%)",
-        "eurcny": "7.2159 (+0.07%)",
-        "gbpcny": "8.5728 (-0.42%)",
-        "jpycny": "4.1896 (+1.15%)"
       },
       "adaptiveMacroWeights": {
         "usdcny": 43,
