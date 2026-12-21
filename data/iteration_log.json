@@ -1,5 +1,25 @@
 [
   {
+    "timestamp": "2026-12-21 15:09:17",
+    "trigger": "github_actions_scheduled",
+    "liveMacroFields": 14,
+    "activeEventWindow": [
+      "中国人民银行 PBOC (2026-12-21)"
+    ],
+    "summary6m": {
+      "usdcny": "6.7415 (+0.53%)",
+      "eurcny": "7.1682 (+0.27%)",
+      "gbpcny": "8.5388 (-0.28%)",
+      "jpycny": "4.1856 (+1.00%)"
+    },
+    "adaptiveMacroWeights": {
+      "usdcny": 43,
+      "eurcny": 40,
+      "gbpcny": 43,
+      "jpycny": 43
+    }
+  },
+  {
     "timestamp": "2026-12-21 01:55:18",
     "trigger": "github_actions_scheduled",
     "liveMacroFields": 14,

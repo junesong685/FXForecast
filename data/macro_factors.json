@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-21 01:55:11",
+  "updatedAt": "2026-12-21 15:09:11",
   "userCustomized": false,
   "liveFieldsCount": 14,
   "liveFieldsSummary": [
     "美2Y=4.81%(2026-12-18)",
     "中2Y=1.06%(2026-12-18)",
     "欧2Y=2.97%(2026-12-17)",
-    "ECB利率=2.5%(2026-12-20)",
-    "日2Y=1.86%(2026-12-17)",
+    "ECB利率=2.5%(2026-12-21)",
+    "日2Y=1.87%(2026-12-18)",
     "BoE利率=4.0%(2026-12-17)",
     "英CPI=3.6%(2026-12-16)",
     "Fed利率=4.25%(2026-12-10)",
     "美PMI=55.4(2026-12-01)",
     "美核心CPI=2.9%(2026-12-10)",
-    "中LPR=3.0%(2026-11-20)",
+    "中LPR=3.0%(2026-12-21)",
     "中PMI=49.4(2026-11)",
     "中CPI=0.6%(2026-11)",
     "VIX恐慌=17.4(2026-12-19)"
@@ -89,7 +89,7 @@
         "policyRate": {
           "mode": "auto_live",
           "source": "欧央行官方SDMX·DFR",
-          "asOf": "2026-12-20"
+          "asOf": "2026-12-21"
         },
         "policyShift6m": {
           "mode": "auto_live",
@@ -157,8 +157,8 @@
     "JP": {
       "name": "日本",
       "policyRate": 1.25,
-      "bond2y": 1.86,
-      "policyShift6m": 33.2,
+      "bond2y": 1.87,
+      "policyShift6m": 33.8,
       "pmi": 50.2,
       "cpi": 2.6,
       "caBalance": 3.9,
@@ -166,7 +166,7 @@
         "bond2y": {
           "mode": "auto_live",
           "source": "日本财务省官方·2Y JGB",
-          "asOf": "2026-12-17"
+          "asOf": "2026-12-18"
         },
         "policyRate": {
           "mode": "verified_baseline",
@@ -176,7 +176,7 @@
         "policyShift6m": {
           "mode": "auto_live",
           "source": "2Y国债-政策利率市场隐含推导",
-          "asOf": "2026-12-17"
+          "asOf": "2026-12-18"
         },
         "pmi": {
           "mode": "verified_baseline",
@@ -212,7 +212,7 @@
         "policyRate": {
           "mode": "auto_live",
           "source": "东方财富·央行LPR",
-          "asOf": "2026-11-20"
+          "asOf": "2026-12-21"
         },
         "policyShift6m": {
           "mode": "verified_baseline",
@@ -269,7 +269,7 @@
         "rateName": "存款便利利率 (DFR)",
         "currentRate": 2.5,
         "previousRate": null,
-        "lastMeetingDate": "2026-12-20",
+        "lastMeetingDate": "2026-12-21",
         "nextMeetingDate": "2027-02-04",
         "daysToNext": 45,
         "hasDotPlotOrReport": false,
@@ -326,7 +326,7 @@
         "rateName": "1年期 / 5年期 LPR",
         "currentRate": 3.0,
         "previousRate": null,
-        "lastMeetingDate": "2026-11-20",
+        "lastMeetingDate": "2026-12-21",
         "nextMeetingDate": "2027-01-20",
         "daysToNext": 30,
         "hasDotPlotOrReport": false,
@@ -407,7 +407,7 @@
       "mode": "auto_live"
     },
     {
-      "publishDate": "2026-12-20",
+      "publishDate": "2026-12-21",
       "econ": "EU",
       "category": "rate",
       "indicator": "欧洲央行存款便利利率 (DFR)",
@@ -417,6 +417,19 @@
       "actual": "2.5%",
       "changeOrRevision": "官方直连",
       "source": "欧央行官方SDMX",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-21",
+      "econ": "CN",
+      "category": "rate",
+      "indicator": "中国 1年期 LPR 报价",
+      "period": "月度",
+      "previous": "3.00%",
+      "expected": "3.00%",
+      "actual": "3.0%",
+      "changeOrRevision": "0.00%",
+      "source": "东方财富·央行LPR",
       "mode": "auto_live"
     },
     {
@@ -446,6 +459,19 @@
       "mode": "auto_live"
     },
     {
+      "publishDate": "2026-12-18",
+      "econ": "JP",
+      "category": "bond",
+      "indicator": "日本 2年期国债收益率 (JGB)",
+      "period": "日频",
+      "previous": "--",
+      "expected": "BoJ利率 1.25%",
+      "actual": "1.87%",
+      "changeOrRevision": "隐含6M +33.8bp",
+      "source": "日本财务省官方CSV",
+      "mode": "auto_live"
+    },
+    {
       "publishDate": "2026-12-17",
       "econ": "UK",
       "category": "rate",
@@ -469,19 +495,6 @@
       "actual": "2.97%",
       "changeOrRevision": "隐含6M +24.1bp",
       "source": "欧央行官方SDMX",
-      "mode": "auto_live"
-    },
-    {
-      "publishDate": "2026-12-17",
-      "econ": "JP",
-      "category": "bond",
-      "indicator": "日本 2年期国债收益率 (JGB)",
-      "period": "日频",
-      "previous": "--",
-      "expected": "BoJ利率 1.25%",
-      "actual": "1.86%",
-      "changeOrRevision": "隐含6M +33.2bp",
-      "source": "日本财务省官方CSV",
       "mode": "auto_live"
     },
     {
@@ -534,19 +547,6 @@
       "actual": "55.4",
       "changeOrRevision": "-0.10",
       "source": "东方财富·美国ISM PMI",
-      "mode": "auto_live"
-    },
-    {
-      "publishDate": "2026-11-20",
-      "econ": "CN",
-      "category": "rate",
-      "indicator": "中国 1年期 LPR 报价",
-      "period": "月度",
-      "previous": "3.00%",
-      "expected": "3.00%",
-      "actual": "3.0%",
-      "changeOrRevision": "0.00%",
-      "source": "东方财富·央行LPR",
       "mode": "auto_live"
     },
     {
