@@ -1,14 +1,13 @@
 {
-  "updatedAt": "2026-12-23 15:07:08",
+  "updatedAt": "2026-12-24 03:41:32",
   "userCustomized": false,
-  "liveFieldsCount": 14,
+  "liveFieldsCount": 13,
   "liveFieldsSummary": [
-    "美2Y=4.85%(2026-12-22)",
-    "中2Y=1.1%(2026-12-22)",
-    "欧2Y=2.98%(2026-12-21)",
+    "中2Y=1.11%(2026-12-23)",
+    "欧2Y=3.0%(2026-12-22)",
     "ECB利率=2.75%(2026-12-23)",
     "日2Y=1.87%(2026-12-22)",
-    "BoE利率=4.0%(2026-12-21)",
+    "BoE利率=4.0%(2026-12-22)",
     "英CPI=3.6%(2026-12-16)",
     "Fed利率=4.25%(2026-12-10)",
     "美PMI=55.4(2026-12-01)",
@@ -16,15 +15,15 @@
     "中LPR=3.0%(2026-12-21)",
     "中PMI=49.4(2026-11)",
     "中CPI=0.6%(2026-11)",
-    "VIX恐慌=17.34(2026-12-23)"
+    "VIX恐慌=15.85(2026-12-24)"
   ],
   "vix": {
     "name": "CBOE VIX 恐慌指数",
     "symbol": "znb_VIX",
-    "value": 17.34,
-    "change": 0.35,
-    "changePct": 2.06,
-    "asOf": "2026-12-23",
+    "value": 15.85,
+    "change": -1.49,
+    "changePct": -8.59,
+    "asOf": "2026-12-24",
     "level": "常态波动",
     "levelCode": "neutral",
     "source": "新浪财经 (znb_VIX)",
@@ -34,16 +33,16 @@
     "US": {
       "name": "美国",
       "policyRate": 4.25,
-      "bond2y": 4.85,
-      "policyShift6m": 32.5,
+      "bond2y": 4.74,
+      "policyShift6m": 25.4,
       "pmi": 55.4,
       "cpi": 2.9,
       "caBalance": -3.2,
       "provenance": {
         "bond2y": {
-          "mode": "auto_live",
-          "source": "东方财富·美2Y国债",
-          "asOf": "2026-12-22"
+          "mode": "verified_baseline",
+          "source": "东方财富中美国债",
+          "asOf": "2026-12-11"
         },
         "policyRate": {
           "mode": "auto_live",
@@ -51,9 +50,9 @@
           "asOf": "2026-12-10"
         },
         "policyShift6m": {
-          "mode": "auto_live",
+          "mode": "verified_baseline",
           "source": "2Y国债-政策利率市场隐含推导",
-          "asOf": "2026-12-22"
+          "asOf": "2026-12-11"
         },
         "pmi": {
           "mode": "auto_live",
@@ -75,8 +74,8 @@
     "EU": {
       "name": "欧元区",
       "policyRate": 2.75,
-      "bond2y": 2.98,
-      "policyShift6m": 8.4,
+      "bond2y": 3.0,
+      "policyShift6m": 9.8,
       "pmi": 48.6,
       "cpi": 3.5,
       "caBalance": 2.1,
@@ -84,7 +83,7 @@
         "bond2y": {
           "mode": "auto_live",
           "source": "欧央行官方SDMX·2Y",
-          "asOf": "2026-12-21"
+          "asOf": "2026-12-22"
         },
         "policyRate": {
           "mode": "auto_live",
@@ -94,7 +93,7 @@
         "policyShift6m": {
           "mode": "auto_live",
           "source": "2Y国债-政策利率市场隐含推导",
-          "asOf": "2026-12-21"
+          "asOf": "2026-12-22"
         },
         "pmi": {
           "mode": "verified_baseline",
@@ -130,7 +129,7 @@
         "policyRate": {
           "mode": "auto_live",
           "source": "英国央行官方API",
-          "asOf": "2026-12-21"
+          "asOf": "2026-12-22"
         },
         "policyShift6m": {
           "mode": "verified_baseline",
@@ -198,7 +197,7 @@
     "CN": {
       "name": "中国",
       "policyRate": 3.0,
-      "bond2y": 1.1,
+      "bond2y": 1.11,
       "policyShift6m": -10.0,
       "pmi": 49.4,
       "cpi": 0.6,
@@ -207,7 +206,7 @@
         "bond2y": {
           "mode": "auto_live",
           "source": "东方财富·中2Y国债",
-          "asOf": "2026-12-22"
+          "asOf": "2026-12-23"
         },
         "policyRate": {
           "mode": "auto_live",
@@ -238,10 +237,8 @@
     }
   },
   "centralBankCalendar": {
-    "asOfDate": "2026-12-23",
-    "activeEventWindow": [
-      "中国人民银行 PBOC (2026-12-21)"
-    ],
+    "asOfDate": "2026-12-24",
+    "activeEventWindow": [],
     "meetings": [
       {
         "econ": "US",
@@ -252,9 +249,9 @@
         "previousRate": 4,
         "lastMeetingDate": "2026-12-10",
         "nextMeetingDate": "2027-01-27",
-        "daysToNext": 35,
+        "daysToNext": 34,
         "hasDotPlotOrReport": false,
-        "status": "35 天后议息",
+        "status": "34 天后议息",
         "statusCode": "scheduled",
         "releaseRule": "美东时间 14:00 公布决议（次日北京时间凌晨 02:00/03:00）",
         "lastActionNote": "2026-12-09 加息 25bp 至 4.00%-4.25%，点阵图暗示 2027 年仍有加息空间",
@@ -271,9 +268,9 @@
         "previousRate": null,
         "lastMeetingDate": "2026-12-23",
         "nextMeetingDate": "2027-02-04",
-        "daysToNext": 43,
+        "daysToNext": 42,
         "hasDotPlotOrReport": false,
-        "status": "43 天后议息",
+        "status": "42 天后议息",
         "statusCode": "scheduled",
         "releaseRule": "法兰克福时间 14:15 公布决议（北京时间 20:15/21:15）",
         "lastActionNote": "官方存款便利利率 2.50%，欧元区 2Y 国债已定价上行，12月17日会议偏鹰",
@@ -288,11 +285,11 @@
         "rateName": "英国央行基准利率 (Bank Rate)",
         "currentRate": 4.0,
         "previousRate": null,
-        "lastMeetingDate": "2026-12-21",
+        "lastMeetingDate": "2026-12-22",
         "nextMeetingDate": "2027-02-04",
-        "daysToNext": 43,
+        "daysToNext": 42,
         "hasDotPlotOrReport": true,
-        "status": "43 天后议息",
+        "status": "42 天后议息",
         "statusCode": "scheduled",
         "releaseRule": "伦敦时间周四 12:00 公布决议（北京时间 19:00/20:00）",
         "lastActionNote": "2026-11-05 加息 25bp 至 4.00%，英国 CPI 3.6% 粘性偏高，12月17日会议受高度关注",
@@ -309,9 +306,9 @@
         "previousRate": null,
         "lastMeetingDate": "2026-10-30",
         "nextMeetingDate": "2027-01-22",
-        "daysToNext": 30,
+        "daysToNext": 29,
         "hasDotPlotOrReport": true,
-        "status": "30 天后议息",
+        "status": "29 天后议息",
         "statusCode": "scheduled",
         "releaseRule": "东京时间午间公布决议（北京时间约 10:30-11:30）",
         "lastActionNote": "政策利率 1.25%，日本财务省 2Y 国债已升至 1.80%，市场强烈定价 12月18日继续加息",
@@ -328,10 +325,10 @@
         "previousRate": null,
         "lastMeetingDate": "2026-12-21",
         "nextMeetingDate": "2027-01-20",
-        "daysToNext": 28,
+        "daysToNext": 27,
         "hasDotPlotOrReport": false,
-        "status": "刚公布决议（已触发重算）",
-        "statusCode": "just_released",
+        "status": "27 天后议息",
+        "statusCode": "scheduled",
         "releaseRule": "每月 20 日北京时间 09:00 公布（遇节假日顺延至下一工作日）",
         "lastActionNote": "1年期 LPR 维持 3.00%、5年期 3.50%，中国 2Y 国债 1.11%，政策保持稳健适度宽松",
         "officialUrl": "http://www.pbc.gov.cn/",
@@ -408,6 +405,19 @@
     },
     {
       "publishDate": "2026-12-23",
+      "econ": "CN",
+      "category": "bond",
+      "indicator": "中国 2年期国债收益率",
+      "period": "日频",
+      "previous": "--",
+      "expected": "1Y LPR 3.0%",
+      "actual": "1.11%",
+      "changeOrRevision": "中美2Y差 +3.63%",
+      "source": "东方财富·中美国债",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-23",
       "econ": "EU",
       "category": "rate",
       "indicator": "欧洲央行存款便利利率 (DFR)",
@@ -421,28 +431,15 @@
     },
     {
       "publishDate": "2026-12-22",
-      "econ": "US",
+      "econ": "EU",
       "category": "bond",
-      "indicator": "美国 2年期国债收益率",
+      "indicator": "欧元区 AAA 2年期国债收益率",
       "period": "日频",
       "previous": "--",
-      "expected": "政策利率 4.25%",
-      "actual": "4.85%",
-      "changeOrRevision": "利差 +0.60%",
-      "source": "东方财富·中美国债",
-      "mode": "auto_live"
-    },
-    {
-      "publishDate": "2026-12-22",
-      "econ": "CN",
-      "category": "bond",
-      "indicator": "中国 2年期国债收益率",
-      "period": "日频",
-      "previous": "--",
-      "expected": "1Y LPR 3.0%",
-      "actual": "1.1%",
-      "changeOrRevision": "中美2Y差 +3.75%",
-      "source": "东方财富·中美国债",
+      "expected": "DFR 2.75%",
+      "actual": "3.0%",
+      "changeOrRevision": "隐含6M +9.8bp",
+      "source": "欧央行官方SDMX",
       "mode": "auto_live"
     },
     {
@@ -456,19 +453,6 @@
       "actual": "1.87%",
       "changeOrRevision": "隐含6M +33.8bp",
       "source": "日本财务省官方CSV",
-      "mode": "auto_live"
-    },
-    {
-      "publishDate": "2026-12-21",
-      "econ": "EU",
-      "category": "bond",
-      "indicator": "欧元区 AAA 2年期国债收益率",
-      "period": "日频",
-      "previous": "--",
-      "expected": "DFR 2.75%",
-      "actual": "2.98%",
-      "changeOrRevision": "隐含6M +8.4bp",
-      "source": "欧央行官方SDMX",
       "mode": "auto_live"
     },
     {
