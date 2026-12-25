@@ -1,12 +1,13 @@
 {
-  "updatedAt": "2026-12-25 03:38:48",
+  "updatedAt": "2026-12-25 15:36:23",
   "userCustomized": false,
-  "liveFieldsCount": 13,
+  "liveFieldsCount": 14,
   "liveFieldsSummary": [
+    "美2Y=4.85%(2026-12-24)",
     "中2Y=1.12%(2026-12-24)",
     "欧2Y=3.03%(2026-12-23)",
-    "ECB利率=2.75%(2026-12-24)",
-    "日2Y=1.88%(2026-12-23)",
+    "ECB利率=2.75%(2026-12-25)",
+    "日2Y=1.89%(2026-12-24)",
     "BoE利率=4.0%(2026-12-23)",
     "英CPI=3.6%(2026-12-16)",
     "Fed利率=4.25%(2026-12-10)",
@@ -33,16 +34,16 @@
     "US": {
       "name": "美国",
       "policyRate": 4.25,
-      "bond2y": 4.74,
-      "policyShift6m": 25.4,
+      "bond2y": 4.85,
+      "policyShift6m": 32.5,
       "pmi": 55.4,
       "cpi": 2.9,
       "caBalance": -3.2,
       "provenance": {
         "bond2y": {
-          "mode": "verified_baseline",
-          "source": "东方财富中美国债",
-          "asOf": "2026-12-11"
+          "mode": "auto_live",
+          "source": "东方财富·美2Y国债",
+          "asOf": "2026-12-24"
         },
         "policyRate": {
           "mode": "auto_live",
@@ -50,9 +51,9 @@
           "asOf": "2026-12-10"
         },
         "policyShift6m": {
-          "mode": "verified_baseline",
+          "mode": "auto_live",
           "source": "2Y国债-政策利率市场隐含推导",
-          "asOf": "2026-12-11"
+          "asOf": "2026-12-24"
         },
         "pmi": {
           "mode": "auto_live",
@@ -88,7 +89,7 @@
         "policyRate": {
           "mode": "auto_live",
           "source": "欧央行官方SDMX·DFR",
-          "asOf": "2026-12-24"
+          "asOf": "2026-12-25"
         },
         "policyShift6m": {
           "mode": "auto_live",
@@ -156,8 +157,8 @@
     "JP": {
       "name": "日本",
       "policyRate": 1.25,
-      "bond2y": 1.88,
-      "policyShift6m": 34.4,
+      "bond2y": 1.89,
+      "policyShift6m": 35.1,
       "pmi": 50.2,
       "cpi": 2.6,
       "caBalance": 3.9,
@@ -165,7 +166,7 @@
         "bond2y": {
           "mode": "auto_live",
           "source": "日本财务省官方·2Y JGB",
-          "asOf": "2026-12-23"
+          "asOf": "2026-12-24"
         },
         "policyRate": {
           "mode": "verified_baseline",
@@ -175,7 +176,7 @@
         "policyShift6m": {
           "mode": "auto_live",
           "source": "2Y国债-政策利率市场隐含推导",
-          "asOf": "2026-12-23"
+          "asOf": "2026-12-24"
         },
         "pmi": {
           "mode": "verified_baseline",
@@ -266,7 +267,7 @@
         "rateName": "存款便利利率 (DFR)",
         "currentRate": 2.75,
         "previousRate": null,
-        "lastMeetingDate": "2026-12-24",
+        "lastMeetingDate": "2026-12-25",
         "nextMeetingDate": "2027-02-04",
         "daysToNext": 41,
         "hasDotPlotOrReport": false,
@@ -404,20 +405,7 @@
       "mode": "auto_live"
     },
     {
-      "publishDate": "2026-12-24",
-      "econ": "CN",
-      "category": "bond",
-      "indicator": "中国 2年期国债收益率",
-      "period": "日频",
-      "previous": "--",
-      "expected": "1Y LPR 3.0%",
-      "actual": "1.12%",
-      "changeOrRevision": "中美2Y差 +3.62%",
-      "source": "东方财富·中美国债",
-      "mode": "auto_live"
-    },
-    {
-      "publishDate": "2026-12-24",
+      "publishDate": "2026-12-25",
       "econ": "EU",
       "category": "rate",
       "indicator": "欧洲央行存款便利利率 (DFR)",
@@ -427,6 +415,45 @@
       "actual": "2.75%",
       "changeOrRevision": "官方直连",
       "source": "欧央行官方SDMX",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-24",
+      "econ": "US",
+      "category": "bond",
+      "indicator": "美国 2年期国债收益率",
+      "period": "日频",
+      "previous": "--",
+      "expected": "政策利率 4.25%",
+      "actual": "4.85%",
+      "changeOrRevision": "利差 +0.60%",
+      "source": "东方财富·中美国债",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-24",
+      "econ": "CN",
+      "category": "bond",
+      "indicator": "中国 2年期国债收益率",
+      "period": "日频",
+      "previous": "--",
+      "expected": "1Y LPR 3.0%",
+      "actual": "1.12%",
+      "changeOrRevision": "中美2Y差 +3.73%",
+      "source": "东方财富·中美国债",
+      "mode": "auto_live"
+    },
+    {
+      "publishDate": "2026-12-24",
+      "econ": "JP",
+      "category": "bond",
+      "indicator": "日本 2年期国债收益率 (JGB)",
+      "period": "日频",
+      "previous": "--",
+      "expected": "BoJ利率 1.25%",
+      "actual": "1.89%",
+      "changeOrRevision": "隐含6M +35.1bp",
+      "source": "日本财务省官方CSV",
       "mode": "auto_live"
     },
     {
@@ -440,19 +467,6 @@
       "actual": "3.03%",
       "changeOrRevision": "隐含6M +11.7bp",
       "source": "欧央行官方SDMX",
-      "mode": "auto_live"
-    },
-    {
-      "publishDate": "2026-12-23",
-      "econ": "JP",
-      "category": "bond",
-      "indicator": "日本 2年期国债收益率 (JGB)",
-      "period": "日频",
-      "previous": "--",
-      "expected": "BoJ利率 1.25%",
-      "actual": "1.88%",
-      "changeOrRevision": "隐含6M +34.4bp",
-      "source": "日本财务省官方CSV",
       "mode": "auto_live"
     },
     {

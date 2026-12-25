@@ -1,5 +1,23 @@
 [
   {
+    "timestamp": "2026-12-25 15:36:30",
+    "trigger": "github_actions_scheduled",
+    "liveMacroFields": 14,
+    "activeEventWindow": [],
+    "summary6m": {
+      "usdcny": "6.7215 (+0.57%)",
+      "eurcny": "7.1538 (+0.08%)",
+      "gbpcny": "8.5207 (-0.29%)",
+      "jpycny": "4.1662 (+1.00%)"
+    },
+    "adaptiveMacroWeights": {
+      "usdcny": 43,
+      "eurcny": 40,
+      "gbpcny": 43,
+      "jpycny": 43
+    }
+  },
+  {
     "timestamp": "2026-12-25 03:38:57",
     "trigger": "github_actions_scheduled",
     "liveMacroFields": 13,
