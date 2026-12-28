@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-28 15:59:01",
-  "dataSyncedAt": "2026-12-28 15:58:47",
-  "macroSyncedAt": "2026-12-28 15:58:51",
+  "generatedAt": "2026-12-29 07:30:00",
+  "dataSyncedAt": "2026-12-29 07:29:45",
+  "macroSyncedAt": "2026-12-29 07:29:47",
   "strategyMeta": {
     "name": "FXForecast 四维正交无套利融合策略 v3.0",
     "version": "3.0",
@@ -31,10 +31,10 @@
     }
   },
   "vixStress": {
-    "vix": 14.83,
+    "vix": 15.44,
     "stress": 0.0,
     "carryGate": 1.0,
-    "volMult": 0.956
+    "volMult": 0.965
   },
   "impliedMajors": {
     "eurusd": {
@@ -42,20 +42,20 @@
       "spot": 1.0696,
       "horizons": {
         "3": {
-          "price": 1.0647,
-          "changePct": -0.46
+          "price": 1.0644,
+          "changePct": -0.49
         },
         "6": {
-          "price": 1.065,
-          "changePct": -0.43
+          "price": 1.0644,
+          "changePct": -0.49
         },
         "9": {
-          "price": 1.0651,
-          "changePct": -0.42
+          "price": 1.0642,
+          "changePct": -0.51
         },
         "12": {
-          "price": 1.0635,
-          "changePct": -0.57
+          "price": 1.0623,
+          "changePct": -0.69
         }
       }
     },
@@ -64,20 +64,20 @@
       "spot": 1.2799,
       "horizons": {
         "3": {
-          "price": 1.2739,
-          "changePct": -0.47
+          "price": 1.2735,
+          "changePct": -0.5
         },
         "6": {
-          "price": 1.2695,
-          "changePct": -0.81
+          "price": 1.2688,
+          "changePct": -0.86
         },
         "9": {
-          "price": 1.2651,
-          "changePct": -1.16
+          "price": 1.2641,
+          "changePct": -1.24
         },
         "12": {
-          "price": 1.2612,
-          "changePct": -1.46
+          "price": 1.2599,
+          "changePct": -1.56
         }
       }
     },
@@ -86,47 +86,48 @@
       "spot": 161.92,
       "horizons": {
         "3": {
-          "price": 161.19,
-          "changePct": -0.45
+          "price": 161.23,
+          "changePct": -0.43
         },
         "6": {
-          "price": 161.11,
-          "changePct": -0.5
+          "price": 161.2,
+          "changePct": -0.45
         },
         "9": {
-          "price": 161.77,
-          "changePct": -0.09
+          "price": 161.9,
+          "changePct": -0.01
         },
         "12": {
-          "price": 162.02,
-          "changePct": 0.06
+          "price": 162.19,
+          "changePct": 0.17
         }
       }
     }
   },
   "dxy": {
-    "value": 106.36,
-    "date": "2026-12-28"
+    "value": 106.41,
+    "date": "2026-12-29"
   },
   "vix": {
     "name": "CBOE VIX 恐慌指数",
     "symbol": "znb_VIX",
-    "value": 14.83,
-    "change": -0.85,
-    "changePct": -5.42,
-    "asOf": "2026-12-25",
-    "level": "低波平静",
-    "levelCode": "bull",
+    "value": 15.44,
+    "change": 0.61,
+    "changePct": 4.11,
+    "asOf": "2026-12-29",
+    "level": "常态波动",
+    "levelCode": "neutral",
     "source": "新浪财经 (znb_VIX)",
     "mode": "auto_live"
   },
   "macro": {
-    "updatedAt": "2026-12-28 15:58:51",
+    "updatedAt": "2026-12-29 07:29:47",
     "userCustomized": false,
-    "liveFieldsCount": 13,
+    "liveFieldsCount": 14,
     "liveFieldsSummary": [
-      "中2Y=1.12%(2026-12-25)",
-      "欧2Y=3.03%(2026-12-23)",
+      "美2Y=4.85%(2026-12-28)",
+      "中2Y=1.12%(2026-12-28)",
+      "欧2Y=3.02%(2026-12-24)",
       "ECB利率=2.75%(2026-12-28)",
       "日2Y=1.89%(2026-12-25)",
       "BoE利率=4.0%(2026-12-23)",
@@ -137,17 +138,17 @@
       "中LPR=3.0%(2026-12-21)",
       "中PMI=49.4(2026-11)",
       "中CPI=0.6%(2026-11)",
-      "VIX恐慌=14.83(2026-12-25)"
+      "VIX恐慌=15.44(2026-12-29)"
     ],
     "vix": {
       "name": "CBOE VIX 恐慌指数",
       "symbol": "znb_VIX",
-      "value": 14.83,
-      "change": -0.85,
-      "changePct": -5.42,
-      "asOf": "2026-12-25",
-      "level": "低波平静",
-      "levelCode": "bull",
+      "value": 15.44,
+      "change": 0.61,
+      "changePct": 4.11,
+      "asOf": "2026-12-29",
+      "level": "常态波动",
+      "levelCode": "neutral",
       "source": "新浪财经 (znb_VIX)",
       "mode": "auto_live"
     },
@@ -155,16 +156,16 @@
       "US": {
         "name": "美国",
         "policyRate": 4.25,
-        "bond2y": 4.74,
-        "policyShift6m": 25.4,
+        "bond2y": 4.85,
+        "policyShift6m": 32.5,
         "pmi": 55.4,
         "cpi": 2.9,
         "caBalance": -3.2,
         "provenance": {
           "bond2y": {
-            "mode": "verified_baseline",
-            "source": "东方财富中美国债",
-            "asOf": "2026-12-11"
+            "mode": "auto_live",
+            "source": "东方财富·美2Y国债",
+            "asOf": "2026-12-28"
           },
           "policyRate": {
             "mode": "auto_live",
@@ -172,9 +173,9 @@
             "asOf": "2026-12-10"
           },
           "policyShift6m": {
-            "mode": "verified_baseline",
+            "mode": "auto_live",
             "source": "2Y国债-政策利率市场隐含推导",
-            "asOf": "2026-12-11"
+            "asOf": "2026-12-28"
           },
           "pmi": {
             "mode": "auto_live",
@@ -196,8 +197,8 @@
       "EU": {
         "name": "欧元区",
         "policyRate": 2.75,
-        "bond2y": 3.03,
-        "policyShift6m": 11.7,
+        "bond2y": 3.02,
+        "policyShift6m": 11.1,
         "pmi": 48.6,
         "cpi": 3.5,
         "caBalance": 2.1,
@@ -205,7 +206,7 @@
           "bond2y": {
             "mode": "auto_live",
             "source": "欧央行官方SDMX·2Y",
-            "asOf": "2026-12-23"
+            "asOf": "2026-12-24"
           },
           "policyRate": {
             "mode": "auto_live",
@@ -215,7 +216,7 @@
           "policyShift6m": {
             "mode": "auto_live",
             "source": "2Y国债-政策利率市场隐含推导",
-            "asOf": "2026-12-23"
+            "asOf": "2026-12-24"
           },
           "pmi": {
             "mode": "verified_baseline",
@@ -328,7 +329,7 @@
           "bond2y": {
             "mode": "auto_live",
             "source": "东方财富·中2Y国债",
-            "asOf": "2026-12-25"
+            "asOf": "2026-12-28"
           },
           "policyRate": {
             "mode": "auto_live",
@@ -359,7 +360,7 @@
       }
     },
     "centralBankCalendar": {
-      "asOfDate": "2026-12-28",
+      "asOfDate": "2026-12-29",
       "activeEventWindow": [],
       "meetings": [
         {
@@ -371,9 +372,9 @@
           "previousRate": 4,
           "lastMeetingDate": "2026-12-10",
           "nextMeetingDate": "2027-01-27",
-          "daysToNext": 30,
+          "daysToNext": 29,
           "hasDotPlotOrReport": false,
-          "status": "30 天后议息",
+          "status": "29 天后议息",
           "statusCode": "scheduled",
           "releaseRule": "美东时间 14:00 公布决议（次日北京时间凌晨 02:00/03:00）",
           "lastActionNote": "2026-12-09 加息 25bp 至 4.00%-4.25%，点阵图暗示 2027 年仍有加息空间",
@@ -390,9 +391,9 @@
           "previousRate": null,
           "lastMeetingDate": "2026-12-28",
           "nextMeetingDate": "2027-02-04",
-          "daysToNext": 38,
+          "daysToNext": 37,
           "hasDotPlotOrReport": false,
-          "status": "38 天后议息",
+          "status": "37 天后议息",
           "statusCode": "scheduled",
           "releaseRule": "法兰克福时间 14:15 公布决议（北京时间 20:15/21:15）",
           "lastActionNote": "官方存款便利利率 2.50%，欧元区 2Y 国债已定价上行，12月17日会议偏鹰",
@@ -409,9 +410,9 @@
           "previousRate": null,
           "lastMeetingDate": "2026-12-23",
           "nextMeetingDate": "2027-02-04",
-          "daysToNext": 38,
+          "daysToNext": 37,
           "hasDotPlotOrReport": true,
-          "status": "38 天后议息",
+          "status": "37 天后议息",
           "statusCode": "scheduled",
           "releaseRule": "伦敦时间周四 12:00 公布决议（北京时间 19:00/20:00）",
           "lastActionNote": "2026-11-05 加息 25bp 至 4.00%，英国 CPI 3.6% 粘性偏高，12月17日会议受高度关注",
@@ -428,9 +429,9 @@
           "previousRate": null,
           "lastMeetingDate": "2026-10-30",
           "nextMeetingDate": "2027-01-22",
-          "daysToNext": 25,
+          "daysToNext": 24,
           "hasDotPlotOrReport": true,
-          "status": "25 天后议息",
+          "status": "24 天后议息",
           "statusCode": "scheduled",
           "releaseRule": "东京时间午间公布决议（北京时间约 10:30-11:30）",
           "lastActionNote": "政策利率 1.25%，日本财务省 2Y 国债已升至 1.80%，市场强烈定价 12月18日继续加息",
@@ -447,9 +448,9 @@
           "previousRate": null,
           "lastMeetingDate": "2026-12-21",
           "nextMeetingDate": "2027-01-20",
-          "daysToNext": 23,
+          "daysToNext": 22,
           "hasDotPlotOrReport": false,
-          "status": "23 天后议息",
+          "status": "22 天后议息",
           "statusCode": "scheduled",
           "releaseRule": "每月 20 日北京时间 09:00 公布（遇节假日顺延至下一工作日）",
           "lastActionNote": "1年期 LPR 维持 3.00%、5年期 3.50%，中国 2Y 国债 1.11%，政策保持稳健适度宽松",
@@ -527,6 +528,32 @@
       },
       {
         "publishDate": "2026-12-28",
+        "econ": "US",
+        "category": "bond",
+        "indicator": "美国 2年期国债收益率",
+        "period": "日频",
+        "previous": "--",
+        "expected": "政策利率 4.25%",
+        "actual": "4.85%",
+        "changeOrRevision": "利差 +0.60%",
+        "source": "东方财富·中美国债",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-28",
+        "econ": "CN",
+        "category": "bond",
+        "indicator": "中国 2年期国债收益率",
+        "period": "日频",
+        "previous": "--",
+        "expected": "1Y LPR 3.0%",
+        "actual": "1.12%",
+        "changeOrRevision": "中美2Y差 +3.73%",
+        "source": "东方财富·中美国债",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-28",
         "econ": "EU",
         "category": "rate",
         "indicator": "欧洲央行存款便利利率 (DFR)",
@@ -536,19 +563,6 @@
         "actual": "2.75%",
         "changeOrRevision": "官方直连",
         "source": "欧央行官方SDMX",
-        "mode": "auto_live"
-      },
-      {
-        "publishDate": "2026-12-25",
-        "econ": "CN",
-        "category": "bond",
-        "indicator": "中国 2年期国债收益率",
-        "period": "日频",
-        "previous": "--",
-        "expected": "1Y LPR 3.0%",
-        "actual": "1.12%",
-        "changeOrRevision": "中美2Y差 +3.62%",
-        "source": "东方财富·中美国债",
         "mode": "auto_live"
       },
       {
@@ -565,15 +579,15 @@
         "mode": "auto_live"
       },
       {
-        "publishDate": "2026-12-23",
+        "publishDate": "2026-12-24",
         "econ": "EU",
         "category": "bond",
         "indicator": "欧元区 AAA 2年期国债收益率",
         "period": "日频",
         "previous": "--",
         "expected": "DFR 2.75%",
-        "actual": "3.03%",
-        "changeOrRevision": "隐含6M +11.7bp",
+        "actual": "3.02%",
+        "changeOrRevision": "隐含6M +11.1bp",
         "source": "欧央行官方SDMX",
         "mode": "auto_live"
       },
@@ -814,7 +828,7 @@
     ]
   },
   "centralBankCalendar": {
-    "asOfDate": "2026-12-28",
+    "asOfDate": "2026-12-29",
     "activeEventWindow": [],
     "meetings": [
       {
@@ -826,9 +840,9 @@
         "previousRate": 4,
         "lastMeetingDate": "2026-12-10",
         "nextMeetingDate": "2027-01-27",
-        "daysToNext": 30,
+        "daysToNext": 29,
         "hasDotPlotOrReport": false,
-        "status": "30 天后议息",
+        "status": "29 天后议息",
         "statusCode": "scheduled",
         "releaseRule": "美东时间 14:00 公布决议（次日北京时间凌晨 02:00/03:00）",
         "lastActionNote": "2026-12-09 加息 25bp 至 4.00%-4.25%，点阵图暗示 2027 年仍有加息空间",
@@ -845,9 +859,9 @@
         "previousRate": null,
         "lastMeetingDate": "2026-12-28",
         "nextMeetingDate": "2027-02-04",
-        "daysToNext": 38,
+        "daysToNext": 37,
         "hasDotPlotOrReport": false,
-        "status": "38 天后议息",
+        "status": "37 天后议息",
         "statusCode": "scheduled",
         "releaseRule": "法兰克福时间 14:15 公布决议（北京时间 20:15/21:15）",
         "lastActionNote": "官方存款便利利率 2.50%，欧元区 2Y 国债已定价上行，12月17日会议偏鹰",
@@ -864,9 +878,9 @@
         "previousRate": null,
         "lastMeetingDate": "2026-12-23",
         "nextMeetingDate": "2027-02-04",
-        "daysToNext": 38,
+        "daysToNext": 37,
         "hasDotPlotOrReport": true,
-        "status": "38 天后议息",
+        "status": "37 天后议息",
         "statusCode": "scheduled",
         "releaseRule": "伦敦时间周四 12:00 公布决议（北京时间 19:00/20:00）",
         "lastActionNote": "2026-11-05 加息 25bp 至 4.00%，英国 CPI 3.6% 粘性偏高，12月17日会议受高度关注",
@@ -883,9 +897,9 @@
         "previousRate": null,
         "lastMeetingDate": "2026-10-30",
         "nextMeetingDate": "2027-01-22",
-        "daysToNext": 25,
+        "daysToNext": 24,
         "hasDotPlotOrReport": true,
-        "status": "25 天后议息",
+        "status": "24 天后议息",
         "statusCode": "scheduled",
         "releaseRule": "东京时间午间公布决议（北京时间约 10:30-11:30）",
         "lastActionNote": "政策利率 1.25%，日本财务省 2Y 国债已升至 1.80%，市场强烈定价 12月18日继续加息",
@@ -902,9 +916,9 @@
         "previousRate": null,
         "lastMeetingDate": "2026-12-21",
         "nextMeetingDate": "2027-01-20",
-        "daysToNext": 23,
+        "daysToNext": 22,
         "hasDotPlotOrReport": false,
-        "status": "23 天后议息",
+        "status": "22 天后议息",
         "statusCode": "scheduled",
         "releaseRule": "每月 20 日北京时间 09:00 公布（遇节假日顺延至下一工作日）",
         "lastActionNote": "1年期 LPR 维持 3.00%、5年期 3.50%，中国 2Y 国债 1.11%，政策保持稳健适度宽松",
@@ -918,12 +932,12 @@
     "vix": {
       "name": "CBOE VIX 恐慌指数",
       "symbol": "znb_VIX",
-      "value": 14.83,
-      "change": -0.85,
-      "changePct": -5.42,
-      "asOf": "2026-12-25",
-      "level": "低波平静",
-      "levelCode": "bull",
+      "value": 15.44,
+      "change": 0.61,
+      "changePct": 4.11,
+      "asOf": "2026-12-29",
+      "level": "常态波动",
+      "levelCode": "neutral",
       "source": "新浪财经 (znb_VIX)",
       "mode": "auto_live"
     },
@@ -932,9 +946,9 @@
         "key": "dxy",
         "name": "美元指数 (DXY)",
         "symbol": "DINIW",
-        "value": 106.36,
-        "changePct": 0.23,
-        "asOf": "2026-12-28",
+        "value": 106.41,
+        "changePct": -0.02,
+        "asOf": "2026-12-29",
         "source": "新浪财经 (DINIW)",
         "mode": "auto_live"
       },
@@ -948,8 +962,8 @@
         "source": "新浪财经 (fx_seurusd)",
         "mode": "auto_live",
         "forecast6m": {
-          "price": 1.065,
-          "changePct": -0.43
+          "price": 1.0644,
+          "changePct": -0.49
         }
       },
       {
@@ -962,8 +976,8 @@
         "source": "新浪财经 (fx_sgbpusd)",
         "mode": "auto_live",
         "forecast6m": {
-          "price": 1.2695,
-          "changePct": -0.81
+          "price": 1.2688,
+          "changePct": -0.86
         }
       },
       {
@@ -976,8 +990,8 @@
         "source": "新浪财经 (fx_susdjpy)",
         "mode": "auto_live",
         "forecast6m": {
-          "price": 161.11,
-          "changePct": -0.5
+          "price": 161.2,
+          "changePct": -0.45
         }
       }
     ],
@@ -987,20 +1001,20 @@
         "spot": 1.0696,
         "horizons": {
           "3": {
-            "price": 1.0647,
-            "changePct": -0.46
+            "price": 1.0644,
+            "changePct": -0.49
           },
           "6": {
-            "price": 1.065,
-            "changePct": -0.43
+            "price": 1.0644,
+            "changePct": -0.49
           },
           "9": {
-            "price": 1.0651,
-            "changePct": -0.42
+            "price": 1.0642,
+            "changePct": -0.51
           },
           "12": {
-            "price": 1.0635,
-            "changePct": -0.57
+            "price": 1.0623,
+            "changePct": -0.69
           }
         }
       },
@@ -1009,20 +1023,20 @@
         "spot": 1.2799,
         "horizons": {
           "3": {
-            "price": 1.2739,
-            "changePct": -0.47
+            "price": 1.2735,
+            "changePct": -0.5
           },
           "6": {
-            "price": 1.2695,
-            "changePct": -0.81
+            "price": 1.2688,
+            "changePct": -0.86
           },
           "9": {
-            "price": 1.2651,
-            "changePct": -1.16
+            "price": 1.2641,
+            "changePct": -1.24
           },
           "12": {
-            "price": 1.2612,
-            "changePct": -1.46
+            "price": 1.2599,
+            "changePct": -1.56
           }
         }
       },
@@ -1031,20 +1045,20 @@
         "spot": 161.92,
         "horizons": {
           "3": {
-            "price": 161.19,
-            "changePct": -0.45
+            "price": 161.23,
+            "changePct": -0.43
           },
           "6": {
-            "price": 161.11,
-            "changePct": -0.5
+            "price": 161.2,
+            "changePct": -0.45
           },
           "9": {
-            "price": 161.77,
-            "changePct": -0.09
+            "price": 161.9,
+            "changePct": -0.01
           },
           "12": {
-            "price": 162.02,
-            "changePct": 0.06
+            "price": 162.19,
+            "changePct": 0.17
           }
         }
       }
@@ -1117,6 +1131,32 @@
       },
       {
         "publishDate": "2026-12-28",
+        "econ": "US",
+        "category": "bond",
+        "indicator": "美国 2年期国债收益率",
+        "period": "日频",
+        "previous": "--",
+        "expected": "政策利率 4.25%",
+        "actual": "4.85%",
+        "changeOrRevision": "利差 +0.60%",
+        "source": "东方财富·中美国债",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-28",
+        "econ": "CN",
+        "category": "bond",
+        "indicator": "中国 2年期国债收益率",
+        "period": "日频",
+        "previous": "--",
+        "expected": "1Y LPR 3.0%",
+        "actual": "1.12%",
+        "changeOrRevision": "中美2Y差 +3.73%",
+        "source": "东方财富·中美国债",
+        "mode": "auto_live"
+      },
+      {
+        "publishDate": "2026-12-28",
         "econ": "EU",
         "category": "rate",
         "indicator": "欧洲央行存款便利利率 (DFR)",
@@ -1126,19 +1166,6 @@
         "actual": "2.75%",
         "changeOrRevision": "官方直连",
         "source": "欧央行官方SDMX",
-        "mode": "auto_live"
-      },
-      {
-        "publishDate": "2026-12-25",
-        "econ": "CN",
-        "category": "bond",
-        "indicator": "中国 2年期国债收益率",
-        "period": "日频",
-        "previous": "--",
-        "expected": "1Y LPR 3.0%",
-        "actual": "1.12%",
-        "changeOrRevision": "中美2Y差 +3.62%",
-        "source": "东方财富·中美国债",
         "mode": "auto_live"
       },
       {
@@ -1155,15 +1182,15 @@
         "mode": "auto_live"
       },
       {
-        "publishDate": "2026-12-23",
+        "publishDate": "2026-12-24",
         "econ": "EU",
         "category": "bond",
         "indicator": "欧元区 AAA 2年期国债收益率",
         "period": "日频",
         "previous": "--",
         "expected": "DFR 2.75%",
-        "actual": "3.03%",
-        "changeOrRevision": "隐含6M +11.7bp",
+        "actual": "3.02%",
+        "changeOrRevision": "隐含6M +11.1bp",
         "source": "欧央行官方SDMX",
         "mode": "auto_live"
       },
@@ -1405,6 +1432,24 @@
   },
   "iterationLogs": [
     {
+      "timestamp": "2026-12-29 07:30:00",
+      "trigger": "github_actions_scheduled",
+      "liveMacroFields": 14,
+      "activeEventWindow": [],
+      "summary6m": {
+        "usdcny": "6.7206 (+0.58%)",
+        "eurcny": "7.1521 (+0.09%)",
+        "gbpcny": "8.5265 (-0.29%)",
+        "jpycny": "4.1686 (+1.03%)"
+      },
+      "adaptiveMacroWeights": {
+        "usdcny": 43,
+        "eurcny": 40,
+        "gbpcny": 43,
+        "jpycny": 43
+      }
+    },
+    {
       "timestamp": "2026-12-28 15:59:01",
       "trigger": "github_actions_scheduled",
       "liveMacroFields": 13,
@@ -1565,24 +1610,6 @@
         "gbpcny": 43,
         "jpycny": 43
       }
-    },
-    {
-      "timestamp": "2026-12-24 03:41:38",
-      "trigger": "github_actions_scheduled",
-      "liveMacroFields": 13,
-      "activeEventWindow": [],
-      "summary6m": {
-        "usdcny": "6.739 (+0.50%)",
-        "eurcny": "7.1827 (+0.09%)",
-        "gbpcny": "8.5555 (-0.30%)",
-        "jpycny": "4.1906 (+1.00%)"
-      },
-      "adaptiveMacroWeights": {
-        "usdcny": 43,
-        "eurcny": 40,
-        "gbpcny": 43,
-        "jpycny": 43
-      }
     }
   ],
   "pairs": {
@@ -1598,17 +1625,17 @@
       "sinaSymbol": "fx_susdcny",
       "sinaPage": "https://finance.sina.com.cn/money/forex/hq/USDCNY.shtml",
       "driverSummary": "锚定中美正交政策利差与2Y隐含路径、VIX避险门控、中国贸易顺差底盘及央行稳汇率预期。",
-      "spot": 6.6846,
+      "spot": 6.682,
       "lastDate": "2026-12-28",
-      "dayChangePct": 0.06,
+      "dayChangePct": 0.02,
       "barsCount": 2600,
       "regime": "常态趋势期",
       "regimeCode": "normal",
       "ewmaVolPct": 2.5,
       "equilibriumPrice": 6.7456,
-      "nominalEquilibriumPrice": 6.9185,
+      "nominalEquilibriumPrice": 6.9184,
       "pppAdjPct": -2.5,
-      "valuationDeviationPct": -0.9,
+      "valuationDeviationPct": -0.94,
       "adaptiveWeights": {
         "macro": 43,
         "ridge": 26,
@@ -1619,22 +1646,22 @@
       "horizons": {
         "3": {
           "months": 3,
-          "expectedPrice": 6.701,
-          "expectedChangePct": 0.25,
+          "expectedPrice": 6.7002,
+          "expectedChangePct": 0.27,
           "band50": [
-            6.6304,
-            6.7724
+            6.6296,
+            6.7716
           ],
           "band80": [
-            6.5621,
-            6.8429
+            6.5613,
+            6.8421
           ],
-          "probUpPct": 56.3,
-          "probDownPct": 43.7,
+          "probUpPct": 57.0,
+          "probDownPct": 43.0,
           "probRegimes": {
-            "up": 27.1,
-            "sideways": 54.7,
-            "down": 18.2
+            "up": 27.7,
+            "sideways": 54.6,
+            "down": 17.8
           },
           "stance": "双向震荡",
           "stanceCode": "neutral",
@@ -1645,12 +1672,12 @@
               "key": "macro",
               "name": "正交宏观利差与VIX门控",
               "weightPct": 43,
-              "rawPct": 0.57,
-              "weightedPct": 0.24,
+              "rawPct": 0.63,
+              "weightedPct": 0.27,
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": 0.15,
-                "2Y隐含政策斜率差 (6M)": 0.3,
-                "VIX避险/平仓溢价 (VIX=14.83)": 0.0,
+                "2Y隐含政策斜率差 (6M)": 0.36,
+                "VIX避险/平仓溢价 (VIX=15.44)": 0.0,
                 "经济增长景气差 (PMI)": 0.82,
                 "经常账户顺差底盘": -0.46,
                 "相对通胀购买力修正": -0.26
@@ -1672,13 +1699,13 @@
               "key": "meanReversion",
               "name": "PPP通胀修正均衡回归 (OU)",
               "weightPct": 21,
-              "rawPct": 0.14,
+              "rawPct": 0.15,
               "weightedPct": 0.03,
               "detail": {
                 "PPP修正均衡锚": 6.7456,
-                "名义5年均值": 6.9185,
+                "名义5年均值": 6.9184,
                 "通胀PPP修正": "-2.50%",
-                "当前实际偏离": "-0.90%"
+                "当前实际偏离": "-0.94%"
               }
             },
             {
@@ -1690,15 +1717,15 @@
               "detail": {
                 "当前波动状态": "常态趋势期",
                 "EWMA年化波动": "2.50%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
           "macroSnapshot": {
             "policyRateDiff": 1.25,
-            "bond2yDiff": 3.62,
-            "policyShiftDiffBp": 35.4,
+            "bond2yDiff": 3.73,
+            "policyShiftDiffBp": 42.5,
             "vixCarryGate": 1.0,
             "pmiDiff": 6.0,
             "caDiff": -5.7,
@@ -1707,38 +1734,38 @@
         },
         "6": {
           "months": 6,
-          "expectedPrice": 6.7194,
-          "expectedChangePct": 0.52,
+          "expectedPrice": 6.7206,
+          "expectedChangePct": 0.58,
           "band50": [
-            6.646,
-            6.7936
+            6.6465,
+            6.7955
           ],
           "band80": [
-            6.5751,
-            6.867
+            6.5749,
+            6.8695
           ],
-          "probUpPct": 62.7,
-          "probDownPct": 37.3,
+          "probUpPct": 63.8,
+          "probDownPct": 36.2,
           "probRegimes": {
-            "up": 33.7,
-            "sideways": 51.3,
-            "down": 15.0
+            "up": 35.1,
+            "sideways": 50.4,
+            "down": 14.5
           },
           "stance": "偏强看升",
           "stanceCode": "bullish",
-          "sigmaHorizonPct": 1.55,
+          "sigmaHorizonPct": 1.57,
           "impliedMajor": null,
           "attribution": [
             {
               "key": "macro",
               "name": "正交宏观利差与VIX门控",
               "weightPct": 43,
-              "rawPct": 1.14,
-              "weightedPct": 0.49,
+              "rawPct": 1.26,
+              "weightedPct": 0.54,
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": 0.31,
-                "2Y隐含政策斜率差 (6M)": 0.6,
-                "VIX避险/平仓溢价 (VIX=14.83)": 0.0,
+                "2Y隐含政策斜率差 (6M)": 0.72,
+                "VIX避险/平仓溢价 (VIX=15.44)": 0.0,
                 "经济增长景气差 (PMI)": 1.65,
                 "经常账户顺差底盘": -0.91,
                 "相对通胀购买力修正": -0.52
@@ -1748,7 +1775,7 @@
               "key": "ridge",
               "name": "正交双核回归与直盘无套利",
               "weightPct": 26,
-              "rawPct": 0.5,
+              "rawPct": 0.51,
               "weightedPct": 0.01,
               "detail": {
                 "正则化系数 Alpha": 31.62,
@@ -1760,13 +1787,13 @@
               "key": "meanReversion",
               "name": "PPP通胀修正均衡回归 (OU)",
               "weightPct": 21,
-              "rawPct": 0.26,
-              "weightedPct": 0.05,
+              "rawPct": 0.27,
+              "weightedPct": 0.06,
               "detail": {
                 "PPP修正均衡锚": 6.7456,
-                "名义5年均值": 6.9185,
+                "名义5年均值": 6.9184,
                 "通胀PPP修正": "-2.50%",
-                "当前实际偏离": "-0.90%"
+                "当前实际偏离": "-0.94%"
               }
             },
             {
@@ -1778,15 +1805,15 @@
               "detail": {
                 "当前波动状态": "常态趋势期",
                 "EWMA年化波动": "2.50%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
           "macroSnapshot": {
             "policyRateDiff": 1.25,
-            "bond2yDiff": 3.62,
-            "policyShiftDiffBp": 35.4,
+            "bond2yDiff": 3.73,
+            "policyShiftDiffBp": 42.5,
             "vixCarryGate": 1.0,
             "pmiDiff": 6.0,
             "caDiff": -5.7,
@@ -1795,38 +1822,38 @@
         },
         "9": {
           "months": 9,
-          "expectedPrice": 6.7465,
-          "expectedChangePct": 0.93,
+          "expectedPrice": 6.7496,
+          "expectedChangePct": 1.01,
           "band50": [
-            6.6563,
-            6.8378
+            6.6586,
+            6.8419
           ],
           "band80": [
-            6.5694,
-            6.9283
+            6.5708,
+            6.9333
           ],
-          "probUpPct": 67.9,
-          "probDownPct": 32.1,
+          "probUpPct": 69.3,
+          "probDownPct": 30.7,
           "probRegimes": {
-            "up": 44.4,
-            "sideways": 40.8,
-            "down": 14.9
+            "up": 46.1,
+            "sideways": 39.7,
+            "down": 14.2
           },
           "stance": "偏强看升",
           "stanceCode": "bullish",
-          "sigmaHorizonPct": 1.9,
+          "sigmaHorizonPct": 1.92,
           "impliedMajor": null,
           "attribution": [
             {
               "key": "macro",
               "name": "正交宏观利差与VIX门控",
               "weightPct": 43,
-              "rawPct": 1.71,
-              "weightedPct": 0.73,
+              "rawPct": 1.89,
+              "weightedPct": 0.81,
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": 0.46,
-                "2Y隐含政策斜率差 (6M)": 0.9,
-                "VIX避险/平仓溢价 (VIX=14.83)": 0.0,
+                "2Y隐含政策斜率差 (6M)": 1.08,
+                "VIX避险/平仓溢价 (VIX=15.44)": 0.0,
                 "经济增长景气差 (PMI)": 2.48,
                 "经常账户顺差底盘": -1.37,
                 "相对通胀购买力修正": -0.78
@@ -1836,7 +1863,7 @@
               "key": "ridge",
               "name": "正交双核回归与直盘无套利",
               "weightPct": 26,
-              "rawPct": 1.02,
+              "rawPct": 1.04,
               "weightedPct": 0.14,
               "detail": {
                 "正则化系数 Alpha": 31.62,
@@ -1848,13 +1875,13 @@
               "key": "meanReversion",
               "name": "PPP通胀修正均衡回归 (OU)",
               "weightPct": 21,
-              "rawPct": 0.36,
+              "rawPct": 0.37,
               "weightedPct": 0.08,
               "detail": {
                 "PPP修正均衡锚": 6.7456,
-                "名义5年均值": 6.9185,
+                "名义5年均值": 6.9184,
                 "通胀PPP修正": "-2.50%",
-                "当前实际偏离": "-0.90%"
+                "当前实际偏离": "-0.94%"
               }
             },
             {
@@ -1866,15 +1893,15 @@
               "detail": {
                 "当前波动状态": "常态趋势期",
                 "EWMA年化波动": "2.50%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
           "macroSnapshot": {
             "policyRateDiff": 1.25,
-            "bond2yDiff": 3.62,
-            "policyShiftDiffBp": 35.4,
+            "bond2yDiff": 3.73,
+            "policyShiftDiffBp": 42.5,
             "vixCarryGate": 1.0,
             "pmiDiff": 6.0,
             "caDiff": -5.7,
@@ -1883,38 +1910,38 @@
         },
         "12": {
           "months": 12,
-          "expectedPrice": 6.7753,
-          "expectedChangePct": 1.36,
+          "expectedPrice": 6.7803,
+          "expectedChangePct": 1.47,
           "band50": [
-            6.6709,
-            6.8814
+            6.6749,
+            6.8875
           ],
           "band80": [
-            6.5704,
-            6.9866
+            6.5734,
+            6.9938
           ],
-          "probUpPct": 72.2,
-          "probDownPct": 27.8,
+          "probUpPct": 73.6,
+          "probDownPct": 26.4,
           "probRegimes": {
-            "up": 52.6,
-            "sideways": 33.4,
-            "down": 14.0
+            "up": 54.5,
+            "sideways": 32.2,
+            "down": 13.2
           },
           "stance": "偏强看升",
           "stanceCode": "bullish",
-          "sigmaHorizonPct": 2.2,
+          "sigmaHorizonPct": 2.22,
           "impliedMajor": null,
           "attribution": [
             {
               "key": "macro",
               "name": "正交宏观利差与VIX门控",
               "weightPct": 43,
-              "rawPct": 2.29,
-              "weightedPct": 0.98,
+              "rawPct": 2.53,
+              "weightedPct": 1.08,
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": 0.61,
-                "2Y隐含政策斜率差 (6M)": 1.2,
-                "VIX避险/平仓溢价 (VIX=14.83)": 0.0,
+                "2Y隐含政策斜率差 (6M)": 1.45,
+                "VIX避险/平仓溢价 (VIX=15.44)": 0.0,
                 "经济增长景气差 (PMI)": 3.3,
                 "经常账户顺差底盘": -1.82,
                 "相对通胀购买力修正": -1.03
@@ -1924,7 +1951,7 @@
               "key": "ridge",
               "name": "正交双核回归与直盘无套利",
               "weightPct": 26,
-              "rawPct": 1.75,
+              "rawPct": 1.77,
               "weightedPct": 0.3,
               "detail": {
                 "正则化系数 Alpha": 31.62,
@@ -1936,13 +1963,13 @@
               "key": "meanReversion",
               "name": "PPP通胀修正均衡回归 (OU)",
               "weightPct": 21,
-              "rawPct": 0.44,
-              "weightedPct": 0.09,
+              "rawPct": 0.46,
+              "weightedPct": 0.1,
               "detail": {
                 "PPP修正均衡锚": 6.7456,
-                "名义5年均值": 6.9185,
+                "名义5年均值": 6.9184,
                 "通胀PPP修正": "-2.50%",
-                "当前实际偏离": "-0.90%"
+                "当前实际偏离": "-0.94%"
               }
             },
             {
@@ -1954,15 +1981,15 @@
               "detail": {
                 "当前波动状态": "常态趋势期",
                 "EWMA年化波动": "2.50%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
           "macroSnapshot": {
             "policyRateDiff": 1.25,
-            "bond2yDiff": 3.62,
-            "policyShiftDiffBp": 35.4,
+            "bond2yDiff": 3.73,
+            "policyShiftDiffBp": 42.5,
             "vixCarryGate": 1.0,
             "pmiDiff": 6.0,
             "caDiff": -5.7,
@@ -2041,117 +2068,117 @@
         },
         {
           "label": "2026-12",
-          "price": 6.6846
+          "price": 6.682
         }
       ],
       "forecastFan": [
         {
           "monthOffset": 1,
           "label": "2027-01",
-          "p50": 6.6901,
-          "p25": 6.6665,
-          "p75": 6.7139,
-          "p10": 6.6438,
-          "p90": 6.7374
+          "p50": 6.6881,
+          "p25": 6.6645,
+          "p75": 6.7119,
+          "p10": 6.6418,
+          "p90": 6.7354
         },
         {
           "monthOffset": 2,
           "label": "2027-02",
-          "p50": 6.6955,
-          "p25": 6.6485,
-          "p75": 6.7431,
-          "p10": 6.6029,
-          "p90": 6.7901
+          "p50": 6.6941,
+          "p25": 6.6471,
+          "p75": 6.7417,
+          "p10": 6.6015,
+          "p90": 6.7887
         },
         {
           "monthOffset": 3,
           "label": "2027-03",
-          "p50": 6.701,
-          "p25": 6.6304,
-          "p75": 6.7724,
-          "p10": 6.5621,
-          "p90": 6.8429
+          "p50": 6.7002,
+          "p25": 6.6296,
+          "p75": 6.7716,
+          "p10": 6.5613,
+          "p90": 6.8421
         },
         {
           "monthOffset": 4,
           "label": "2027-04",
-          "p50": 6.7071,
-          "p25": 6.6356,
-          "p75": 6.7795,
-          "p10": 6.5664,
-          "p90": 6.8509
+          "p50": 6.707,
+          "p25": 6.6352,
+          "p75": 6.7796,
+          "p10": 6.5658,
+          "p90": 6.8512
         },
         {
           "monthOffset": 5,
           "label": "2027-05",
-          "p50": 6.7133,
-          "p25": 6.6408,
-          "p75": 6.7865,
-          "p10": 6.5708,
-          "p90": 6.859
+          "p50": 6.7138,
+          "p25": 6.6409,
+          "p75": 6.7875,
+          "p10": 6.5704,
+          "p90": 6.8604
         },
         {
           "monthOffset": 6,
           "label": "2027-06",
-          "p50": 6.7194,
-          "p25": 6.646,
-          "p75": 6.7936,
-          "p10": 6.5751,
-          "p90": 6.867
+          "p50": 6.7206,
+          "p25": 6.6465,
+          "p75": 6.7955,
+          "p10": 6.5749,
+          "p90": 6.8695
         },
         {
           "monthOffset": 7,
           "label": "2027-07",
-          "p50": 6.7284,
-          "p25": 6.6494,
-          "p75": 6.8083,
-          "p10": 6.5732,
-          "p90": 6.8874
+          "p50": 6.7303,
+          "p25": 6.6505,
+          "p75": 6.811,
+          "p10": 6.5735,
+          "p90": 6.8908
         },
         {
           "monthOffset": 8,
           "label": "2027-08",
-          "p50": 6.7375,
-          "p25": 6.6529,
-          "p75": 6.8231,
-          "p10": 6.5713,
-          "p90": 6.9079
+          "p50": 6.7399,
+          "p25": 6.6546,
+          "p75": 6.8264,
+          "p10": 6.5722,
+          "p90": 6.912
         },
         {
           "monthOffset": 9,
           "label": "2027-09",
-          "p50": 6.7465,
-          "p25": 6.6563,
-          "p75": 6.8378,
-          "p10": 6.5694,
-          "p90": 6.9283
+          "p50": 6.7496,
+          "p25": 6.6586,
+          "p75": 6.8419,
+          "p10": 6.5708,
+          "p90": 6.9333
         },
         {
           "monthOffset": 10,
           "label": "2027-10",
-          "p50": 6.7561,
-          "p25": 6.6612,
-          "p75": 6.8523,
-          "p10": 6.5697,
-          "p90": 6.9477
+          "p50": 6.7598,
+          "p25": 6.664,
+          "p75": 6.8571,
+          "p10": 6.5717,
+          "p90": 6.9535
         },
         {
           "monthOffset": 11,
           "label": "2027-11",
-          "p50": 6.7657,
-          "p25": 6.666,
-          "p75": 6.8669,
-          "p10": 6.5701,
-          "p90": 6.9672
+          "p50": 6.7701,
+          "p25": 6.6695,
+          "p75": 6.8723,
+          "p10": 6.5725,
+          "p90": 6.9736
         },
         {
           "monthOffset": 12,
           "label": "2027-12",
-          "p50": 6.7753,
-          "p25": 6.6709,
-          "p75": 6.8814,
-          "p10": 6.5704,
-          "p90": 6.9866
+          "p50": 6.7803,
+          "p25": 6.6749,
+          "p75": 6.8875,
+          "p10": 6.5734,
+          "p90": 6.9938
         }
       ],
       "backtest6m": {
@@ -2238,27 +2265,27 @@
           "expectedPrice": 7.1302,
           "expectedChangePct": -0.22,
           "band50": [
-            7.0036,
-            7.259
+            7.0025,
+            7.2603
           ],
           "band80": [
-            6.8821,
-            7.3872
+            6.8799,
+            7.3897
           ],
           "probUpPct": 46.7,
           "probDownPct": 53.3,
           "probRegimes": {
-            "up": 29.6,
-            "sideways": 35.0,
-            "down": 35.4
+            "up": 29.7,
+            "sideways": 34.7,
+            "down": 35.6
           },
           "stance": "双向震荡",
           "stanceCode": "neutral",
-          "sigmaHorizonPct": 2.54,
+          "sigmaHorizonPct": 2.56,
           "impliedMajor": {
             "code": "EUR/USD",
-            "price": 1.0647,
-            "changePct": -0.46
+            "price": 1.0644,
+            "changePct": -0.49
           },
           "attribution": [
             {
@@ -2270,7 +2297,7 @@
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": -0.03,
                 "2Y隐含政策斜率差 (6M)": 0.18,
-                "VIX避险/平仓溢价 (VIX=14.83)": -0.0,
+                "VIX避险/平仓溢价 (VIX=15.44)": -0.0,
                 "经济增长景气差 (PMI)": -0.12,
                 "经常账户顺差底盘": -0.03,
                 "相对通胀购买力修正": -0.33
@@ -2286,7 +2313,7 @@
                 "正则化系数 Alpha": 31.62,
                 "正交特征维度": "9维无重叠",
                 "有效样本": "81月",
-                "无套利直盘 EUR/USD": "1.0647 (-0.46%)",
+                "无套利直盘 EUR/USD": "1.0644 (-0.49%)",
                 "GLS三角校准": "+0.07%"
               }
             },
@@ -2312,15 +2339,15 @@
               "detail": {
                 "当前波动状态": "常态趋势期",
                 "EWMA年化波动": "6.24%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
           "macroSnapshot": {
             "policyRateDiff": -0.25,
-            "bond2yDiff": 1.91,
-            "policyShiftDiffBp": 21.7,
+            "bond2yDiff": 1.9,
+            "policyShiftDiffBp": 21.1,
             "vixCarryGate": 1.0,
             "pmiDiff": -0.8,
             "caDiff": -0.4,
@@ -2332,39 +2359,39 @@
           "expectedPrice": 7.1521,
           "expectedChangePct": 0.09,
           "band50": [
-            6.9733,
-            7.3356
+            6.9716,
+            7.3373
           ],
           "band80": [
-            6.8028,
-            7.5194
+            6.7996,
+            7.523
           ],
-          "probUpPct": 51.0,
-          "probDownPct": 49.0,
+          "probUpPct": 50.9,
+          "probDownPct": 49.1,
           "probRegimes": {
-            "up": 38.2,
-            "sideways": 25.3,
-            "down": 36.4
+            "up": 38.3,
+            "sideways": 25.1,
+            "down": 36.5
           },
           "stance": "双向震荡",
           "stanceCode": "neutral",
-          "sigmaHorizonPct": 3.59,
+          "sigmaHorizonPct": 3.62,
           "impliedMajor": {
             "code": "EUR/USD",
-            "price": 1.065,
-            "changePct": -0.43
+            "price": 1.0644,
+            "changePct": -0.49
           },
           "attribution": [
             {
               "key": "macro",
               "name": "正交宏观利差与VIX门控",
               "weightPct": 40,
-              "rawPct": -0.65,
+              "rawPct": -0.66,
               "weightedPct": -0.26,
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": -0.06,
-                "2Y隐含政策斜率差 (6M)": 0.37,
-                "VIX避险/平仓溢价 (VIX=14.83)": -0.0,
+                "2Y隐含政策斜率差 (6M)": 0.36,
+                "VIX避险/平仓溢价 (VIX=15.44)": -0.0,
                 "经济增长景气差 (PMI)": -0.24,
                 "经常账户顺差底盘": -0.06,
                 "相对通胀购买力修正": -0.65
@@ -2374,13 +2401,13 @@
               "key": "ridge",
               "name": "正交双核回归与直盘无套利",
               "weightPct": 28,
-              "rawPct": 0.49,
+              "rawPct": 0.5,
               "weightedPct": 0.34,
               "detail": {
                 "正则化系数 Alpha": 31.62,
                 "正交特征维度": "9维无重叠",
                 "有效样本": "78月",
-                "无套利直盘 EUR/USD": "1.065 (-0.43%)",
+                "无套利直盘 EUR/USD": "1.0644 (-0.49%)",
                 "GLS三角校准": "+0.20%"
               }
             },
@@ -2406,15 +2433,15 @@
               "detail": {
                 "当前波动状态": "常态趋势期",
                 "EWMA年化波动": "6.24%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
           "macroSnapshot": {
             "policyRateDiff": -0.25,
-            "bond2yDiff": 1.91,
-            "policyShiftDiffBp": 21.7,
+            "bond2yDiff": 1.9,
+            "policyShiftDiffBp": 21.1,
             "vixCarryGate": 1.0,
             "pmiDiff": -0.8,
             "caDiff": -0.4,
@@ -2423,42 +2450,42 @@
         },
         "9": {
           "months": 9,
-          "expectedPrice": 7.1815,
+          "expectedPrice": 7.1814,
           "expectedChangePct": 0.5,
           "band50": [
-            6.9622,
-            7.4078
+            6.96,
+            7.4098
           ],
           "band80": [
-            6.7543,
-            7.6358
+            6.7502,
+            7.64
           ],
-          "probUpPct": 54.4,
-          "probDownPct": 45.6,
+          "probUpPct": 54.3,
+          "probDownPct": 45.7,
           "probRegimes": {
             "up": 43.9,
-            "sideways": 20.7,
-            "down": 35.4
+            "sideways": 20.5,
+            "down": 35.6
           },
           "stance": "双向震荡",
           "stanceCode": "neutral",
-          "sigmaHorizonPct": 4.39,
+          "sigmaHorizonPct": 4.43,
           "impliedMajor": {
             "code": "EUR/USD",
-            "price": 1.0651,
-            "changePct": -0.42
+            "price": 1.0642,
+            "changePct": -0.51
           },
           "attribution": [
             {
               "key": "macro",
               "name": "正交宏观利差与VIX门控",
               "weightPct": 40,
-              "rawPct": -0.97,
-              "weightedPct": -0.39,
+              "rawPct": -0.99,
+              "weightedPct": -0.4,
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": -0.1,
-                "2Y隐含政策斜率差 (6M)": 0.55,
-                "VIX避险/平仓溢价 (VIX=14.83)": -0.0,
+                "2Y隐含政策斜率差 (6M)": 0.54,
+                "VIX避险/平仓溢价 (VIX=15.44)": -0.0,
                 "经济增长景气差 (PMI)": -0.36,
                 "经常账户顺差底盘": -0.1,
                 "相对通胀购买力修正": -0.98
@@ -2468,13 +2495,13 @@
               "key": "ridge",
               "name": "正交双核回归与直盘无套利",
               "weightPct": 28,
-              "rawPct": 2.13,
+              "rawPct": 2.14,
               "weightedPct": 0.76,
               "detail": {
                 "正则化系数 Alpha": 31.62,
                 "正交特征维度": "9维无重叠",
                 "有效样本": "75月",
-                "无套利直盘 EUR/USD": "1.0651 (-0.42%)",
+                "无套利直盘 EUR/USD": "1.0642 (-0.51%)",
                 "GLS三角校准": "+0.16%"
               }
             },
@@ -2500,15 +2527,15 @@
               "detail": {
                 "当前波动状态": "常态趋势期",
                 "EWMA年化波动": "6.24%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
           "macroSnapshot": {
             "policyRateDiff": -0.25,
-            "bond2yDiff": 1.91,
-            "policyShiftDiffBp": 21.7,
+            "bond2yDiff": 1.9,
+            "policyShiftDiffBp": 21.1,
             "vixCarryGate": 1.0,
             "pmiDiff": -0.8,
             "caDiff": -0.4,
@@ -2517,42 +2544,42 @@
         },
         "12": {
           "months": 12,
-          "expectedPrice": 7.2015,
+          "expectedPrice": 7.2013,
           "expectedChangePct": 0.78,
           "band50": [
-            6.9481,
-            7.4641
+            6.9456,
+            7.4664
           ],
           "band80": [
-            6.7091,
-            7.73
+            6.7044,
+            7.7349
           ],
-          "probUpPct": 55.9,
-          "probDownPct": 44.1,
+          "probUpPct": 55.8,
+          "probDownPct": 44.2,
           "probRegimes": {
             "up": 46.8,
-            "sideways": 17.9,
-            "down": 35.3
+            "sideways": 17.7,
+            "down": 35.5
           },
           "stance": "双向震荡",
           "stanceCode": "neutral",
-          "sigmaHorizonPct": 5.07,
+          "sigmaHorizonPct": 5.12,
           "impliedMajor": {
             "code": "EUR/USD",
-            "price": 1.0635,
-            "changePct": -0.57
+            "price": 1.0623,
+            "changePct": -0.69
           },
           "attribution": [
             {
               "key": "macro",
               "name": "正交宏观利差与VIX门控",
               "weightPct": 40,
-              "rawPct": -1.3,
-              "weightedPct": -0.52,
+              "rawPct": -1.32,
+              "weightedPct": -0.53,
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": -0.13,
-                "2Y隐含政策斜率差 (6M)": 0.74,
-                "VIX避险/平仓溢价 (VIX=14.83)": -0.0,
+                "2Y隐含政策斜率差 (6M)": 0.72,
+                "VIX避险/平仓溢价 (VIX=15.44)": -0.0,
                 "经济增长景气差 (PMI)": -0.48,
                 "经常账户顺差底盘": -0.13,
                 "相对通胀购买力修正": -1.3
@@ -2562,13 +2589,13 @@
               "key": "ridge",
               "name": "正交双核回归与直盘无套利",
               "weightPct": 28,
-              "rawPct": 3.35,
-              "weightedPct": 1.06,
+              "rawPct": 3.36,
+              "weightedPct": 1.07,
               "detail": {
                 "正则化系数 Alpha": 31.62,
                 "正交特征维度": "9维无重叠",
                 "有效样本": "72月",
-                "无套利直盘 EUR/USD": "1.0635 (-0.57%)",
+                "无套利直盘 EUR/USD": "1.0623 (-0.69%)",
                 "GLS三角校准": "+0.14%"
               }
             },
@@ -2594,15 +2621,15 @@
               "detail": {
                 "当前波动状态": "常态趋势期",
                 "EWMA年化波动": "6.24%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
           "macroSnapshot": {
             "policyRateDiff": -0.25,
-            "bond2yDiff": 1.91,
-            "policyShiftDiffBp": 21.7,
+            "bond2yDiff": 1.9,
+            "policyShiftDiffBp": 21.1,
             "vixCarryGate": 1.0,
             "pmiDiff": -0.8,
             "caDiff": -0.4,
@@ -2689,109 +2716,109 @@
           "monthOffset": 1,
           "label": "2027-01",
           "p50": 7.1406,
-          "p25": 7.0984,
-          "p75": 7.1835,
-          "p10": 7.0579,
-          "p90": 7.2263
+          "p25": 7.098,
+          "p75": 7.184,
+          "p10": 7.0572,
+          "p90": 7.2271
         },
         {
           "monthOffset": 2,
           "label": "2027-02",
           "p50": 7.1354,
-          "p25": 7.051,
-          "p75": 7.2213,
-          "p10": 6.97,
-          "p90": 7.3067
+          "p25": 7.0503,
+          "p75": 7.2221,
+          "p10": 6.9685,
+          "p90": 7.3084
         },
         {
           "monthOffset": 3,
           "label": "2027-03",
           "p50": 7.1302,
-          "p25": 7.0036,
-          "p75": 7.259,
-          "p10": 6.8821,
-          "p90": 7.3872
+          "p25": 7.0025,
+          "p75": 7.2603,
+          "p10": 6.8799,
+          "p90": 7.3897
         },
         {
           "monthOffset": 4,
           "label": "2027-04",
           "p50": 7.1375,
-          "p25": 6.9935,
-          "p75": 7.2845,
-          "p10": 6.8557,
-          "p90": 7.4313
+          "p25": 6.9922,
+          "p75": 7.286,
+          "p10": 6.8531,
+          "p90": 7.4341
         },
         {
           "monthOffset": 5,
           "label": "2027-05",
           "p50": 7.1448,
-          "p25": 6.9834,
-          "p75": 7.3101,
-          "p10": 6.8292,
-          "p90": 7.4753
+          "p25": 6.9819,
+          "p75": 7.3116,
+          "p10": 6.8264,
+          "p90": 7.4786
         },
         {
           "monthOffset": 6,
           "label": "2027-06",
           "p50": 7.1521,
-          "p25": 6.9733,
-          "p75": 7.3356,
-          "p10": 6.8028,
-          "p90": 7.5194
+          "p25": 6.9716,
+          "p75": 7.3373,
+          "p10": 6.7996,
+          "p90": 7.523
         },
         {
           "monthOffset": 7,
           "label": "2027-07",
           "p50": 7.1619,
-          "p25": 6.9696,
-          "p75": 7.3597,
-          "p10": 6.7866,
-          "p90": 7.5582
+          "p25": 6.9677,
+          "p75": 7.3615,
+          "p10": 6.7831,
+          "p90": 7.562
         },
         {
           "monthOffset": 8,
           "label": "2027-08",
-          "p50": 7.1717,
-          "p25": 6.9659,
-          "p75": 7.3837,
-          "p10": 6.7705,
-          "p90": 7.597
+          "p50": 7.1716,
+          "p25": 6.9639,
+          "p75": 7.3856,
+          "p10": 6.7667,
+          "p90": 7.601
         },
         {
           "monthOffset": 9,
           "label": "2027-09",
-          "p50": 7.1815,
-          "p25": 6.9622,
-          "p75": 7.4078,
-          "p10": 6.7543,
-          "p90": 7.6358
+          "p50": 7.1814,
+          "p25": 6.96,
+          "p75": 7.4098,
+          "p10": 6.7502,
+          "p90": 7.64
         },
         {
           "monthOffset": 10,
           "label": "2027-10",
-          "p50": 7.1882,
-          "p25": 6.9575,
-          "p75": 7.4266,
-          "p10": 6.7392,
-          "p90": 7.6672
+          "p50": 7.188,
+          "p25": 6.9552,
+          "p75": 7.4287,
+          "p10": 6.7349,
+          "p90": 7.6716
         },
         {
           "monthOffset": 11,
           "label": "2027-11",
-          "p50": 7.1948,
-          "p25": 6.9528,
-          "p75": 7.4453,
-          "p10": 6.7242,
-          "p90": 7.6986
+          "p50": 7.1947,
+          "p25": 6.9504,
+          "p75": 7.4475,
+          "p10": 6.7197,
+          "p90": 7.7033
         },
         {
           "monthOffset": 12,
           "label": "2027-12",
-          "p50": 7.2015,
-          "p25": 6.9481,
-          "p75": 7.4641,
-          "p10": 6.7091,
-          "p90": 7.73
+          "p50": 7.2013,
+          "p25": 6.9456,
+          "p75": 7.4664,
+          "p10": 6.7044,
+          "p90": 7.7349
         }
       ],
       "backtest6m": {
@@ -2878,27 +2905,27 @@
           "expectedPrice": 8.532,
           "expectedChangePct": -0.23,
           "band50": [
-            8.3834,
-            8.6832
+            8.382,
+            8.6847
           ],
           "band80": [
-            8.2407,
-            8.8336
+            8.238,
+            8.8365
           ],
           "probUpPct": 46.5,
           "probDownPct": 53.5,
           "probRegimes": {
-            "up": 29.1,
-            "sideways": 35.6,
-            "down": 35.3
+            "up": 29.3,
+            "sideways": 35.3,
+            "down": 35.4
           },
           "stance": "双向震荡",
           "stanceCode": "neutral",
-          "sigmaHorizonPct": 2.49,
+          "sigmaHorizonPct": 2.51,
           "impliedMajor": {
             "code": "GBP/USD",
-            "price": 1.2739,
-            "changePct": -0.47
+            "price": 1.2735,
+            "changePct": -0.5
           },
           "attribution": [
             {
@@ -2910,7 +2937,7 @@
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": 0.13,
                 "2Y隐含政策斜率差 (6M)": 0.18,
-                "VIX避险/平仓溢价 (VIX=14.83)": -0.0,
+                "VIX避险/平仓溢价 (VIX=15.44)": -0.0,
                 "经济增长景气差 (PMI)": 0.02,
                 "经常账户顺差底盘": -0.43,
                 "相对通胀购买力修正": -0.34
@@ -2920,13 +2947,13 @@
               "key": "ridge",
               "name": "正交双核回归与直盘无套利",
               "weightPct": 26,
-              "rawPct": 0.19,
+              "rawPct": 0.2,
               "weightedPct": 0.06,
               "detail": {
                 "正则化系数 Alpha": 31.62,
                 "正交特征维度": "9维无重叠",
                 "有效样本": "63月",
-                "无套利直盘 GBP/USD": "1.2739 (-0.47%)",
+                "无套利直盘 GBP/USD": "1.2735 (-0.50%)",
                 "GLS三角校准": "+0.01%"
               }
             },
@@ -2952,8 +2979,8 @@
               "detail": {
                 "当前波动状态": "常态趋势期",
                 "EWMA年化波动": "5.34%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
@@ -2969,30 +2996,30 @@
         },
         "6": {
           "months": 6,
-          "expectedPrice": 8.5263,
+          "expectedPrice": 8.5265,
           "expectedChangePct": -0.29,
           "band50": [
-            8.3171,
-            8.7408
+            8.3153,
+            8.7431
           ],
           "band80": [
-            8.1176,
-            8.9557
+            8.114,
+            8.96
           ],
           "probUpPct": 46.8,
           "probDownPct": 53.2,
           "probRegimes": {
-            "up": 34.1,
-            "sideways": 25.7,
+            "up": 34.3,
+            "sideways": 25.5,
             "down": 40.2
           },
           "stance": "双向震荡",
           "stanceCode": "neutral",
-          "sigmaHorizonPct": 3.52,
+          "sigmaHorizonPct": 3.55,
           "impliedMajor": {
             "code": "GBP/USD",
-            "price": 1.2695,
-            "changePct": -0.81
+            "price": 1.2688,
+            "changePct": -0.86
           },
           "attribution": [
             {
@@ -3004,7 +3031,7 @@
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": 0.25,
                 "2Y隐含政策斜率差 (6M)": 0.37,
-                "VIX避险/平仓溢价 (VIX=14.83)": -0.0,
+                "VIX避险/平仓溢价 (VIX=15.44)": -0.0,
                 "经济增长景气差 (PMI)": 0.03,
                 "经常账户顺差底盘": -0.86,
                 "相对通胀购买力修正": -0.68
@@ -3014,13 +3041,13 @@
               "key": "ridge",
               "name": "正交双核回归与直盘无套利",
               "weightPct": 26,
-              "rawPct": 0.31,
+              "rawPct": 0.32,
               "weightedPct": 0.1,
               "detail": {
                 "正则化系数 Alpha": 31.62,
                 "正交特征维度": "9维无重叠",
                 "有效样本": "60月",
-                "无套利直盘 GBP/USD": "1.2695 (-0.81%)",
+                "无套利直盘 GBP/USD": "1.2688 (-0.86%)",
                 "GLS三角校准": "+0.02%"
               }
             },
@@ -3046,8 +3073,8 @@
               "detail": {
                 "当前波动状态": "常态趋势期",
                 "EWMA年化波动": "5.34%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
@@ -3063,30 +3090,30 @@
         },
         "9": {
           "months": 9,
-          "expectedPrice": 8.5308,
+          "expectedPrice": 8.5311,
           "expectedChangePct": -0.24,
           "band50": [
-            8.2752,
-            8.7944
+            8.2731,
+            8.7972
           ],
           "band80": [
-            8.0327,
-            9.0599
+            8.0284,
+            9.0653
           ],
-          "probUpPct": 47.8,
-          "probDownPct": 52.2,
+          "probUpPct": 47.9,
+          "probDownPct": 52.1,
           "probRegimes": {
-            "up": 37.3,
-            "sideways": 21.2,
+            "up": 37.5,
+            "sideways": 21.0,
             "down": 41.5
           },
           "stance": "双向震荡",
           "stanceCode": "neutral",
-          "sigmaHorizonPct": 4.31,
+          "sigmaHorizonPct": 4.35,
           "impliedMajor": {
             "code": "GBP/USD",
-            "price": 1.2651,
-            "changePct": -1.16
+            "price": 1.2641,
+            "changePct": -1.24
           },
           "attribution": [
             {
@@ -3098,7 +3125,7 @@
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": 0.38,
                 "2Y隐含政策斜率差 (6M)": 0.55,
-                "VIX避险/平仓溢价 (VIX=14.83)": -0.0,
+                "VIX避险/平仓溢价 (VIX=15.44)": -0.0,
                 "经济增长景气差 (PMI)": 0.05,
                 "经常账户顺差底盘": -1.3,
                 "相对通胀购买力修正": -1.01
@@ -3108,13 +3135,13 @@
               "key": "ridge",
               "name": "正交双核回归与直盘无套利",
               "weightPct": 26,
-              "rawPct": 1.08,
+              "rawPct": 1.1,
               "weightedPct": 0.28,
               "detail": {
                 "正则化系数 Alpha": 31.62,
                 "正交特征维度": "9维无重叠",
                 "有效样本": "57月",
-                "无套利直盘 GBP/USD": "1.2651 (-1.16%)",
+                "无套利直盘 GBP/USD": "1.2641 (-1.24%)",
                 "GLS三角校准": "-0.00%"
               }
             },
@@ -3140,8 +3167,8 @@
               "detail": {
                 "当前波动状态": "常态趋势期",
                 "EWMA年化波动": "5.34%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
@@ -3157,30 +3184,30 @@
         },
         "12": {
           "months": 12,
-          "expectedPrice": 8.5411,
+          "expectedPrice": 8.5415,
           "expectedChangePct": -0.12,
           "band50": [
-            8.2462,
-            8.8466
+            8.2439,
+            8.8499
           ],
           "band80": [
-            7.9678,
-            9.1557
+            7.963,
+            9.1621
           ],
           "probUpPct": 49.1,
           "probDownPct": 50.9,
           "probRegimes": {
-            "up": 39.9,
-            "sideways": 18.5,
+            "up": 40.0,
+            "sideways": 18.3,
             "down": 41.7
           },
           "stance": "双向震荡",
           "stanceCode": "neutral",
-          "sigmaHorizonPct": 4.97,
+          "sigmaHorizonPct": 5.02,
           "impliedMajor": {
             "code": "GBP/USD",
-            "price": 1.2612,
-            "changePct": -1.46
+            "price": 1.2599,
+            "changePct": -1.56
           },
           "attribution": [
             {
@@ -3192,7 +3219,7 @@
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": 0.5,
                 "2Y隐含政策斜率差 (6M)": 0.74,
-                "VIX避险/平仓溢价 (VIX=14.83)": -0.0,
+                "VIX避险/平仓溢价 (VIX=15.44)": -0.0,
                 "经济增长景气差 (PMI)": 0.06,
                 "经常账户顺差底盘": -1.73,
                 "相对通胀购买力修正": -1.35
@@ -3202,13 +3229,13 @@
               "key": "ridge",
               "name": "正交双核回归与直盘无套利",
               "weightPct": 26,
-              "rawPct": 1.96,
+              "rawPct": 1.98,
               "weightedPct": 0.54,
               "detail": {
                 "正则化系数 Alpha": 31.62,
                 "正交特征维度": "9维无重叠",
                 "有效样本": "54月",
-                "无套利直盘 GBP/USD": "1.2612 (-1.46%)",
+                "无套利直盘 GBP/USD": "1.2599 (-1.56%)",
                 "GLS三角校准": "+0.03%"
               }
             },
@@ -3234,8 +3261,8 @@
               "detail": {
                 "当前波动状态": "常态趋势期",
                 "EWMA年化波动": "5.34%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
@@ -3329,109 +3356,109 @@
           "monthOffset": 1,
           "label": "2027-01",
           "p50": 8.5449,
-          "p25": 8.4954,
-          "p75": 8.5953,
-          "p10": 8.4478,
-          "p90": 8.6455
+          "p25": 8.4949,
+          "p75": 8.5958,
+          "p10": 8.4469,
+          "p90": 8.6464
         },
         {
           "monthOffset": 2,
           "label": "2027-02",
           "p50": 8.5385,
-          "p25": 8.4394,
-          "p75": 8.6393,
-          "p10": 8.3443,
-          "p90": 8.7395
+          "p25": 8.4385,
+          "p75": 8.6403,
+          "p10": 8.3425,
+          "p90": 8.7415
         },
         {
           "monthOffset": 3,
           "label": "2027-03",
           "p50": 8.532,
-          "p25": 8.3834,
-          "p75": 8.6832,
-          "p10": 8.2407,
-          "p90": 8.8336
+          "p25": 8.382,
+          "p75": 8.6847,
+          "p10": 8.238,
+          "p90": 8.8365
         },
         {
           "monthOffset": 4,
           "label": "2027-04",
-          "p50": 8.5301,
-          "p25": 8.3613,
-          "p75": 8.7024,
-          "p10": 8.1997,
-          "p90": 8.8743
+          "p50": 8.5302,
+          "p25": 8.3598,
+          "p75": 8.7042,
+          "p10": 8.1967,
+          "p90": 8.8777
         },
         {
           "monthOffset": 5,
           "label": "2027-05",
-          "p50": 8.5282,
-          "p25": 8.3392,
-          "p75": 8.7216,
-          "p10": 8.1586,
-          "p90": 8.915
+          "p50": 8.5283,
+          "p25": 8.3375,
+          "p75": 8.7236,
+          "p10": 8.1553,
+          "p90": 8.9188
         },
         {
           "monthOffset": 6,
           "label": "2027-06",
-          "p50": 8.5263,
-          "p25": 8.3171,
-          "p75": 8.7408,
-          "p10": 8.1176,
-          "p90": 8.9557
+          "p50": 8.5265,
+          "p25": 8.3153,
+          "p75": 8.7431,
+          "p10": 8.114,
+          "p90": 8.96
         },
         {
           "monthOffset": 7,
           "label": "2027-07",
-          "p50": 8.5278,
-          "p25": 8.3031,
-          "p75": 8.7587,
-          "p10": 8.0893,
-          "p90": 8.9904
+          "p50": 8.528,
+          "p25": 8.3012,
+          "p75": 8.7611,
+          "p10": 8.0855,
+          "p90": 8.9951
         },
         {
           "monthOffset": 8,
           "label": "2027-08",
-          "p50": 8.5293,
-          "p25": 8.2892,
-          "p75": 8.7765,
-          "p10": 8.061,
-          "p90": 9.0252
+          "p50": 8.5296,
+          "p25": 8.2872,
+          "p75": 8.7792,
+          "p10": 8.0569,
+          "p90": 9.0302
         },
         {
           "monthOffset": 9,
           "label": "2027-09",
-          "p50": 8.5308,
-          "p25": 8.2752,
-          "p75": 8.7944,
-          "p10": 8.0327,
-          "p90": 9.0599
+          "p50": 8.5311,
+          "p25": 8.2731,
+          "p75": 8.7972,
+          "p10": 8.0284,
+          "p90": 9.0653
         },
         {
           "monthOffset": 10,
           "label": "2027-10",
-          "p50": 8.5342,
-          "p25": 8.2655,
-          "p75": 8.8118,
-          "p10": 8.0111,
-          "p90": 9.0918
+          "p50": 8.5346,
+          "p25": 8.2634,
+          "p75": 8.8148,
+          "p10": 8.0066,
+          "p90": 9.0976
         },
         {
           "monthOffset": 11,
           "label": "2027-11",
-          "p50": 8.5377,
-          "p25": 8.2559,
-          "p75": 8.8292,
-          "p10": 7.9894,
-          "p90": 9.1238
+          "p50": 8.538,
+          "p25": 8.2536,
+          "p75": 8.8323,
+          "p10": 7.9848,
+          "p90": 9.1298
         },
         {
           "monthOffset": 12,
           "label": "2027-12",
-          "p50": 8.5411,
-          "p25": 8.2462,
-          "p75": 8.8466,
-          "p10": 7.9678,
-          "p90": 9.1557
+          "p50": 8.5415,
+          "p25": 8.2439,
+          "p75": 8.8499,
+          "p10": 7.963,
+          "p90": 9.1621
         }
       ],
       "backtest6m": {
@@ -3515,30 +3542,30 @@
       "horizons": {
         "3": {
           "months": 3,
-          "expectedPrice": 4.1551,
+          "expectedPrice": 4.1552,
           "expectedChangePct": 0.7,
           "band50": [
-            4.0794,
-            4.2321
+            4.0788,
+            4.233
           ],
           "band80": [
-            4.0068,
-            4.3089
+            4.0055,
+            4.3105
           ],
-          "probUpPct": 60.3,
-          "probDownPct": 39.7,
+          "probUpPct": 60.2,
+          "probDownPct": 39.8,
           "probRegimes": {
-            "up": 42.6,
-            "sideways": 33.1,
-            "down": 24.3
+            "up": 42.7,
+            "sideways": 32.8,
+            "down": 24.5
           },
           "stance": "偏强看升",
           "stanceCode": "bullish",
-          "sigmaHorizonPct": 2.6,
+          "sigmaHorizonPct": 2.63,
           "impliedMajor": {
             "code": "USD/JPY",
-            "price": 161.19,
-            "changePct": -0.45
+            "price": 161.23,
+            "changePct": -0.43
           },
           "attribution": [
             {
@@ -3550,7 +3577,7 @@
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": -0.2,
                 "2Y隐含政策斜率差 (6M)": 0.38,
-                "VIX避险/平仓溢价 (VIX=14.83)": 0.0,
+                "VIX避险/平仓溢价 (VIX=15.44)": 0.0,
                 "经济增长景气差 (PMI)": 0.12,
                 "经常账户顺差底盘": 0.11,
                 "相对通胀购买力修正": -0.22
@@ -3560,13 +3587,13 @@
               "key": "ridge",
               "name": "正交双核回归与直盘无套利",
               "weightPct": 26,
-              "rawPct": 1.04,
+              "rawPct": 1.05,
               "weightedPct": 0.3,
               "detail": {
                 "正则化系数 Alpha": 31.62,
                 "正交特征维度": "9维无重叠",
                 "有效样本": "64月",
-                "无套利直盘 USD/JPY": "161.19 (-0.45%)",
+                "无套利直盘 USD/JPY": "161.23 (-0.43%)",
                 "GLS三角校准": "+0.03%"
               }
             },
@@ -3592,8 +3619,8 @@
               "detail": {
                 "当前波动状态": "低波蓄势期",
                 "EWMA年化波动": "4.18%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
@@ -3609,30 +3636,30 @@
         },
         "6": {
           "months": 6,
-          "expectedPrice": 4.1683,
-          "expectedChangePct": 1.02,
+          "expectedPrice": 4.1686,
+          "expectedChangePct": 1.03,
           "band50": [
-            4.0614,
-            4.2781
+            4.0606,
+            4.2794
           ],
           "band80": [
-            3.9595,
-            4.3882
+            3.9578,
+            4.3906
           ],
-          "probUpPct": 60.6,
-          "probDownPct": 39.4,
+          "probUpPct": 60.5,
+          "probDownPct": 39.5,
           "probRegimes": {
-            "up": 48.1,
-            "sideways": 23.7,
-            "down": 28.2
+            "up": 48.2,
+            "sideways": 23.5,
+            "down": 28.3
           },
           "stance": "偏强看升",
           "stanceCode": "bullish",
-          "sigmaHorizonPct": 3.68,
+          "sigmaHorizonPct": 3.71,
           "impliedMajor": {
             "code": "USD/JPY",
-            "price": 161.11,
-            "changePct": -0.5
+            "price": 161.2,
+            "changePct": -0.45
           },
           "attribution": [
             {
@@ -3644,7 +3671,7 @@
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": -0.41,
                 "2Y隐含政策斜率差 (6M)": 0.77,
-                "VIX避险/平仓溢价 (VIX=14.83)": 0.0,
+                "VIX避险/平仓溢价 (VIX=15.44)": 0.0,
                 "经济增长景气差 (PMI)": 0.24,
                 "经常账户顺差底盘": 0.22,
                 "相对通胀购买力修正": -0.45
@@ -3654,13 +3681,13 @@
               "key": "ridge",
               "name": "正交双核回归与直盘无套利",
               "weightPct": 26,
-              "rawPct": -0.04,
-              "weightedPct": 0.16,
+              "rawPct": -0.02,
+              "weightedPct": 0.17,
               "detail": {
                 "正则化系数 Alpha": 31.62,
                 "正交特征维度": "9维无重叠",
                 "有效样本": "61月",
-                "无套利直盘 USD/JPY": "161.11 (-0.50%)",
+                "无套利直盘 USD/JPY": "161.2 (-0.45%)",
                 "GLS三角校准": "+0.17%"
               }
             },
@@ -3686,8 +3713,8 @@
               "detail": {
                 "当前波动状态": "低波蓄势期",
                 "EWMA年化波动": "4.18%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
@@ -3703,30 +3730,30 @@
         },
         "9": {
           "months": 9,
-          "expectedPrice": 4.1683,
-          "expectedChangePct": 1.02,
+          "expectedPrice": 4.1685,
+          "expectedChangePct": 1.03,
           "band50": [
-            4.0376,
-            4.3031
+            4.0367,
+            4.3046
           ],
           "band80": [
-            3.9139,
-            4.4391
+            3.9118,
+            4.442
           ],
           "probUpPct": 58.6,
           "probDownPct": 41.4,
           "probRegimes": {
-            "up": 48.4,
-            "sideways": 19.8,
-            "down": 31.8
+            "up": 48.5,
+            "sideways": 19.6,
+            "down": 31.9
           },
           "stance": "偏强看升",
           "stanceCode": "bullish",
-          "sigmaHorizonPct": 4.51,
+          "sigmaHorizonPct": 4.55,
           "impliedMajor": {
             "code": "USD/JPY",
-            "price": 161.77,
-            "changePct": -0.09
+            "price": 161.9,
+            "changePct": -0.01
           },
           "attribution": [
             {
@@ -3738,7 +3765,7 @@
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": -0.61,
                 "2Y隐含政策斜率差 (6M)": 1.15,
-                "VIX避险/平仓溢价 (VIX=14.83)": 0.0,
+                "VIX避险/平仓溢价 (VIX=15.44)": 0.0,
                 "经济增长景气差 (PMI)": 0.36,
                 "经常账户顺差底盘": 0.34,
                 "相对通胀购买力修正": -0.68
@@ -3748,13 +3775,13 @@
               "key": "ridge",
               "name": "正交双核回归与直盘无套利",
               "weightPct": 26,
-              "rawPct": -1.85,
+              "rawPct": -1.83,
               "weightedPct": -0.24,
               "detail": {
                 "正则化系数 Alpha": 31.62,
                 "正交特征维度": "9维无重叠",
                 "有效样本": "58月",
-                "无套利直盘 USD/JPY": "161.77 (-0.09%)",
+                "无套利直盘 USD/JPY": "161.9 (-0.01%)",
                 "GLS三角校准": "+0.24%"
               }
             },
@@ -3780,8 +3807,8 @@
               "detail": {
                 "当前波动状态": "低波蓄势期",
                 "EWMA年化波动": "4.18%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
@@ -3797,30 +3824,30 @@
         },
         "12": {
           "months": 12,
-          "expectedPrice": 4.1796,
+          "expectedPrice": 4.1798,
           "expectedChangePct": 1.3,
           "band50": [
-            4.0287,
-            4.3361
+            4.0276,
+            4.3378
           ],
           "band80": [
-            3.8865,
-            4.4947
+            3.8841,
+            4.498
           ],
-          "probUpPct": 59.5,
-          "probDownPct": 40.5,
+          "probUpPct": 59.4,
+          "probDownPct": 40.6,
           "probRegimes": {
             "up": 50.7,
-            "sideways": 17.1,
-            "down": 32.3
+            "sideways": 16.9,
+            "down": 32.4
           },
           "stance": "偏强看升",
           "stanceCode": "bullish",
-          "sigmaHorizonPct": 5.2,
+          "sigmaHorizonPct": 5.25,
           "impliedMajor": {
             "code": "USD/JPY",
-            "price": 162.02,
-            "changePct": 0.06
+            "price": 162.19,
+            "changePct": 0.17
           },
           "attribution": [
             {
@@ -3832,7 +3859,7 @@
               "detail": {
                 "即期政策利差 (VIX门控 1.0)": -0.82,
                 "2Y隐含政策斜率差 (6M)": 1.53,
-                "VIX避险/平仓溢价 (VIX=14.83)": 0.0,
+                "VIX避险/平仓溢价 (VIX=15.44)": 0.0,
                 "经济增长景气差 (PMI)": 0.48,
                 "经常账户顺差底盘": 0.45,
                 "相对通胀购买力修正": -0.9
@@ -3842,13 +3869,13 @@
               "key": "ridge",
               "name": "正交双核回归与直盘无套利",
               "weightPct": 26,
-              "rawPct": -2.46,
-              "weightedPct": -0.33,
+              "rawPct": -2.45,
+              "weightedPct": -0.32,
               "detail": {
                 "正则化系数 Alpha": 31.62,
                 "正交特征维度": "9维无重叠",
                 "有效样本": "55月",
-                "无套利直盘 USD/JPY": "162.02 (+0.06%)",
+                "无套利直盘 USD/JPY": "162.19 (+0.17%)",
                 "GLS三角校准": "+0.32%"
               }
             },
@@ -3874,8 +3901,8 @@
               "detail": {
                 "当前波动状态": "低波蓄势期",
                 "EWMA年化波动": "4.18%",
-                "VIX波动乘数": "×0.956",
-                "DXY 3M变动": "+4.14%"
+                "VIX波动乘数": "×0.965",
+                "DXY 3M变动": "+4.48%"
               }
             }
           ],
@@ -3969,109 +3996,109 @@
           "monthOffset": 1,
           "label": "2027-01",
           "p50": 4.1358,
-          "p25": 4.1105,
-          "p75": 4.1614,
-          "p10": 4.0863,
-          "p90": 4.187
+          "p25": 4.1103,
+          "p75": 4.1617,
+          "p10": 4.0859,
+          "p90": 4.1876
         },
         {
           "monthOffset": 2,
           "label": "2027-02",
-          "p50": 4.1454,
-          "p25": 4.095,
-          "p75": 4.1968,
-          "p10": 4.0466,
-          "p90": 4.248
+          "p50": 4.1455,
+          "p25": 4.0946,
+          "p75": 4.1974,
+          "p10": 4.0457,
+          "p90": 4.249
         },
         {
           "monthOffset": 3,
           "label": "2027-03",
-          "p50": 4.1551,
-          "p25": 4.0794,
-          "p75": 4.2321,
-          "p10": 4.0068,
-          "p90": 4.3089
+          "p50": 4.1552,
+          "p25": 4.0788,
+          "p75": 4.233,
+          "p10": 4.0055,
+          "p90": 4.3105
         },
         {
           "monthOffset": 4,
           "label": "2027-04",
-          "p50": 4.1595,
-          "p25": 4.0734,
-          "p75": 4.2474,
-          "p10": 3.991,
-          "p90": 4.3353
+          "p50": 4.1597,
+          "p25": 4.0727,
+          "p75": 4.2485,
+          "p10": 3.9896,
+          "p90": 4.3372
         },
         {
           "monthOffset": 5,
           "label": "2027-05",
-          "p50": 4.1639,
-          "p25": 4.0674,
-          "p75": 4.2628,
-          "p10": 3.9753,
-          "p90": 4.3618
+          "p50": 4.1641,
+          "p25": 4.0667,
+          "p75": 4.2639,
+          "p10": 3.9737,
+          "p90": 4.3639
         },
         {
           "monthOffset": 6,
           "label": "2027-06",
-          "p50": 4.1683,
-          "p25": 4.0614,
-          "p75": 4.2781,
-          "p10": 3.9595,
-          "p90": 4.3882
+          "p50": 4.1686,
+          "p25": 4.0606,
+          "p75": 4.2794,
+          "p10": 3.9578,
+          "p90": 4.3906
         },
         {
           "monthOffset": 7,
           "label": "2027-07",
-          "p50": 4.1683,
-          "p25": 4.0535,
-          "p75": 4.2864,
-          "p10": 3.9443,
-          "p90": 4.4052
+          "p50": 4.1686,
+          "p25": 4.0526,
+          "p75": 4.2878,
+          "p10": 3.9425,
+          "p90": 4.4077
         },
         {
           "monthOffset": 8,
           "label": "2027-08",
-          "p50": 4.1683,
-          "p25": 4.0455,
-          "p75": 4.2948,
-          "p10": 3.9291,
-          "p90": 4.4221
+          "p50": 4.1685,
+          "p25": 4.0447,
+          "p75": 4.2962,
+          "p10": 3.9271,
+          "p90": 4.4249
         },
         {
           "monthOffset": 9,
           "label": "2027-09",
-          "p50": 4.1683,
-          "p25": 4.0376,
-          "p75": 4.3031,
-          "p10": 3.9139,
-          "p90": 4.4391
+          "p50": 4.1685,
+          "p25": 4.0367,
+          "p75": 4.3046,
+          "p10": 3.9118,
+          "p90": 4.442
         },
         {
           "monthOffset": 10,
           "label": "2027-10",
-          "p50": 4.1721,
-          "p25": 4.0346,
-          "p75": 4.3141,
-          "p10": 3.9048,
-          "p90": 4.4576
+          "p50": 4.1723,
+          "p25": 4.0337,
+          "p75": 4.3157,
+          "p10": 3.9026,
+          "p90": 4.4607
         },
         {
           "monthOffset": 11,
           "label": "2027-11",
-          "p50": 4.1758,
-          "p25": 4.0317,
-          "p75": 4.3251,
-          "p10": 3.8956,
-          "p90": 4.4762
+          "p50": 4.176,
+          "p25": 4.0306,
+          "p75": 4.3267,
+          "p10": 3.8933,
+          "p90": 4.4793
         },
         {
           "monthOffset": 12,
           "label": "2027-12",
-          "p50": 4.1796,
-          "p25": 4.0287,
-          "p75": 4.3361,
-          "p10": 3.8865,
-          "p90": 4.4947
+          "p50": 4.1798,
+          "p25": 4.0276,
+          "p75": 4.3378,
+          "p10": 3.8841,
+          "p90": 4.498
         }
       ],
       "backtest6m": {
