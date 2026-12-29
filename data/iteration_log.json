@@ -1,5 +1,23 @@
 [
   {
+    "timestamp": "2026-12-30 04:56:12",
+    "trigger": "github_actions_scheduled",
+    "liveMacroFields": 13,
+    "activeEventWindow": [],
+    "summary6m": {
+      "usdcny": "6.7067 (+0.53%)",
+      "eurcny": "7.1359 (+0.10%)",
+      "gbpcny": "8.5137 (-0.26%)",
+      "jpycny": "4.1498 (+1.07%)"
+    },
+    "adaptiveMacroWeights": {
+      "usdcny": 43,
+      "eurcny": 40,
+      "gbpcny": 43,
+      "jpycny": 43
+    }
+  },
+  {
     "timestamp": "2026-12-29 16:10:23",
     "trigger": "github_actions_scheduled",
     "liveMacroFields": 14,
@@ -576,28 +594,6 @@
       "eurcny": "7.1976 (+0.09%)",
       "gbpcny": "8.5695 (-0.40%)",
       "jpycny": "4.1833 (+1.10%)"
-    },
-    "adaptiveMacroWeights": {
-      "usdcny": 43,
-      "eurcny": 40,
-      "gbpcny": 43,
-      "jpycny": 43
-    }
-  },
-  {
-    "timestamp": "2026-12-15 18:58:03",
-    "trigger": "github_actions_scheduled",
-    "liveMacroFields": 13,
-    "activeEventWindow": [
-      "欧洲央行 ECB (2026-12-17)",
-      "英国央行 BoE (2026-12-17)",
-      "日本央行 BoJ (2026-12-18)"
-    ],
-    "summary6m": {
-      "usdcny": "6.7336 (+0.52%)",
-      "eurcny": "7.1976 (+0.09%)",
-      "gbpcny": "8.5702 (-0.39%)",
-      "jpycny": "4.1834 (+1.10%)"
     },
     "adaptiveMacroWeights": {
       "usdcny": 43,
